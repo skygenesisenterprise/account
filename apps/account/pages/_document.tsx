@@ -1,7 +1,4 @@
-import {
-	getConfiguredProduct,
-	getPublicWhitelabelingConfig,
-} from "@account/server";
+import { getPublicWhitelabelingConfig } from "@account/server";
 import NextDocument, {
 	type DocumentContext,
 	type DocumentInitialProps,
@@ -29,11 +26,11 @@ export default function Document({
 	customCss,
 	baseUrl,
 }: WhitelabelingDocumentProps) {
-	// Brand the product on first paint: Aether Meet, Aether Meet Cloud or Aether Meet
-	// Console. A whitelabel app name overrides the product name.
-	const title = appName || productBrandName(getConfiguredProduct());
+	// Brand the product on first paint. A whitelabel app name overrides it.
+	const title = appName || productBrandName();
 	const description =
-		appDescription || "Aether Meet — secure collaboration, meetings and messaging.";
+		appDescription ||
+		"My Account is the official personal account management platform of Sky Genesis Enterprise.";
 
 	let ogImage = ogImageUrl || "/og.png";
 	if (ogImage.startsWith("/")) {
@@ -44,8 +41,8 @@ export default function Document({
 		<Html lang="en" className="font-sans">
 			<Head>
 				{/* Rendered on the server so the correct branding is present on first
-				    paint (and for social scrapers), avoiding a flash of / fallback to
-				    the default Aether Meet branding. */}
+				    paint (and for social scrapers), avoiding a flash of or fallback to
+				    the default branding. */}
 				{/* `data-react-helmet` is Next's opt-out for titles rendered by a
 				    head manager: the fallback title lives here (it renders after
 				    next/head's titles, so pages that set their own title win) and

@@ -4,7 +4,7 @@
 # docker, docker compose). No build or deployment logic is duplicated here:
 # every target just calls the corresponding tool or package script.
 #
-# Single cloud-only platform stack (postgres, redis, client, api):
+# Single platform stack (postgres, redis, client, api):
 #
 #   make docker-up    build + start the platform in production mode
 #   make docker-dev   build + start the platform with hot reload
@@ -39,7 +39,7 @@ APP_VERSION := $(shell node -p "require('./apps/account/package.json').version" 
 IMAGE_VERSION ?= v$(APP_VERSION)
 GIT_SHA := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
 
-# One official cloud platform image, built from the root Dockerfile. Client and
+# One platform image, built from the root Dockerfile. Client and
 # api are roles of the same image, never one image per service.
 ACCOUNT_IMAGE := $(ACCOUNT_REGISTRY)/account
 IMAGE_NAME := $(ACCOUNT_IMAGE)
@@ -52,7 +52,7 @@ CONSUMED_VERSION := $(ACCOUNT_VERSION)
 IMAGE_TAGS_LIST := $(IMAGE_NAME):$(IMAGE_VERSION) $(IMAGE_NAME):sha-$(GIT_SHA) $(IMAGE_NAME):latest
 
 # Exported to every compose invocation so the runtime environment stays in sync
-# with the single cloud-only deployment.
+# with the single deployment.
 COMPOSE_ENV = ACCOUNT_IMAGE=$(ACCOUNT_IMAGE) ACCOUNT_VERSION=$(CONSUMED_VERSION) STATUS_IMAGE=$(STATUS_IMAGE) ACCOUNT_MODE=production NODE_ENV=production
 
 # Development environment: same four services and the same single image, built

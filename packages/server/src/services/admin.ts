@@ -7,7 +7,6 @@ import {
 } from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
-import { IS_CLOUD } from "../constants";
 
 export const findUserById = async (userId: string) => {
 	const userResult = await db.query.user.findFirst({
@@ -106,7 +105,8 @@ export const removeUserById = async (userId: string) => {
 /** Public base URL of this Account instance, from configuration. */
 export const getAccountUrl = async () =>
 	process.env.ACCOUNT_URL ||
-	(IS_CLOUD ? "https://app.account.com" : "http://localhost:3000");
+	process.env.BETTER_AUTH_URL ||
+	"http://localhost:3000";
 
 const TRUSTED_ORIGINS_CACHE_TTL_MS = 30 * 60_000;
 let trustedOriginsCache: { data: string[]; expiresAt: number } | null = null;
@@ -125,29 +125,20 @@ export const getTrustedOrigins = async () => {
 		return Array.from(new Set(rows.flatMap((r) => r.trustedOrigins ?? [])));
 	};
 
-	if (IS_CLOUD) {
-		const now = Date.now();
-		if (trustedOriginsCache && now < trustedOriginsCache.expiresAt) {
-			return trustedOriginsCache.data;
-		}
-		try {
-			const trustedOrigins = await runQuery();
-			trustedOriginsCache = {
-				data: trustedOrigins,
-				expiresAt: now + TRUSTED_ORIGINS_CACHE_TTL_MS,
-			};
-			return trustedOrigins;
-		} catch (error) {
-			console.error("Failed to fetch trusted origins:", error);
-			return trustedOriginsCache?.data ?? [];
-		}
+	const now = Date.now();
+	if (trustedOriginsCache && now < trustedOriginsCache.expiresAt) {
+		return trustedOriginsCache.data;
 	}
-
 	try {
-		return await runQuery();
+		const trustedOrigins = await runQuery();
+		trustedOriginsCache = {
+			data: trustedOrigins,
+			expiresAt: now + TRUSTED_ORIGINS_CACHE_TTL_MS,
+		};
+		return trustedOrigins;
 	} catch (error) {
 		console.error("Failed to fetch trusted origins:", error);
-		return [];
+		return trustedOriginsCache?.data ?? [];
 	}
 };
 

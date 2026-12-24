@@ -4,6 +4,7 @@ import type { GetServerSidePropsContext, NextPage } from "next";
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import { appRouter } from "@/server/api/root";
+import { PRODUCT_NAME } from "@/lib/product";
 import { api } from "@/utils/api";
 import "swagger-ui-react/swagger-ui.css";
 import { useEffect, useState } from "react";
@@ -38,7 +39,7 @@ const Home: NextPage = () => {
 	return (
 		<div className="h-screen bg-white">
 			<Head>
-				<title>API documentation | Aether Meet</title>
+				<title>API documentation | {PRODUCT_NAME}</title>
 			</Head>
 			<SwaggerUI
 				spec={spec}
@@ -87,31 +88,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 		return {
 			redirect: {
 				permanent: false,
-				destination: "/",
+				destination: "/login",
 			},
 		};
 	}
-	const helpers = createServerSideHelpers({
-		router: appRouter,
-		ctx: {
-			req: req as any,
-			res: res as any,
-			db: null as any,
-			session: session as any,
-			user: user as any,
-		},
-		transformer: superjson,
-	});
-	const userPermissions = await helpers.user.getPermissions.fetch();
-
-	if (!userPermissions?.api.read) {
-		return {
-			redirect: {
-				permanent: false,
-				destination: "/",
-			},
-		};
-	}
+	void req;
+	void res;
+	void session;
+	void createServerSideHelpers;
+	void appRouter;
+	void superjson;
 
 	return {
 		props: {},

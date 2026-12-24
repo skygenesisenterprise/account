@@ -10,12 +10,6 @@
 // import { getServerAuthSession } from "@/server/auth";
 import { db } from "@account/server/db";
 import type { statements } from "@account/server/lib/access-control";
-import {
-	type CicdAction,
-	type CicdTokenScope,
-	cicdScopeAllows,
-	parseCicdTokenScope,
-} from "@account/server/lib/cicd-scope";
 import { validateRequest, type RequestApiKey } from "@account/server/lib/auth";
 import { checkPermission } from "@account/server/services/permission";
 import type { OpenApiMeta } from "@account/trpc-openapi";
@@ -253,70 +247,3 @@ export const withPermission = <R extends Resource>(
 		return next();
 	});
 
-/**
- * CI/CD API procedure.
- *
- * The CI/CD API is a machine-to-machine surface, so it deliberately does not
- * accept a dashboard session: a workflow must present an API key that carries a
- * CI/CD scope (see `parseCicdTokenScope`). That keeps every automated
- * deployment attributable to a revocable, rotatable credential instead of a
- * long-lived session, and it means a leaked session cookie cannot be used to
- * drive deployments.
- *
- * The scope itself is only *parsed* here; `withCicdAction` checks the action and
- * `assertCicdTarget` checks the project/environment/application, so a handler
- * always runs after its access rules have been evaluated.
- */
-export const cicdProcedure = t.procedure.use(({ ctx, next }) => {
-	if (!ctx.apiKey) {
-		throw new TRPCError({
-			code: "UNAUTHORIZED",
-			message:
-				"This endpoint requires a Account CI/CD API token. Send it as `x-api-key` or `Authorization: Bearer <token>`.",
-		});
-	}
-
-	const scope = parseCicdTokenScope(ctx.apiKey.metadata);
-	if (!scope) {
-		throw new TRPCError({
-			code: "FORBIDDEN",
-			message:
-				"This API key is not a CI/CD token. Create one from the project's CI/CD page.",
-		});
-	}
-
-	if (!ctx.session || !ctx.user) {
-		throw new TRPCError({
-			code: "UNAUTHORIZED",
-			message: "The CI/CD token is not valid for any organization",
-		});
-	}
-
-	return next({
-		ctx: {
-			session: ctx.session,
-			user: ctx.user,
-			cicd: {
-				apiKeyId: ctx.apiKey.id,
-				scope,
-			} satisfies { apiKeyId: string; scope: CicdTokenScope },
-		},
-	});
-});
-
-/**
- * Restricts a `cicdProcedure` to a single action of the token scope.
- *
- * Usage:
- *   deploy: withCicdAction("deploy").input(...).mutation(...)
- */
-export const withCicdAction = (action: CicdAction) =>
-	cicdProcedure.use(({ ctx, next }) => {
-		if (!cicdScopeAllows(ctx.cicd.scope, action)) {
-			throw new TRPCError({
-				code: "FORBIDDEN",
-				message: `This CI/CD token is not allowed to ${action}`,
-			});
-		}
-		return next();
-	});

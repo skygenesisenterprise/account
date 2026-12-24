@@ -3,7 +3,6 @@ import {
 	listIdentityProviderDescriptors,
 	normalizeTrustedOrigin,
 } from "@account/server";
-import { IS_CLOUD } from "@account/server/constants";
 import { db } from "@account/server/db";
 import { ssoProvider, user } from "@account/server/db/schema";
 import { ssoProviderBodySchema } from "@account/server/db/schema/sso";
@@ -188,9 +187,6 @@ export const ssoRouter = createTRPCRouter({
 		}
 	}),
 	enforceSSO: publicProcedure.query(async () => {
-		if (IS_CLOUD) {
-			return false;
-		}
 		const settings = await getWebServerSettings();
 		return settings?.enforceSSO ?? false;
 	}),

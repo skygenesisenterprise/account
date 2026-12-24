@@ -3,6 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { Logo } from "@/components/shared/logo";
 import { buttonVariants } from "@/components/ui/button";
+import { PRODUCT_NAME } from "@/lib/product";
 import { useAppNamePublic } from "@/utils/hooks/use-app-name";
 import { useWhitelabelingPublic } from "@/utils/hooks/use-whitelabeling";
 
@@ -21,7 +22,7 @@ export default function ErrorPage({ statusCode }: Props) {
 	return (
 		<div className="h-screen">
 			<Head>
-				<title>{displayStatusCode} | Aether Meet</title>
+				<title>{displayStatusCode} | {PRODUCT_NAME}</title>
 			</Head>
 			<div className="max-w-200 flex flex-col mx-auto size-full">
 				<header className="mb-auto flex justify-center z-50 w-full py-4">
@@ -51,7 +52,7 @@ export default function ErrorPage({ statusCode }: Props) {
 						)}
 						<div className="mt-5 flex flex-col justify-center items-center gap-2 sm:flex-row sm:gap-3">
 							<Link
-								href="/meet"
+								href="/account/home"
 								className={buttonVariants({
 									variant: "secondary",
 									className: "flex flex-row gap-2",

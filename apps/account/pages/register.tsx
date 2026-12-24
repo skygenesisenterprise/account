@@ -1,6 +1,5 @@
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
 import {
-	DiscordLogoIcon,
 	EyeIcon,
 	EyeSlashIcon,
 	GithubLogoIcon,
@@ -15,9 +14,7 @@ import {
 	Link as KumoLink,
 	Text,
 } from "@account/react";
-import { IS_CLOUD, isAdminPresent } from "@account/server";
 import { validateRequest } from "@account/server/lib/auth";
-import { readOnboardingStatus } from "@account/server/services/onboarding";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -26,11 +23,12 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { authClient } from "@/lib/auth-client";
-import { appRouter } from "@/server/api/root";
-import { generateServerSideHelper } from "@/utils/create-server-helpers";
+import { PRODUCT_NAME } from "@/lib/product";
 
 const RegisterSchema = z
 	.object({
+		firstName: z.string().min(1, "Enter your first name").max(100),
+		lastName: z.string().min(1, "Enter your last name").max(100),
 		email: z
 			.string()
 			.min(1, "Enter your email address")
@@ -47,8 +45,7 @@ type RegisterForm = z.infer<typeof RegisterSchema>;
 
 const REGISTER_PATH = "/register";
 const LOGIN_PATH = "/login";
-/** Destination after the user account exists. */
-const MEET_PATH = "/meet";
+const ACCOUNT_HOME_PATH = "/account/home";
 
 function GoogleMark({ className = "size-4" }: { className?: string }) {
 	return (
@@ -73,17 +70,6 @@ function GoogleMark({ className = "size-4" }: { className?: string }) {
 	);
 }
 
-function MicrosoftMark({ className = "size-4" }: { className?: string }) {
-	return (
-		<svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-			<path fill="#F25022" d="M2 2h9.5v9.5H2z" />
-			<path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
-			<path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
-			<path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z" />
-		</svg>
-	);
-}
-
 function OrDivider() {
 	return (
 		<div className="my-6 flex items-center gap-4" aria-hidden="true">
@@ -101,7 +87,6 @@ function OrDivider() {
 	);
 }
 
-/** Text link built on the design-system Link (no app-specific styling). */
 function AuthLink({
 	href,
 	children,
@@ -126,12 +111,12 @@ function AuthLink({
 }
 
 interface Props {
-	IS_CLOUD: boolean;
+	enabledProviders: string[];
 }
 
-type SocialProvider = "google" | "github" | "discord" | "microsoft";
+type SocialProvider = "google" | "github";
 
-export default function RegisterPage({ IS_CLOUD }: Props) {
+export default function RegisterPage({ enabledProviders }: Props) {
 	const router = useRouter();
 	const [isRegisterLoading, setIsRegisterLoading] = useState(false);
 	const [socialLoading, setSocialLoading] = useState<SocialProvider | null>(
@@ -143,13 +128,14 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 	const registerForm = useForm<RegisterForm>({
 		resolver: zodResolver(RegisterSchema),
 		defaultValues: {
+			firstName: "",
+			lastName: "",
 			email: "",
 			password: "",
 			confirmPassword: "",
 		},
 	});
 
-	// The identity provider redirects back with ?error=… when a sign-up fails.
 	useEffect(() => {
 		const queryError = router.query.error;
 		if (!queryError) return;
@@ -160,10 +146,10 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 
 		setError(
 			normalized.includes("account not linked")
-				? "This account already exists but isn't linked to that sign-in provider yet. Sign in instead or contact your administrator to link it."
+				? "This account already exists but is not linked to that sign-in provider yet. Sign in instead."
 				: normalized.includes("access denied")
 					? "Access was denied by the identity provider."
-					: "We couldn't complete sign-up. Please try again or contact your administrator.",
+					: "We couldn't complete sign-up. Please try again.",
 		);
 
 		const { error: _removed, ...rest } = router.query;
@@ -178,10 +164,8 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 		try {
 			const { error } = await authClient.signIn.social({
 				provider,
-				// Existing accounts finish on the sign-in page, new accounts continue
-				// to the organization step.
-				callbackURL: LOGIN_PATH,
-				newUserCallbackURL: MEET_PATH,
+				callbackURL: ACCOUNT_HOME_PATH,
+				newUserCallbackURL: ACCOUNT_HOME_PATH,
 				errorCallbackURL: REGISTER_PATH,
 			});
 			if (error) {
@@ -208,8 +192,8 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 			const { error } = await authClient.signUp.email({
 				email: values.email,
 				password: values.password,
-				name: values.email,
-				lastName: "",
+				name: values.firstName.trim(),
+				lastName: values.lastName.trim(),
 			});
 
 			if (error) {
@@ -220,9 +204,8 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 				return;
 			}
 
-			// Cloud installations disable `autoSignIn` on sign-up, so the account
-			// exists without a session yet. Open it explicitly before redirecting:
-			// without one, /meet would send the new account to /login.
+			// A verification requirement can leave the account without a session:
+			// open it explicitly before redirecting to the personal account.
 			const { data: signedIn } = await authClient.getSession();
 			if (!signedIn?.session) {
 				const { error: signInError } = await authClient.signIn.email({
@@ -230,13 +213,10 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 					password: values.password,
 				});
 				if (signInError) {
-					// Email verification blocks the session on production Cloud: the
-					// account is created, the workspace step waits for the sign-in.
 					const message =
 						signInError.code === "EMAIL_NOT_VERIFIED"
-							? "Your account was created. Verify your email address, then sign in to finish setting up your workspace."
-							: signInError.message ||
-								"Your account was created. Sign in to continue.";
+							? "Your account was created. Verify your email address, then sign in."
+							: signInError.message || "Your account was created. Sign in to continue.";
 					toast.info(message);
 					setError(message);
 					window.location.assign(LOGIN_PATH);
@@ -245,8 +225,7 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 			}
 
 			toast.success("Account created successfully");
-			// Document navigation so the next request carries the fresh session.
-			window.location.assign(MEET_PATH);
+			window.location.assign(ACCOUNT_HOME_PATH);
 		} catch {
 			toast.error("An error occurred while creating your account");
 		} finally {
@@ -254,68 +233,86 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 		}
 	};
 
+	const firstNameError = registerForm.formState.errors.firstName?.message;
+	const lastNameError = registerForm.formState.errors.lastName?.message;
 	const emailError = registerForm.formState.errors.email?.message;
 	const passwordError = registerForm.formState.errors.password?.message;
 	const confirmPasswordError =
 		registerForm.formState.errors.confirmPassword?.message;
 
+	const hasSocial =
+		enabledProviders.includes("google") || enabledProviders.includes("github");
+
 	const registerPanel = (
 		<>
-			{IS_CLOUD && (
+			{hasSocial && (
 				<div className="mt-6 grid grid-cols-2 gap-2">
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						loading={socialLoading === "google"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignUp("google")}
-					>
-						<GoogleMark />
-						Google
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						icon={GithubLogoIcon}
-						loading={socialLoading === "github"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignUp("github")}
-					>
-						GitHub
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						icon={DiscordLogoIcon}
-						loading={socialLoading === "discord"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignUp("discord")}
-					>
-						Discord
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						loading={socialLoading === "microsoft"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignUp("microsoft")}
-					>
-						<MicrosoftMark />
-						Microsoft
-					</Button>
+					{enabledProviders.includes("google") && (
+						<Button
+							variant="outline"
+							size="lg"
+							className="w-full justify-center"
+							loading={socialLoading === "google"}
+							disabled={socialLoading !== null}
+							onClick={() => onSocialSignUp("google")}
+						>
+							<GoogleMark />
+							Google
+						</Button>
+					)}
+					{enabledProviders.includes("github") && (
+						<Button
+							variant="outline"
+							size="lg"
+							className="w-full justify-center"
+							icon={GithubLogoIcon}
+							loading={socialLoading === "github"}
+							disabled={socialLoading !== null}
+							onClick={() => onSocialSignUp("github")}
+						>
+							GitHub
+						</Button>
+					)}
 				</div>
 			)}
-			{IS_CLOUD && <OrDivider />}
+			{hasSocial && <OrDivider />}
 			<form
 				method="post"
 				onSubmit={registerForm.handleSubmit(onSubmit)}
-				className={IS_CLOUD ? "mt-6 space-y-5" : "mt-8 space-y-5"}
+				className={hasSocial ? "mt-6 space-y-5" : "mt-8 space-y-5"}
 				id="register-form"
 			>
+				<div className="grid grid-cols-2 gap-3">
+					<Field
+						label="First name"
+						error={
+							firstNameError ? { message: firstNameError, match: true } : undefined
+						}
+					>
+						<Input
+							type="text"
+							placeholder="John"
+							autoComplete="given-name"
+							size="lg"
+							{...registerForm.register("firstName")}
+						/>
+					</Field>
+					<Field
+						label="Last name"
+						error={
+							lastNameError ? { message: lastNameError, match: true } : undefined
+						}
+					>
+						<Input
+							type="text"
+							placeholder="Doe"
+							autoComplete="family-name"
+							size="lg"
+							{...registerForm.register("lastName")}
+						/>
+					</Field>
+				</div>
+
 				<Field
 					label="Email"
 					error={emailError ? { message: emailError, match: true } : undefined}
@@ -425,7 +422,7 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 				as="p"
 				DANGEROUS_className="mt-7 text-center leading-relaxed"
 			>
-				By continuing, you agree to the Aether Meet{" "}
+				By continuing, you agree to the Sky Genesis Enterprise{" "}
 				<AuthLink href="https://github.com/skygenesisenterprise/account" external inline>
 					Terms of Service
 				</AuthLink>
@@ -448,7 +445,7 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 			className="flex min-h-svh flex-col bg-zenth-base text-zenth-default"
 		>
 			<Head>
-				<title>Register | Aether Meet</title>
+				<title>Register | {PRODUCT_NAME}</title>
 			</Head>
 			<header className="flex h-20 items-center justify-end gap-4 px-6">
 				<div className="flex items-center gap-3">
@@ -478,7 +475,7 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 						as="h1"
 						DANGEROUS_className="text-center text-[1.75rem] leading-9 tracking-[-0.02em]"
 					>
-						Create your Account
+						Create your account
 					</Text>
 
 					{error && (
@@ -499,53 +496,27 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 }
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-	const helpers = generateServerSideHelper(appRouter, context);
-	// Prefetch the public branding so the onboarding logo and app name render
-	// correctly on the server (no flash of default branding).
-	await helpers.whitelabeling.getPublic.prefetch();
+	let authenticated = false;
+	try {
+		const { user } = await validateRequest(context.req);
+		authenticated = Boolean(user);
+	} catch {
+		authenticated = false;
+	}
 
-	if (IS_CLOUD) {
-		try {
-			const { user, session } = await validateRequest(context.req);
-			if (user) {
-				// The active organization stored on the session may have been
-				// deleted since: persisted memberships decide the destination.
-				const status = await readOnboardingStatus(
-					user.id,
-					session?.activeOrganizationId,
-				);
-				return {
-					redirect: {
-						permanent: false,
-						destination: status.destination ?? MEET_PATH,
-					},
-				};
-			}
-		} catch {}
-
+	if (authenticated) {
 		return {
-			props: {
-				trpcState: helpers.dehydrate(),
-				IS_CLOUD: true,
-			},
+			redirect: { permanent: false, destination: ACCOUNT_HOME_PATH },
 		};
 	}
 
-	const hasAdmin = await isAdminPresent();
-
-	if (hasAdmin) {
-		return {
-			redirect: {
-				permanent: false,
-				destination: LOGIN_PATH,
-			},
-		};
+	const enabledProviders: string[] = [];
+	if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+		enabledProviders.push("google");
+	}
+	if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
+		enabledProviders.push("github");
 	}
 
-	return {
-		props: {
-			trpcState: helpers.dehydrate(),
-			IS_CLOUD: false,
-		},
-	};
+	return { props: { enabledProviders } };
 }

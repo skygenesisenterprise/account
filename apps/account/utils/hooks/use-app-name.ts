@@ -10,11 +10,11 @@ import {
  */
 export function useAppName(): string {
 	const { config } = useWhitelabeling();
-	return config?.appName || "Account";
+	return config?.appName || "My Account";
 }
 
 /** Same as {@link useAppName}, for unauthenticated pages (error, reset, login…). */
 export function useAppNamePublic(): string {
 	const { config } = useWhitelabelingPublic();
-	return config?.appName || "Account";
+	return config?.appName || "My Account";
 }

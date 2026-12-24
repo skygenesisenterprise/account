@@ -90,7 +90,7 @@ const createBetterAuth = () =>
 				allowDifferentEmails: true,
 			},
 		},
-		appName: "Account",
+		appName: "My Account | Sky Genesis Enterprise",
 		// Only register a social provider when its credentials are configured:
 		// an entry with missing env vars makes better-auth warn on every boot
 		// and offers a sign-in path that can never succeed.
@@ -197,48 +197,31 @@ const createBetterAuth = () =>
 						const isLdapRequest = context?.path.includes("/ldap");
 
 						// Directory sign-in provisions its own org membership in the
-						// `/sign-in/ldap` endpoint, so skip the SSO org bootstrap here.
+						// `/sign-in/ldap` endpoint, so skip the org bootstrap here.
 						if (isLdapRequest) {
 							return;
 						}
 
-						if (isSCIMRequest) {
-							const membership = await db.query.member.findFirst({
-								where: eq(schema.member.userId, user.id),
-							});
-							if (membership) {
-								const defaultRole = await resolveOrganizationDefaultRole(
-									membership.organizationId,
-								);
-								if (defaultRole !== membership.role) {
-									await db
-										.update(schema.member)
-										.set({ role: defaultRole })
-										.where(eq(schema.member.id, membership.id));
-								}
-							}
+						// Ordinary personal registration stays organization-independent:
+						// an account exists on its own and joins organizations later.
+						if (!isSCIMRequest) {
 							return;
 						}
 
-						await db.transaction(async (tx) => {
-							const organization = await tx
-								.insert(schema.organization)
-								.values({
-									name: "My Organization",
-									ownerId: user.id,
-									createdAt: new Date(),
-								})
-								.returning()
-								.then((res) => res[0]);
-
-							await tx.insert(schema.member).values({
-								userId: user.id,
-								organizationId: organization?.id || "",
-								role: "owner",
-								createdAt: new Date(),
-								isDefault: true, // Mark first organization as default
-							});
+						const membership = await db.query.member.findFirst({
+							where: eq(schema.member.userId, user.id),
 						});
+						if (membership) {
+							const defaultRole = await resolveOrganizationDefaultRole(
+								membership.organizationId,
+							);
+							if (defaultRole !== membership.role) {
+								await db
+									.update(schema.member)
+									.set({ role: defaultRole })
+									.where(eq(schema.member.id, membership.id));
+							}
+						}
 					},
 				},
 			},

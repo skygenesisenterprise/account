@@ -17,7 +17,7 @@
 #   status      standalone status page (separate product, not part of the stack)
 #   platform    client AND api in one artifact — LAST => default target
 #
-# One official cloud platform image, never one per service: the `account` image
+# One platform image, never one per service: the `account` image
 # is published by .github/workflows/docker-publish.yml, and the role of a
 # container is chosen at runtime rather than at build time:
 #
@@ -161,7 +161,7 @@ ENV ACCOUNT_ROLE=status
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 
 # ---------------------------------------------------------------------------
-# Platform — the single cloud-only image.
+# Platform — the single runtime image.
 #
 # It carries both runtimes, and nothing else:
 #

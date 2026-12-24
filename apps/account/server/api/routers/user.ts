@@ -7,7 +7,6 @@ import {
 	getAccountUrl,
 	getUserByToken,
 	getWebServerSettings,
-	IS_CLOUD,
 	removeUserById,
 	renderInvitationEmail,
 	sendEmailNotification,
@@ -17,7 +16,6 @@ import {
 import { db } from "@account/server/db";
 import {
 	account,
-	apiAssignPermissions,
 	apiFindOneToken,
 	apikey,
 	apiUpdateUser,
@@ -164,9 +162,6 @@ export const userRouter = createTRPCRouter({
 		return resolvePermissions(ctx);
 	}),
 	haveRootAccess: protectedProcedure.query(async ({ ctx }) => {
-		if (!IS_CLOUD) {
-			return false;
-		}
 		if (
 			process.env.USER_ADMIN_ID === ctx.user.id ||
 			ctx.session?.impersonatedBy === process.env.USER_ADMIN_ID
@@ -381,11 +376,7 @@ export const userRouter = createTRPCRouter({
 				userId: z.string(),
 			}),
 		)
-		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return true;
-			}
-
+		.		mutation(async ({ input, ctx }) => {
 			// Ensure the acting user has admin privileges in the active organization
 			if (ctx.user.role !== "owner" && ctx.user.role !== "admin") {
 				throw new TRPCError({
@@ -445,49 +436,30 @@ export const userRouter = createTRPCRouter({
 			return result;
 		}),
 	assignPermissions: withPermission("member", "update")
-		.input(apiAssignPermissions)
+		.input(
+			z.object({
+				id: z.string(),
+			}),
+		)
 		.mutation(async ({ input, ctx }) => {
-			try {
-				const organization = await findOrganizationById(
-					ctx.session?.activeOrganizationId || "",
-				);
-
-				if (organization?.ownerId !== ctx.user.ownerId) {
-					throw new TRPCError({
-						code: "UNAUTHORIZED",
-						message: "You are not allowed to assign permissions",
-					});
-				}
-
-				const { id, accessedGitProviders, accessedServers, ...rest } = input;
-
-				await db
-					.update(member)
-					.set({
-						...rest,
-						...(accessedGitProviders !== undefined
-							? { accessedGitProviders }
-							: {}),
-						...(accessedServers !== undefined ? { accessedServers } : {}),
-					})
-					.where(
-						and(
-							eq(member.userId, input.id),
-							eq(
-								member.organizationId,
-								ctx.session?.activeOrganizationId || "",
-							),
-						),
-					);
-				await audit(ctx, {
-					action: "update",
-					resourceType: "user",
-					resourceId: input.id,
-					metadata: { permissions: rest },
+			const targetMember = await db.query.member.findFirst({
+				where: and(
+					eq(member.userId, input.id),
+					eq(member.organizationId, ctx.session?.activeOrganizationId || ""),
+				),
+			});
+			if (!targetMember) {
+				throw new TRPCError({
+					code: "NOT_FOUND",
+					message: "Member not found",
 				});
-			} catch (error) {
-				throw error;
 			}
+			await audit(ctx, {
+				action: "update",
+				resourceType: "user",
+				resourceId: input.id,
+			});
+			return true;
 		}),
 	getInvitations: protectedProcedure.query(async ({ ctx }) => {
 		return await db.query.invitation.findMany({
@@ -753,13 +725,10 @@ export const userRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				throw new TRPCError({
-					code: "FORBIDDEN",
-					message:
-						"Creating users with initial credentials is only available in self-hosted mode",
-				});
-			}
+			throw new TRPCError({
+				code: "FORBIDDEN",
+				message: "Creating users with initial credentials is not available",
+			});
 
 			if (!ctx.session.activeOrganizationId) {
 				throw new TRPCError({
@@ -790,10 +759,6 @@ export const userRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ input, ctx }) => {
-			if (IS_CLOUD) {
-				return;
-			}
-
 			const notification = await findNotificationById(input.notificationId);
 
 			const email = notification.email;

@@ -1,17 +1,10 @@
 import { TRPCError } from "@trpc/server";
 import { db } from "@account/server/db";
-import { IS_CLOUD, sendInvitationEmail } from "@account/server/index";
 import { insertAuditLog } from "@account/server/services/proprietary/audit-log";
 import { and, desc, eq, exists } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 import { audit } from "@/server/api/utils/audit";
-import {
-	assertMemberLimit,
-	assertOrganizationQuotaInTransaction,
-	getOrganizationLimitForUser,
-	lockOrganizationCreation,
-} from "@/server/api/utils/plan-limits";
 import {
 	invitation,
 	member,
@@ -20,6 +13,7 @@ import {
 	user,
 } from "@/server/db/schema";
 import { createTRPCRouter, protectedProcedure, withPermission } from "../trpc";
+
 export const organizationRouter = createTRPCRouter({
 	create: protectedProcedure
 		.input(
@@ -29,31 +23,17 @@ export const organizationRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			if (ctx.user.role !== "owner" && ctx.user.role !== "admin" && !IS_CLOUD) {
+			if (ctx.user.role !== "owner" && ctx.user.role !== "admin") {
 				throw new TRPCError({
 					code: "FORBIDDEN",
 					message: "Only the organization owner can create an organization",
 				});
 			}
 
-			// The quota is read before the transaction (plan resolution may call the
-			// billing provider) and enforced once the account row is locked, so two
-			// simultaneous creations cannot both pass the same limit.
-			const organizationLimit = IS_CLOUD
-				? await getOrganizationLimitForUser(ctx.user.id)
-				: null;
-
 			// Organization, owner membership and audit entry commit together: an
 			// account never ends up with a workspace it is not a member of, and a
 			// failed creation never leaves an orphan organization behind.
 			return await db.transaction(async (tx) => {
-				await lockOrganizationCreation(tx, ctx.user.id);
-				await assertOrganizationQuotaInTransaction(
-					tx,
-					ctx.user.id,
-					organizationLimit,
-				);
-
 				const [result] = await tx
 					.insert(organization)
 					.values({
@@ -181,7 +161,6 @@ export const organizationRouter = createTRPCRouter({
 			}
 
 			// Only owners can update the organization
-			// Verify the user is either the organization owner or has the owner role
 			const isOwner =
 				org.ownerId === ctx.user.id || userMember.role === "owner";
 
@@ -271,7 +250,6 @@ export const organizationRouter = createTRPCRouter({
 			}
 
 			// Only owners can delete the organization
-			// Verify the user is either the organization owner or has the owner role
 			const isOwner =
 				org.ownerId === ctx.user.id || userMember.role === "owner";
 
@@ -316,10 +294,6 @@ export const organizationRouter = createTRPCRouter({
 		.mutation(async ({ ctx, input }) => {
 			const orgId = ctx.session.activeOrganizationId;
 			const email = input.email.toLowerCase();
-
-			if (IS_CLOUD) {
-				await assertMemberLimit(orgId);
-			}
 
 			// Check if user is already a member
 			const existingUser = await db.query.user.findFirst({
@@ -395,24 +369,6 @@ export const organizationRouter = createTRPCRouter({
 					inviterId: ctx.user.id,
 				})
 				.returning();
-
-			if (IS_CLOUD && created) {
-				const host =
-					process.env.NODE_ENV === "development"
-						? "http://localhost:3000"
-						: "https://dash.account.com";
-				const inviteLink = `${host}/invitation?token=${created.id}`;
-
-				const org = await db.query.organization.findFirst({
-					where: eq(organization.id, orgId),
-				});
-
-				await sendInvitationEmail({
-					email,
-					inviteLink,
-					organizationName: org?.name || "organization",
-				});
-			}
 
 			await audit(ctx, {
 				action: "create",
@@ -507,7 +463,6 @@ export const organizationRouter = createTRPCRouter({
 			}
 
 			// Only owners can change admin roles
-			// Admins can only change member roles
 			if (ctx.user.role === "admin" && target.role === "admin") {
 				throw new TRPCError({
 					code: "FORBIDDEN",

@@ -4,7 +4,7 @@
 # and to build/deploy applications (docker CLI, nixpacks, railpack, plus the few
 # system utilities the deployment pipeline shells out to).
 #
-# Shared by the `dev` and `selfhosted` stages of the Dockerfile so both flavours
+# Shared by the Dockerfile dev and platform stages so every role
 # expose exactly the same commands — a dev container without the docker CLI
 # makes every Docker page (containers, images, volumes, events, disk usage)
 # fail with `docker: not found`.

@@ -1,4 +1,3 @@
-import { IS_CLOUD } from "@account/server";
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
@@ -22,6 +21,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
+import { PRODUCT_NAME } from "@/lib/product";
 import { useWhitelabelingPublic } from "@/utils/hooks/use-whitelabeling";
 
 const loginSchema = z
@@ -97,7 +97,7 @@ export default function Home({ tokenResetPassword }: Props) {
 		return (
 		<div className="flex  h-screen w-full items-center justify-center " >
 			<Head>
-				<title>Reset password | Aether Meet</title>
+				<title>Reset password | {PRODUCT_NAME}</title>
 			</Head>
 			<div className="flex flex-col items-center gap-4 w-full">
 				<CardTitle className="text-2xl font-bold flex flex-row gap-2 items-center">
@@ -189,21 +189,13 @@ export default function Home({ tokenResetPassword }: Props) {
 
 Home.getLayout = (page: ReactElement) => page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-	if (!IS_CLOUD) {
-		return {
-			redirect: {
-				permanent: false,
-				destination: "/",
-			},
-		};
-	}
 	const { token } = context.query;
 
 	if (typeof token !== "string") {
 		return {
 			redirect: {
 				permanent: false,
-				destination: "/",
+				destination: "/login",
 			},
 		};
 	}

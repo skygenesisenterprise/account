@@ -12,6 +12,7 @@ import { useRouter } from "next/router";
 import { type FormEvent, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { PRODUCT_NAME } from "@/lib/product";
 import {
 	getTwoFactorMethod,
 	isCeremonyCancellation,
@@ -20,6 +21,9 @@ import {
 	verifySecurityKeyBackupCode,
 	verifyWebAuthnTwoFactor,
 } from "@/lib/webauthn-two-factor";
+
+/** Destination after the second factor is verified. */
+const ACCOUNT_HOME_PATH = "/account/home";
 
 /** The second factor is the last step of a sign-in the login page started. */
 const LOGIN_PATH = "/login";
@@ -34,14 +38,6 @@ type Factor = "totp" | "securityKey";
 
 /** `loading` until the pending challenge has been read from the server. */
 type PageState = "loading" | "ready" | "expired";
-
-/**
- * Workspace an authenticated user belongs to. Resolved on the server from the
- * session, never from client state or a query parameter.
- */
-function workspaceDestination(organizationId: string | null | undefined) {
-	return organizationId ? `/${organizationId}/home` : "/dashboard/home";
-}
 
 /**
  * Accounts that never picked a factor accept both: the authenticator app is the
@@ -140,12 +136,11 @@ export default function TwoFactorPage() {
 
 	/**
 	 * Completes the sign-in as a document navigation: the next request carries
-	 * the fresh session cookie, so `/login` answers with a redirect to the
-	 * workspace instead of the client guessing the organization.
+	 * the fresh session cookie, so `/account/home` validates it on the server.
 	 */
 	const finish = () => {
 		toast.success("Signed in successfully");
-		window.location.assign(LOGIN_PATH);
+		window.location.assign(ACCOUNT_HOME_PATH);
 	};
 
 	const toggleRecovery = () => {
@@ -487,7 +482,7 @@ export default function TwoFactorPage() {
 			className="flex min-h-svh flex-col bg-zenth-base text-zenth-default"
 		>
 			<Head>
-				<title>Two-factor authentication | Aether Meet</title>
+				<title>Two-factor authentication | {PRODUCT_NAME}</title>
 			</Head>
 			<header className="flex h-20 items-center justify-end gap-4 px-6">
 				<div className="flex items-center gap-3">
@@ -544,12 +539,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 	// A session means this step already passed: the page must not offer a
 	// second factor to a signed-in user.
 	try {
-		const { user, session } = await validateRequest(context.req);
+		const { user } = await validateRequest(context.req);
 		if (user) {
 			return {
 				redirect: {
 					permanent: false,
-					destination: workspaceDestination(session?.activeOrganizationId),
+					destination: ACCOUNT_HOME_PATH,
 				},
 			};
 		}

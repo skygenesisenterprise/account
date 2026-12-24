@@ -18,13 +18,8 @@ import {
 	LayerCard,
 	Text,
 } from "@account/react";
-import {
-	getWebServerSettings,
-	IS_CLOUD,
-	isAdminPresent,
-} from "@account/server";
+import { getWebServerSettings } from "@account/server";
 import { validateRequest } from "@account/server/lib/auth";
-import { readOnboardingStatus } from "@account/server/services/onboarding";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
@@ -34,9 +29,8 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { SignInWithSSO } from "@/components/proprietary/sso/sign-in-with-sso";
 import { authClient } from "@/lib/auth-client";
+import { PRODUCT_NAME } from "@/lib/product";
 import { getTwoFactorMethod } from "@/lib/webauthn-two-factor";
-import { appRouter } from "@/server/api/root";
-import { generateServerSideHelper } from "@/utils/create-server-helpers";
 
 const LoginSchema = z.object({
 	email: z
@@ -48,28 +42,12 @@ const LoginSchema = z.object({
 
 type LoginForm = z.infer<typeof LoginSchema>;
 
-/** Stored locally so the next visit can prefill the account that was used. */
-const SAVED_LOGIN_KEY = "account.saved-login";
+const SAVED_LOGIN_KEY = "my-account.saved-login";
 const LOGIN_PATH = "/login";
-/** The second factor lives on its own page; login only hands the challenge over. */
 const TWO_FACTOR_PATH = "/two-factor";
-/** Destination after the user is signed in. */
-const MEET_PATH = "/meet";
+/** Destination after a successful sign-in. */
+const ACCOUNT_HOME_PATH = "/account/home";
 
-/**
- * Opens the meet page for the account that just signed in.
- */
-async function openWorkspace() {
-	// Document navigation: the next request carries the fresh session.
-	window.location.assign(MEET_PATH);
-}
-
-/**
- * better-auth answers a 2FA account with `twoFactorRedirect` instead of a
- * session: the password step stays pending in its cookie and `/two-factor`
- * owns the challenge. A sign-in response without a user therefore still has a
- * second factor to complete.
- */
 function isSecondFactorPending(data: unknown) {
 	if (!data || typeof data !== "object") return false;
 	const payload = data as { twoFactorRedirect?: boolean; user?: unknown };
@@ -133,17 +111,6 @@ function GoogleMark({ className = "size-4" }: { className?: string }) {
 	);
 }
 
-function MicrosoftMark({ className = "size-4" }: { className?: string }) {
-	return (
-		<svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-			<path fill="#F25022" d="M2 2h9.5v9.5H2z" />
-			<path fill="#7FBA00" d="M12.5 2H22v9.5h-9.5z" />
-			<path fill="#00A4EF" d="M2 12.5h9.5V22H2z" />
-			<path fill="#FFB900" d="M12.5 12.5H22V22h-9.5z" />
-		</svg>
-	);
-}
-
 function OrDivider() {
 	return (
 		<div className="my-6 flex items-center gap-4" aria-hidden="true">
@@ -161,7 +128,6 @@ function OrDivider() {
 	);
 }
 
-/** Text link built on the design-system Link (no app-specific styling). */
 function AuthLink({
 	href,
 	children,
@@ -186,13 +152,13 @@ function AuthLink({
 }
 
 interface Props {
-	IS_CLOUD: boolean;
+	enabledProviders: string[];
 	enforceSSO: boolean;
 }
 
-type SocialProvider = "google" | "github" | "discord" | "microsoft";
+type SocialProvider = "google" | "github" | "discord";
 
-export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
+export default function LoginPage({ enabledProviders, enforceSSO }: Props) {
 	const router = useRouter();
 	const [isLoginLoading, setIsLoginLoading] = useState(false);
 	const [socialLoading, setSocialLoading] = useState<SocialProvider | null>(
@@ -205,13 +171,9 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 	const [showPassword, setShowPassword] = useState(false);
 	const loginForm = useForm<LoginForm>({
 		resolver: zodResolver(LoginSchema),
-		defaultValues: {
-			email: "",
-			password: "",
-		},
+		defaultValues: { email: "", password: "" },
 	});
 
-	// The identity provider redirects back with ?error=… when a sign-in fails.
 	useEffect(() => {
 		const queryError = router.query.error;
 		if (!queryError) return;
@@ -222,10 +184,10 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 
 		setError(
 			normalized.includes("account not linked")
-				? "This account already exists but isn't linked to that sign-in provider yet. Contact your administrator to link it."
+				? "This account exists but is not linked to that sign-in provider yet."
 				: normalized.includes("access denied")
 					? "Access was denied by the identity provider."
-					: "We couldn't complete sign-in. Please try again or contact your administrator.",
+					: "We couldn't complete sign-in. Please try again.",
 		);
 
 		const { error: _removed, ...rest } = router.query;
@@ -235,7 +197,6 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [router.query.error]);
 
-	// Prefill with the account saved on this browser.
 	useEffect(() => {
 		const saved = readSavedLogin();
 		if (!saved) return;
@@ -246,13 +207,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	// A password step may already be pending when the browser comes back here
-	// (back button, reload or an identity-provider callback). The method
-	// endpoint reads that pending challenge, so login hands the account's second
-	// factor over to its own page instead of asking for the password again.
 	useEffect(() => {
-		// `?restart=1` is the deliberate way back from /two-factor: it must not
-		// bounce the user straight into the challenge again.
 		if (router.query.restart) return;
 
 		let cancelled = false;
@@ -284,8 +239,8 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 		try {
 			const { error } = await authClient.signIn.social({
 				provider,
-				callbackURL: MEET_PATH,
-				newUserCallbackURL: MEET_PATH,
+				callbackURL: ACCOUNT_HOME_PATH,
+				newUserCallbackURL: ACCOUNT_HOME_PATH,
 				errorCallbackURL: LOGIN_PATH,
 			});
 			if (error) {
@@ -307,6 +262,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 
 	const onSubmit = async (values: LoginForm) => {
 		setIsLoginLoading(true);
+		setError(null);
 		try {
 			const { data, error } = await authClient.signIn.email({
 				email: values.email,
@@ -331,8 +287,6 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 
 			persistLogin(values.email, "password");
 
-			// better-auth kept a pending challenge in its cookie. The dedicated
-			// page owns the second factor, so login only navigates to it.
 			if (isSecondFactorPending(data)) {
 				toast.info("Please complete your second factor");
 				window.location.assign(TWO_FACTOR_PATH);
@@ -340,7 +294,8 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 			}
 
 			toast.success("Logged in successfully");
-			await openWorkspace();
+			// Document navigation so the next request carries the fresh session.
+			window.location.assign(ACCOUNT_HOME_PATH);
 		} catch {
 			toast.error("An error occurred while logging in");
 		} finally {
@@ -350,70 +305,45 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 
 	const passwordError = loginForm.formState.errors.password?.message;
 	const emailError = loginForm.formState.errors.email?.message;
+	const showSocial = enabledProviders.length > 0;
 
 	const loginPanel = (
 		<>
-			{" "}
-			{IS_CLOUD && (
+			{showSocial && (
 				<div className="mt-6 grid grid-cols-2 gap-2">
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						loading={socialLoading === "google"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignIn("google")}
-					>
-						<GoogleMark />
-						Google
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						icon={GithubLogoIcon}
-						loading={socialLoading === "github"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignIn("github")}
-					>
-						GitHub
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						icon={DiscordLogoIcon}
-						loading={socialLoading === "discord"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignIn("discord")}
-					>
-						Discord
-					</Button>
-					<Button
-						variant="outline"
-						size="lg"
-						className="w-full justify-center"
-						loading={socialLoading === "microsoft"}
-						disabled={socialLoading !== null}
-						onClick={() => onSocialSignIn("microsoft")}
-					>
-						<MicrosoftMark />
-						Microsoft
-					</Button>
+					{enabledProviders.includes("google") && (
+						<Button
+							variant="outline"
+							size="lg"
+							className="w-full justify-center"
+							loading={socialLoading === "google"}
+							disabled={socialLoading !== null}
+							onClick={() => onSocialSignIn("google")}
+						>
+							<GoogleMark />
+							Google
+						</Button>
+					)}
+					{enabledProviders.includes("github") && (
+						<Button
+							variant="outline"
+							size="lg"
+							className="w-full justify-center"
+							icon={GithubLogoIcon}
+							loading={socialLoading === "github"}
+							disabled={socialLoading !== null}
+							onClick={() => onSocialSignIn("github")}
+						>
+							GitHub
+						</Button>
+					)}
 				</div>
 			)}
-			{IS_CLOUD && (
-				<div className="mt-2">
-					{/* Managed cloud always offers SSO: an organization may not have a
-					    source configured, so the local form remains the fallback. */}
-					<SignInWithSSO />
-				</div>
-			)}
-			{IS_CLOUD && <OrDivider />}
+			{showSocial && <OrDivider />}
 			<form
 				method="post"
 				onSubmit={loginForm.handleSubmit(onSubmit)}
-				className={IS_CLOUD ? "mt-6 space-y-5" : "mt-8 space-y-5"}
+				className={showSocial ? "mt-6 space-y-5" : "mt-8 space-y-5"}
 				id="login-form"
 			>
 				<Field
@@ -543,24 +473,13 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 				)}
 			</div>
 			<div className="mt-6 space-y-1 text-center">
-				{IS_CLOUD && (
-					<Text variant="secondary" size="sm">
-						Don&apos;t have an account?{" "}
-						<AuthLink href="/register">Sign up</AuthLink>
-					</Text>
-				)}
+				<Text variant="secondary" size="sm">
+					Don&apos;t have an account?{" "}
+					<AuthLink href="/register">Sign up</AuthLink>
+				</Text>
 				<Text variant="secondary" size="sm">
 					Forgot your email or password?{" "}
-					{IS_CLOUD ? (
-						<AuthLink href="/reset-password">Reset it</AuthLink>
-					) : (
-						<AuthLink
-							href="https://github.com/skygenesisenterprise/account/blob/master/docs/content/docs/core/reset-password.mdx"
-							external
-						>
-							Reset it
-						</AuthLink>
-					)}
+					<AuthLink href="/reset-password">Reset it</AuthLink>
 				</Text>
 			</div>
 			<Text
@@ -569,7 +488,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 				as="p"
 				DANGEROUS_className="mt-7 text-center leading-relaxed"
 			>
-				By continuing, you agree to the Aether Meet{" "}
+				By continuing, you agree to the Sky Genesis Enterprise{" "}
 				<AuthLink href="https://github.com/skygenesisenterprise/account" external inline>
 					Terms of Service
 				</AuthLink>
@@ -592,7 +511,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 			className="flex min-h-svh flex-col bg-zenth-base text-zenth-default"
 		>
 			<Head>
-				<title>Sign in | Aether Meet</title>
+				<title>Sign in | {PRODUCT_NAME}</title>
 			</Head>
 			<header className="flex h-20 items-center justify-end gap-4 px-6">
 				<div className="flex items-center gap-3">
@@ -605,11 +524,9 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 						<GlobeIcon className="size-4" aria-hidden="true" />
 						English
 					</Text>
-					{IS_CLOUD && (
-						<Button variant="outline" onClick={() => router.push("/register")}>
-							Sign up
-						</Button>
-					)}
+					<Button variant="outline" onClick={() => router.push("/register")}>
+						Sign up
+					</Button>
 				</div>
 			</header>
 
@@ -624,7 +541,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 						as="h1"
 						DANGEROUS_className="text-center text-[1.75rem] leading-9 tracking-[-0.02em]"
 					>
-						Sign in to Aether Meet
+						Sign in to My Account
 					</Text>
 
 					{error && (
@@ -637,7 +554,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 						/>
 					)}
 
-					{!IS_CLOUD && enforceSSO ? (
+					{enforceSSO ? (
 						<div className="mt-8 space-y-4">
 							<Banner
 								variant="secondary"
@@ -657,72 +574,37 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 }
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
-	const helpers = generateServerSideHelper(appRouter, context);
-	// Prefetch the public branding so the login logo and app name render
-	// correctly on the server (no flash of default branding).
-	await helpers.whitelabeling.getPublic.prefetch();
+	let authenticated = false;
+	try {
+		const { user } = await validateRequest(context.req);
+		authenticated = Boolean(user);
+	} catch {
+		authenticated = false;
+	}
 
-	if (IS_CLOUD) {
-		try {
-			const { user, session } = await validateRequest(context.req);
-			if (user) {
-				// The workspace stored on the session may have been deleted since:
-				// only persisted memberships decide where the account belongs.
-				const status = await readOnboardingStatus(
-					user.id,
-					session?.activeOrganizationId,
-				);
-				return {
-					redirect: {
-						permanent: false,
-						destination: status.destination ?? MEET_PATH,
-					},
-				};
-			}
-		} catch {}
-
+	if (authenticated) {
 		return {
-			props: {
-				trpcState: helpers.dehydrate(),
-				IS_CLOUD: IS_CLOUD,
-				enforceSSO: false,
-			},
+			redirect: { permanent: false, destination: ACCOUNT_HOME_PATH },
 		};
 	}
 
-	const hasAdmin = await isAdminPresent();
-
-	if (!hasAdmin) {
-		return {
-			redirect: {
-				permanent: false,
-				destination: "/register",
-			},
-		};
+	const enabledProviders: string[] = [];
+	if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+		enabledProviders.push("google");
+	}
+	if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
+		enabledProviders.push("github");
 	}
 
-	const { user, session } = await validateRequest(context.req);
-
-	if (user) {
-		const status = await readOnboardingStatus(
-			user.id,
-			session?.activeOrganizationId,
-		);
-		return {
-			redirect: {
-				permanent: false,
-				destination: status.destination ?? MEET_PATH,
-			},
-		};
+	let enforceSSO = false;
+	try {
+		const settings = await getWebServerSettings();
+		enforceSSO = settings?.enforceSSO ?? false;
+	} catch {
+		enforceSSO = false;
 	}
-
-	const webServerSettings = await getWebServerSettings();
 
 	return {
-		props: {
-			trpcState: helpers.dehydrate(),
-			hasAdmin,
-			enforceSSO: webServerSettings?.enforceSSO ?? false,
-		},
+		props: { enabledProviders, enforceSSO },
 	};
 }

@@ -1,4 +1,3 @@
-import { IS_CLOUD } from "@account/server/constants";
 import { getWebServerSettings } from "@account/server/services/web-server-settings";
 
 export interface PublicWhitelabelingConfig {
@@ -17,15 +16,9 @@ export interface PublicWhitelabelingConfig {
 /**
  * Public whitelabeling config for unauthenticated contexts (login page, SSR
  * document shell). No active organization/session is available here.
- *
- * Whitelabeling is a self-hosted-only feature; Account has a fixed brand
- * and therefore returns null.
  */
 export const getPublicWhitelabelingConfig =
 	async (): Promise<PublicWhitelabelingConfig | null> => {
-		if (IS_CLOUD) {
-			return null;
-		}
 		const settings = await getWebServerSettings();
 		const config = settings?.whitelabelingConfig;
 		if (!config) return null;

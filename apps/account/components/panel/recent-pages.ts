@@ -14,13 +14,19 @@ export function updateRecentPages(
 	].slice(0, MAX_RECENT_PAGES);
 }
 
-function storageKey(organizationId: string, userEmail: string): string {
-	return `account:recent-pages:${organizationId}:${encodeURIComponent(
-		userEmail.trim().toLowerCase(),
-	)}`;
+/**
+ * Recent-page tracking is scoped to the authenticated user, not to an
+ * organization. Two users sharing a browser never see each other's entries,
+ * and sign-out clears the namespace for the user.
+ */
+function storageKey(userKey: string): string {
+	const safe = userKey.trim().toLowerCase() || "anonymous";
+	return `my-account:recent-pages:${encodeURIComponent(safe)}`;
 }
 
-function isRecentNavigationPage(value: unknown): value is RecentNavigationPage {
+function isRecentNavigationPage(
+	value: unknown,
+): value is RecentNavigationPage {
 	if (!value || typeof value !== "object") return false;
 	const page = value as Record<string, unknown>;
 	return (
@@ -37,36 +43,44 @@ function readRecentPages(key: string): RecentNavigationPage[] {
 	try {
 		const serialized = window.localStorage.getItem(key);
 		if (!serialized) return [];
-
 		const parsed: unknown = JSON.parse(serialized);
-		if (!Array.isArray(parsed)) {
-			throw new TypeError("Recent page data must be an array.");
-		}
-
-		const pages = parsed.filter(isRecentNavigationPage);
-		if (pages.length !== parsed.length) {
-			console.warn("Some invalid recent page entries were ignored.");
-		}
-		return pages.slice(0, MAX_RECENT_PAGES);
-	} catch (error) {
-		console.error("Could not read recent pages from local storage.", error);
+		if (!Array.isArray(parsed)) return [];
+		return parsed
+			.filter(isRecentNavigationPage)
+			.filter((page) => page.path.startsWith("account/"))
+			.slice(0, MAX_RECENT_PAGES);
+	} catch {
 		return [];
 	}
 }
 
-function writeRecentPages(key: string, pages: RecentNavigationPage[]): void {
+function writeRecentPages(
+	key: string,
+	pages: RecentNavigationPage[],
+): void {
 	try {
 		window.localStorage.setItem(key, JSON.stringify(pages));
-	} catch (error) {
-		console.error("Could not save recent pages to local storage.", error);
+	} catch {
+		// Storage can be unavailable (private mode, quota): navigation still works.
 	}
 }
 
+/** Clears a user's local navigation history (called on sign-out). */
+export function clearRecentPages(userKey: string): void {
+	if (typeof window === "undefined") return;
+	const key = storageKey(userKey);
+	try {
+		window.localStorage.removeItem(key);
+	} catch {
+		// Ignore storage errors.
+	}
+	window.dispatchEvent(new CustomEvent(RECENT_PAGES_EVENT, { detail: key }));
+}
+
 export function useRecentPages(
-	organizationId: string,
-	userEmail: string,
+	userKey: string,
 ): [RecentNavigationPage[], (page: RecentNavigationPage) => void] {
-	const key = storageKey(organizationId, userEmail);
+	const key = storageKey(userKey);
 	const [state, setState] = useState<{
 		key: string;
 		pages: RecentNavigationPage[];
@@ -79,9 +93,7 @@ export function useRecentPages(
 			if (event.key === key) sync();
 		};
 		const handleUpdate = (event: Event) => {
-			if (event instanceof CustomEvent && event.detail === key) {
-				sync();
-			}
+			if (event instanceof CustomEvent && event.detail === key) sync();
 		};
 
 		sync();
