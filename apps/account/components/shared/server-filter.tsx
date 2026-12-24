@@ -2,7 +2,6 @@ import { Loader2, PlusIcon, ServerIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { Fragment, type ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -17,8 +16,6 @@ import {
 } from "@/components/ui/select";
 import { api } from "@/utils/api";
 
-const ACCOUNT_SERVER = "account-server";
-
 interface Props {
 	children: (serverId?: string) => ReactNode;
 	/**
@@ -32,8 +29,6 @@ export const ServerFilter = ({ children, emptyAction }: Props) => {
 	const router = useRouter();
 	const { data: servers, isLoading: isLoadingServers } =
 		api.server.withSSHKey.useQuery();
-	const { data: isCloud, isLoading: isLoadingCloud } =
-		api.settings.isCloud.useQuery();
 	const { data: permissions } = api.user.getPermissions.useQuery();
 
 	const queryServerId =
@@ -44,26 +39,24 @@ export const ServerFilter = ({ children, emptyAction }: Props) => {
 	const selectedServer = servers?.find(
 		(server) => server.serverId === queryServerId,
 	);
-	// Cloud has no local Account server, so fall back to the first remote server
+	// There is no local Account server, so fall back to the first remote server
 	const serverId = selectedServer
 		? selectedServer.serverId
-		: isCloud
-			? servers?.[0]?.serverId
-			: undefined;
+		: servers?.[0]?.serverId;
 
 	const setServerId = (value: string) => {
 		const { serverId: _current, ...query } = router.query;
 		router.replace(
 			{
 				pathname: router.pathname,
-				query: value === ACCOUNT_SERVER ? query : { ...query, serverId: value },
+				query: { ...query, serverId: value },
 			},
 			undefined,
 			{ shallow: true },
 		);
 	};
 
-	if (isLoadingServers || isLoadingCloud) {
+	if (isLoadingServers) {
 		return (
 			<Card className="bg-sidebar p-2.5 rounded-xl w-full">
 				<div className="rounded-xl bg-background shadow-md flex flex-col gap-2 items-center justify-center min-h-[60vh]">
@@ -76,7 +69,7 @@ export const ServerFilter = ({ children, emptyAction }: Props) => {
 		);
 	}
 
-	if (isCloud && !servers?.length) {
+	if (!servers?.length) {
 		return (
 			<Card className="bg-sidebar p-2.5 rounded-xl w-full">
 				<div className="rounded-xl bg-background shadow-md flex flex-col items-center justify-center gap-5 min-h-[60vh] border border-dashed px-4">

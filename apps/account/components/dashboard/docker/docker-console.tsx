@@ -46,9 +46,7 @@ export const DockerConsole = () => {
 	const [isRefreshing, setIsRefreshing] = useState(false);
 	const { data: permissions } = api.user.getPermissions.useQuery();
 	const serversQuery = api.server.withSSHKey.useQuery();
-	const cloudQuery = api.settings.isCloud.useQuery();
 	const servers = serversQuery.data;
-	const isCloud = cloudQuery.data;
 
 	const requestedServerId =
 		typeof router.query.serverId === "string"
@@ -57,37 +55,23 @@ export const DockerConsole = () => {
 	const selectedServer = servers?.find(
 		(server) => server.serverId === requestedServerId,
 	);
-	const targetCount = (servers?.length ?? 0) + Number(isCloud === false);
+	const targetCount = servers?.length ?? 0;
 	const selectedTarget =
 		requestedServerId === "local"
 			? "local"
 			: (selectedServer?.serverId ??
-				(targetCount === 1
-					? isCloud === false
-						? "local"
-						: (servers?.[0]?.serverId ?? "all")
-					: "all"));
+				(targetCount === 1 ? (servers?.[0]?.serverId ?? "all") : "all"));
 
-	const targets = useMemo<EngineTarget[]>(() => {
-		const list: EngineTarget[] = [];
-		if (isCloud === false) {
-			list.push({
-				id: "local",
-				serverId: undefined,
-				serverName: "Account instance",
-				local: true,
-			});
-		}
-		for (const server of servers ?? []) {
-			list.push({
+	const targets = useMemo<EngineTarget[]>(
+		() =>
+			(servers ?? []).map((server) => ({
 				id: server.serverId,
 				serverId: server.serverId,
 				serverName: server.name,
 				local: false,
-			});
-		}
-		return list;
-	}, [isCloud, servers]);
+			})),
+		[servers],
+	);
 
 	const visibleTargets =
 		selectedTarget === "all"
@@ -121,9 +105,9 @@ export const DockerConsole = () => {
 		}
 	};
 
-	const isLoading = serversQuery.isPending || cloudQuery.isPending;
-	const isError = serversQuery.isError || cloudQuery.isError;
-	const errorMessage = serversQuery.error?.message ?? cloudQuery.error?.message;
+	const isLoading = serversQuery.isPending;
+	const isError = serversQuery.isError;
+	const errorMessage = serversQuery.error?.message;
 	const canCreateServer = !!permissions?.server.create;
 
 	return (
@@ -148,11 +132,6 @@ export const DockerConsole = () => {
 								</SelectTrigger>
 								<SelectContent>
 									<SelectItem value="all">All engines</SelectItem>
-									{isCloud === false && (
-										<SelectItem value="local">
-											Account instance (Local)
-										</SelectItem>
-									)}
 									{servers?.map((server) => (
 										<SelectItem key={server.serverId} value={server.serverId}>
 											{server.name}

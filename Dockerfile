@@ -17,10 +17,9 @@
 #   status      standalone status page (separate product, not part of the stack)
 #   platform    client AND api in one artifact — LAST => default target
 #
-# One official image for both contexts, never one per service: `self` and `cloud`
-# publish the same `account` image with different build args
-# (.github/workflows/docker-publish.yml), and the role of a container is chosen
-# at runtime rather than at build time:
+# One official cloud platform image, never one per service: the `account` image
+# is published by .github/workflows/docker-publish.yml, and the role of a
+# container is chosen at runtime rather than at build time:
 #
 #   ACCOUNT_ROLE=client   `next start`                    (port 3000)
 #   ACCOUNT_ROLE=api      `node dist/server.mjs`          (port 4000)
@@ -162,7 +161,7 @@ ENV ACCOUNT_ROLE=status
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 
 # ---------------------------------------------------------------------------
-# Platform — the single image of the self and cloud contexts.
+# Platform — the single cloud-only image.
 #
 # It carries both runtimes, and nothing else:
 #
@@ -173,9 +172,7 @@ ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 #                 jobs. It is the only role that receives database and Redis
 #                 credentials, and the only one that applies migrations.
 #
-# The edition is baked in as a default (`ACCOUNT_FLAVOR` /
-# `ACCOUNT_PRODUCT`, the values docker-publish.yml passes) and can be
-# overridden at runtime, which is what `make docker-up self|cloud` does.
+# One platform, one image; only the runtime mode (dev/prod) varies.
 # ---------------------------------------------------------------------------
 FROM base AS platform
 WORKDIR /app
@@ -204,10 +201,6 @@ RUN groupadd --system --gid 1001 aether \
     && chown -R aether:aether /app
 
 ARG ACCOUNT_VERSION=dev
-ARG ACCOUNT_FLAVOR=selfhosted
-ARG ACCOUNT_PRODUCT=self
-ENV ACCOUNT_FLAVOR=${ACCOUNT_FLAVOR}
-ENV ACCOUNT_PRODUCT=${ACCOUNT_PRODUCT}
 LABEL org.opencontainers.image.title="account" \
       org.opencontainers.image.description="Account platform — client and API in one image" \
       org.opencontainers.image.source="https://github.com/skygenesisenterprise/account" \

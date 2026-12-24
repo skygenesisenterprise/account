@@ -3,18 +3,16 @@ import { useRouter } from "next/router";
 import Script from "next/script";
 import { useEffect } from "react";
 import { GTM_ID, pushToDataLayer } from "@/lib/analytics";
-import { api } from "@/utils/api";
 
 /**
  * Loads Google Tag Manager, the HubSpot marketing tag, and OpenPanel
- * product analytics on the cloud version only, and translates tracking
- * query params appended by the auth/billing flows (?signup=...,
- * ?subscription=new) into dataLayer events.
+ * product analytics in production, and translates tracking query params
+ * appended by the auth/billing flows (?signup=..., ?subscription=new) into
+ * dataLayer events.
  */
 export const Analytics = () => {
 	const router = useRouter();
-	const { data: isCloud } = api.settings.isCloud.useQuery();
-	const enabled = isCloud === true && process.env.NODE_ENV === "production";
+	const enabled = process.env.NODE_ENV === "production";
 
 	useEffect(() => {
 		if (!enabled || !router.isReady) {

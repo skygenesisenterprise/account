@@ -23,9 +23,9 @@
 #   dev    ACCOUNT_MODE=development ACCOUNT_BUILD_TARGET=dev \
 #          NODE_ENV=development docker compose --profile dev up --build --watch
 #
-# `make docker-up [self|cloud]` and `make docker-dev [self|cloud]` set that whole
-# environment for you — they are the supported entry points, because a Compose file
-# cannot switch a service's build target from a profile.
+# `make docker-up` and `make docker-dev` set that whole environment for you —
+# they are the supported entry points, because a Compose file cannot switch a
+# service's build target from a profile.
 #
 # Each service belongs to both profiles and reads its mode from the environment:
 #
@@ -88,15 +88,6 @@ x-api-environment: &api-environment
   # localhost:3000 stays trusted for direct access.
   BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.account.localhost}
   BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.account.localhost,http://localhost:3000,http://127.0.0.1:3000}
-  # --- Environment (self | cloud) -------------------------------------------
-  # `self` is the self-hosted platform and `cloud` is Account Cloud. Both
-  # run the same image and services: the environment only changes runtime
-  # behaviour (IS_CLOUD and ACCOUNT_PRODUCT), never the container
-  # topology. Selected by the Makefile:
-  #   make docker-up self | make docker-up cloud
-  ACCOUNT_FLAVOR: ${ACCOUNT_FLAVOR:-selfhosted}
-  ACCOUNT_PRODUCT: ${ACCOUNT_PRODUCT:-self}
-  IS_CLOUD: ${IS_CLOUD:-false}
   # Browser-facing origin of the API, used for the WebSocket connection.
   NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
   # Legacy Templates gallery (inherited from Notploy): off by default. Both flags
@@ -193,13 +184,12 @@ services:
       target: ${ACCOUNT_BUILD_TARGET:-platform}
       args:
         # Both services build the same image: keep the exact same args on `api`
-        # so a later build cannot overwrite the self/cloud context of this one.
+        # so a later build cannot diverge from this one.
         # Baked into the browser bundle: origin used for the WebSocket connection.
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
         NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED: ${NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED:-false}
         ACCOUNT_VERSION: ${ACCOUNT_VERSION:-latest}
-    # The same image as `api`: the edition (self | cloud) picks the tag,
-    # the role decides what the container runs.
+    # The same image as `api`: the role decides what the container runs.
     image: ${ACCOUNT_IMAGE:-ghcr.io/skygenesisenterprise/account}:${ACCOUNT_VERSION:-latest}
     container_name: account-client
     restart: unless-stopped
@@ -312,8 +302,6 @@ services:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
         NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED: ${NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED:-false}
         ACCOUNT_VERSION: ${ACCOUNT_VERSION:-latest}
-        ACCOUNT_FLAVOR: ${ACCOUNT_FLAVOR:-selfhosted}
-        ACCOUNT_PRODUCT: ${ACCOUNT_PRODUCT:-self}
     image: ${ACCOUNT_IMAGE:-ghcr.io/skygenesisenterprise/account}:${ACCOUNT_VERSION:-latest}
     container_name: account-api
     restart: unless-stopped

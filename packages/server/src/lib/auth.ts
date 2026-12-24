@@ -8,14 +8,9 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { admin, organization, twoFactor } from "better-auth/plugins";
 import { and, desc, eq } from "drizzle-orm";
-import { IS_CLOUD } from "../constants";
 import { db } from "../db";
 import * as schema from "../db/schema";
-import {
-	getTrustedOrigins,
-	getTrustedProviders,
-	getUserByToken,
-} from "../services/admin";
+import { getTrustedOrigins, getTrustedProviders } from "../services/admin";
 import { createAuditLog } from "../services/proprietary/audit-log";
 import { resolveOrganizationDefaultRole } from "../services/role";
 import {
@@ -44,7 +39,7 @@ const resolveTrustedOrigins = async (
 	input?: Request | { request?: Request },
 ) => {
 	const request = coerceTrustedOriginRequest(input);
-	const includeLocalDefaults = !IS_CLOUD && process.env.NODE_ENV !== "production";
+	const includeLocalDefaults = process.env.NODE_ENV !== "production";
 
 	try {
 		return buildTrustedOrigins({
@@ -65,21 +60,9 @@ const resolveTrustedOrigins = async (
 
 /**
  * Whether direct password/social sign-in is disabled in favour of SSO.
- * Configured generically via `ACCOUNT_ENFORCE_SSO`, with a fallback to the
- * legacy self-hosted setting column for existing installations.
+ * Configured generically via `ACCOUNT_ENFORCE_SSO`.
  */
-const isSsoEnforced = async (): Promise<boolean> => {
-	if (process.env.ACCOUNT_ENFORCE_SSO === "true") return true;
-	if (IS_CLOUD) return false;
-	try {
-		const legacy = await db.query.webServerSettings.findFirst({
-			columns: { enforceSSO: true },
-		});
-		return legacy?.enforceSSO ?? false;
-	} catch {
-		return false;
-	}
-};
+const isSsoEnforced = (): boolean => process.env.ACCOUNT_ENFORCE_SSO === "true";
 
 const createBetterAuth = () =>
 	betterAuth({
@@ -92,26 +75,11 @@ const createBetterAuth = () =>
 			"/organization/create",
 			"/organization/update",
 			"/organization/delete",
-			...(!IS_CLOUD ? ["/verify-email"] : []),
 		],
 		secret: betterAuthSecret,
 		onAPIError: {
 			errorURL: "/",
 		},
-		...(!IS_CLOUD
-			? {
-					advanced: {
-						useSecureCookies: false,
-						defaultCookieAttributes: {
-							sameSite: "lax",
-							secure: false,
-							httpOnly: true,
-							path: "/",
-						},
-					},
-				}
-			: {}),
-
 		account: {
 			accountLinking: {
 				enabled: true,
@@ -174,7 +142,7 @@ const createBetterAuth = () =>
 					ctx.path === "/webauthn-2fa/generate-options" ||
 					ctx.path === "/webauthn-2fa/verify";
 
-				if (isBlockedAuthPath && (await isSsoEnforced())) {
+				if (isBlockedAuthPath && isSsoEnforced()) {
 					throw new APIError("FORBIDDEN", {
 						message:
 							"SSO is enforced. Direct password and social sign-in are disabled.",
@@ -187,20 +155,17 @@ const createBetterAuth = () =>
 			autoSignInAfterVerification: true,
 			sendOnSignIn: true,
 			sendVerificationEmail: async ({ user, url }) => {
-				if (IS_CLOUD) {
-					await sendVerificationEmail({
-						userName: user.name || "User",
-						email: user.email,
-						verificationUrl: url,
-					});
-				}
+				await sendVerificationEmail({
+					userName: user.name || "User",
+					email: user.email,
+					verificationUrl: url,
+				});
 			},
 		},
 		emailAndPassword: {
 			enabled: true,
-			autoSignIn: !IS_CLOUD,
-			requireEmailVerification:
-				IS_CLOUD && process.env.NODE_ENV === "production",
+			autoSignIn: false,
+			requireEmailVerification: process.env.NODE_ENV === "production",
 			password: {
 				async hash(password) {
 					return bcrypt.hashSync(password, 10);
@@ -226,60 +191,10 @@ const createBetterAuth = () =>
 						if (context?.path.includes("/scim")) {
 							return { data: { emailVerified: true } };
 						}
-						if (!IS_CLOUD) {
-							const xAccountToken =
-								context?.request?.headers?.get("x-account-token");
-							if (xAccountToken) {
-								let invitation: Awaited<ReturnType<typeof getUserByToken>>;
-								try {
-									invitation = await getUserByToken(xAccountToken);
-								} catch {
-									throw new APIError("BAD_REQUEST", {
-										message: "Invalid invitation token",
-									});
-								}
-								if (invitation.isExpired) {
-									throw new APIError("BAD_REQUEST", {
-										message: "Invitation has expired",
-									});
-								}
-								if (invitation.status !== "pending") {
-									throw new APIError("BAD_REQUEST", {
-										message: "Invitation has already been used",
-									});
-								}
-								if (
-									_user.email.toLowerCase().trim() !==
-									invitation.email.toLowerCase().trim()
-								) {
-									throw new APIError("BAD_REQUEST", {
-										message: "Email does not match invitation",
-									});
-								}
-							} else {
-								const isSSORequest = context?.path.includes("/sso");
-								const isLdapRequest = context?.path.includes("/ldap");
-								if (isSSORequest || isLdapRequest) {
-									return;
-								}
-								const isAdminPresent = await db.query.member.findFirst({
-									where: eq(schema.member.role, "owner"),
-								});
-								if (isAdminPresent) {
-									throw new APIError("BAD_REQUEST", {
-										message: "Admin is already created",
-									});
-								}
-							}
-						}
 					},
 					after: async (user, context) => {
-						const isSSORequest = context?.path.includes("/sso");
 						const isSCIMRequest = context?.path.includes("/scim");
 						const isLdapRequest = context?.path.includes("/ldap");
-						const isAdminPresent = await db.query.member.findFirst({
-							where: eq(schema.member.role, "owner"),
-						});
 
 						// Directory sign-in provisions its own org membership in the
 						// `/sign-in/ldap` endpoint, so skip the SSO org bootstrap here.
@@ -305,53 +220,25 @@ const createBetterAuth = () =>
 							return;
 						}
 
-						if (IS_CLOUD || !isAdminPresent) {
-							await db.transaction(async (tx) => {
-								const organization = await tx
-									.insert(schema.organization)
-									.values({
-										name: "My Organization",
-										ownerId: user.id,
-										createdAt: new Date(),
-									})
-									.returning()
-									.then((res) => res[0]);
-
-								await tx.insert(schema.member).values({
-									userId: user.id,
-									organizationId: organization?.id || "",
-									role: "owner",
+						await db.transaction(async (tx) => {
+							const organization = await tx
+								.insert(schema.organization)
+								.values({
+									name: "My Organization",
+									ownerId: user.id,
 									createdAt: new Date(),
-									isDefault: true, // Mark first organization as default
-								});
-							});
-						} else if (isSSORequest) {
-							const providerId = context?.params?.providerId;
-							if (!providerId) {
-								throw new APIError("BAD_REQUEST", {
-									message: "Provider ID is required",
-								});
-							}
-							const provider = await db.query.ssoProvider.findFirst({
-								where: eq(schema.ssoProvider.providerId, providerId),
-							});
+								})
+								.returning()
+								.then((res) => res[0]);
 
-							if (!provider) {
-								throw new APIError("BAD_REQUEST", {
-									message: "Provider not found",
-								});
-							}
-							const defaultRole = provider.organizationId
-								? await resolveOrganizationDefaultRole(provider.organizationId)
-								: "member";
-							await db.insert(schema.member).values({
+							await tx.insert(schema.member).values({
 								userId: user.id,
-								organizationId: provider?.organizationId || "",
-								role: defaultRole,
+								organizationId: organization?.id || "",
+								role: "owner",
 								createdAt: new Date(),
-								isDefault: true,
+								isDefault: true, // Mark first organization as default
 							});
-						}
+						});
 					},
 				},
 			},
@@ -484,14 +371,9 @@ const createBetterAuth = () =>
 					maximumRolesPerOrganization: 10,
 				},
 			}),
-			// Self-hosted needs the admin plugin too: SCIM deactivation (active: false)
-			// maps to the admin plugin's `banned` field and is rejected without it.
-			// adminRoles: [] keeps every /admin/* endpoint locked on self-hosted.
-			admin(
-				IS_CLOUD
-					? { adminUserIds: [process.env.USER_ADMIN_ID as string] }
-					: { adminRoles: [] },
-			),
+			// SCIM deactivation (active: false) maps to the admin plugin's
+			// `banned` field and is rejected without it.
+			admin({ adminUserIds: [process.env.USER_ADMIN_ID as string] }),
 		],
 	});
 

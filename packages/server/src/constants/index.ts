@@ -1,46 +1,15 @@
 import path from "node:path";
 
 /**
- * General server configuration for the standalone Account backend.
+ * General server configuration for the Account backend.
  *
  * This module has no infrastructure-administration dependency (no Docker,
- * SSH, Traefik, DNS or certificate authority client). Account must boot
- * in a standalone, private, enterprise or cloud deployment with only its own
- * runtime dependencies.
+ * SSH, Traefik, DNS or certificate authority client). Account has a single
+ * hosting model and boots with only its own runtime dependencies.
  */
 
-export const IS_CLOUD = process.env.IS_CLOUD === "true";
-
-/** Legacy flavour hint, kept for display compatibility. */
-export const ACCOUNT_FLAVOR = process.env.ACCOUNT_FLAVOR;
-
-/** Product the instance was launched as (`self`, `cloud` or `console`). */
-export const ACCOUNT_PRODUCT = process.env.ACCOUNT_PRODUCT;
-
-export const accountProducts = ["self", "cloud", "console"] as const;
-export type AccountProduct = (typeof accountProducts)[number];
-
-const isAccountProduct = (value: unknown): value is AccountProduct =>
-	typeof value === "string" &&
-	(accountProducts as readonly string[]).includes(value);
-
 /**
- * Resolves the display product from the launcher hint, then the legacy
- * flavour hint, then `IS_CLOUD`. This is a display decision only, never an
- * authorization decision.
- */
-export const getConfiguredProduct = (): AccountProduct => {
-	if (isAccountProduct(ACCOUNT_PRODUCT)) return ACCOUNT_PRODUCT;
-	if (isAccountProduct(ACCOUNT_FLAVOR)) return ACCOUNT_FLAVOR;
-	return IS_CLOUD ? "cloud" : "self";
-};
-
-/** True only for a managed Cloud deployment (never the Console surface). */
-export const isManagedCloud = (): boolean =>
-	IS_CLOUD && getConfiguredProduct() !== "console";
-
-/**
- * Development-only escape hatch for protected products. Ignored whenever
+ * Development-only escape hatch for protected workspaces. Ignored whenever
  * NODE_ENV=production.
  */
 export const allowUnlicensedDevInstance = (): boolean =>
