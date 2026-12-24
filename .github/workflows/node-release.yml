@@ -53,16 +53,16 @@ jobs:
           case "$suffix" in
             cli)
               # CLI patch releases (`vX.Y.Z-cli`) go to npmjs only.
-              matrix="$(jq -cn '{include:[{package:"@aether-meet/cli",dir:"packages/cli"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@account/cli",dir:"packages/cli"}]}')"
               ;;
             sdk)
-              matrix="$(jq -cn '{include:[{package:"@aether-meet/sdk",dir:"packages/sdk"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@account/sdk",dir:"packages/sdk"}]}')"
               ;;
             trpc-openapi)
-              matrix="$(jq -cn '{include:[{package:"@aether-meet/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@account/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
               ;;
             node)
-              matrix="$(jq -cn '{include:[{package:"@aether-meet/cli",dir:"packages/cli"},{package:"@aether-meet/sdk",dir:"packages/sdk"},{package:"@aether-meet/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
+              matrix="$(jq -cn '{include:[{package:"@account/cli",dir:"packages/cli"},{package:"@account/sdk",dir:"packages/sdk"},{package:"@account/trpc-openapi",dir:"packages/trpc-openapi"}]}')"
               ;;
           esac
 
@@ -98,23 +98,23 @@ jobs:
       - name: Enable npm trusted publishing
         run: npm install --global npm@^11.5.1
 
-      - name: Pin the @aether-meet scope to npmjs
+      - name: Pin the @account scope to npmjs
         env:
           NPMJS_REGISTRY: ${{ env.NPMJS_REGISTRY }}
         run: |
           set -euo pipefail
 
           # `npm publish --registry` changes only the default registry: a scoped
-          # `@aether-meet:registry` entry takes precedence. Pin the scope explicitly
+          # `@account:registry` entry takes precedence. Pin the scope explicitly
           # so a CLI patch cannot be redirected to GitHub Packages by an
           # inherited npm configuration.
           npmrc="${NPM_CONFIG_USERCONFIG:-$HOME/.npmrc}"
           registry="${NPMJS_REGISTRY%/}"
           touch "$npmrc"
-          if grep -q '^@aether-meet:registry=' "$npmrc"; then
-            sed -i "s|^@aether-meet:registry=.*|@aether-meet:registry=${registry}/|" "$npmrc"
+          if grep -q '^@account:registry=' "$npmrc"; then
+            sed -i "s|^@account:registry=.*|@account:registry=${registry}/|" "$npmrc"
           else
-            printf '\n@aether-meet:registry=%s/\n' "$registry" >> "$npmrc"
+            printf '\n@account:registry=%s/\n' "$registry" >> "$npmrc"
           fi
 
       - name: Install dependencies

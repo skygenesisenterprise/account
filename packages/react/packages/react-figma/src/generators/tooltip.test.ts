@@ -21,7 +21,7 @@ import {
 } from "./tooltip";
 
 // Import registry as source of truth
-import registry from "@aether-meet/kumo/ai/component-registry.json";
+import registry from "@account/kumo/ai/component-registry.json";
 
 const tooltipComponent = registry.components.Tooltip;
 const tooltipProps = tooltipComponent.props;

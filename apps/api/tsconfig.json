@@ -10,7 +10,7 @@
 		"jsx": "react-jsx",
 		"paths": {
 			"@/*": ["./*"],
-			"@aether-mailer/server/*": ["../../packages/server/src/*"]
+			"@account/server/*": ["../../packages/server/src/*"]
 		}
 	},
 	"exclude": ["node_modules", "dist"]

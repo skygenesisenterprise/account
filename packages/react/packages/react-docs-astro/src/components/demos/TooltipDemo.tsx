@@ -1,4 +1,4 @@
-import { Tooltip, TooltipProvider, Button } from "@aether-meet/kumo";
+import { Tooltip, TooltipProvider, Button } from "@account/kumo";
 import { Info, PlusIcon, TranslateIcon } from "@phosphor-icons/react";
 
 export function TooltipHeroDemo() {

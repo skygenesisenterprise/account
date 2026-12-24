@@ -1,6 +1,6 @@
-# Aether Mailer Documentation (New)
+# Account Documentation (New)
 
-This is a fresh Fumadocs project with the complete Aether Mailer documentation migrated from the old docs project.
+This is a fresh Fumadocs project with the complete Account documentation migrated from the old docs project.
 
 ## Features
 

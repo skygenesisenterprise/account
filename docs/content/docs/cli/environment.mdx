@@ -1,27 +1,27 @@
 ---
 title: "Environments"
-description: "Applications and databases live inside an environment, and environments belong to a project. Generated from the `aether-mailer` command surface."
+description: "Applications and databases live inside an environment, and environments belong to a project. Generated from the `account` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Applications and databases live inside an environment, and environments belong to a project.
 
-`aether-mailer environment` exposes **7 commands**. They map one-to-one onto the `environment.*` API operations, so anything reachable from the dashboard is reachable from here.
+`account environment` exposes **7 commands**. They map one-to-one onto the `environment.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer environment --help` to list these commands in your terminal, or
-	`aether-mailer environment <command> --help` for a single command.
+	Run `account environment --help` to list these commands in your terminal, or
+	`account environment <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer environment by-project-id`
+### `account environment by-project-id`
 
 Calls `GET /api/trpc/environment.byProjectId`.
 
 ```bash
-aether-mailer environment by-project-id --projectId <value> [options]
+account environment by-project-id --projectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -29,12 +29,12 @@ aether-mailer environment by-project-id --projectId <value> [options]
 | `--projectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer environment create`
+### `account environment create`
 
 Calls `POST /api/trpc/environment.create`.
 
 ```bash
-aether-mailer environment create --name <value> --projectId <value> [options]
+account environment create --name <value> --projectId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -44,12 +44,12 @@ aether-mailer environment create --name <value> --projectId <value> [options]
 | `--projectId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer environment duplicate`
+### `account environment duplicate`
 
 Calls `POST /api/trpc/environment.duplicate`.
 
 ```bash
-aether-mailer environment duplicate --environmentId <value> --name <value> [options]
+account environment duplicate --environmentId <value> --name <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -59,12 +59,12 @@ aether-mailer environment duplicate --environmentId <value> --name <value> [opti
 | `--description <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer environment one`
+### `account environment one`
 
 Calls `GET /api/trpc/environment.one`.
 
 ```bash
-aether-mailer environment one --environmentId <value> [options]
+account environment one --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -72,12 +72,12 @@ aether-mailer environment one --environmentId <value> [options]
 | `--environmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer environment remove`
+### `account environment remove`
 
 Calls `POST /api/trpc/environment.remove`.
 
 ```bash
-aether-mailer environment remove --environmentId <value> [options]
+account environment remove --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -85,12 +85,12 @@ aether-mailer environment remove --environmentId <value> [options]
 | `--environmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer environment search`
+### `account environment search`
 
 Calls `GET /api/trpc/environment.search`.
 
 ```bash
-aether-mailer environment search [options]
+account environment search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -103,12 +103,12 @@ aether-mailer environment search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer environment update`
+### `account environment update`
 
 Calls `POST /api/trpc/environment.update`.
 
 ```bash
-aether-mailer environment update --environmentId <value> [options]
+account environment update --environmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

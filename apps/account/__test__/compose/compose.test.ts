@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@aether-mailer/server";
-import { addSuffixToAllProperties } from "@aether-mailer/server";
+import type { ComposeSpecification } from "@account/server";
+import { addSuffixToAllProperties } from "@account/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

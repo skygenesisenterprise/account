@@ -1,16 +1,16 @@
 export {
-  AetherMeetLogo,
-  type AetherMeetLogoProps,
-  type AetherMeetLogoVariant,
-  type AetherMeetLogoColor,
-  KUMO_AETHER_MEET_LOGO_VARIANTS,
-  KUMO_AETHER_MEET_LOGO_DEFAULT_VARIANTS,
-  // PoweredByAetherMeet component
-  PoweredByAetherMeet,
-  type PoweredByAetherMeetProps,
+  AccountLogo,
+  type AccountLogoProps,
+  type AccountLogoVariant,
+  type AccountLogoColor,
+  KUMO_ACCOUNT_LOGO_VARIANTS,
+  KUMO_ACCOUNT_LOGO_DEFAULT_VARIANTS,
+  // PoweredByAccount component
+  PoweredByAccount,
+  type PoweredByAccountProps,
   // SVG generation helper
-  generateAetherMeetLogoSvg,
-  type GenerateAetherMeetLogoSvgOptions,
-  type AetherMeetLogoSvgVariant,
-  type AetherMeetLogoSvgColor,
+  generateAccountLogoSvg,
+  type GenerateAccountLogoSvgOptions,
+  type AccountLogoSvgVariant,
+  type AccountLogoSvgColor,
 } from "./aether-identity-logo";

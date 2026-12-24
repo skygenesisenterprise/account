@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@aether-mailer/server";
-import { addSuffixToNetworksRoot, generateRandomHash } from "@aether-mailer/server";
+import type { ComposeSpecification } from "@account/server";
+import { addSuffixToNetworksRoot, generateRandomHash } from "@account/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -286,13 +286,13 @@ services:
   web:
     image: nginx:latest
     networks:
-      - aether-mailer-network
+      - account-network
 
 networks:
-  aether-mailer-network:
+  account-network:
 `;
 
-test("It shouldn't add suffix to aether-mailer-network", () => {
+test("It shouldn't add suffix to account-network", () => {
 	const composeData = parse(composeFile7) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -304,6 +304,6 @@ test("It shouldn't add suffix to aether-mailer-network", () => {
 
 	expect(networks).toBeDefined();
 	for (const networkKey of Object.keys(networks)) {
-		expect(networkKey).toContain("aether-mailer-network");
+		expect(networkKey).toContain("account-network");
 	}
 });

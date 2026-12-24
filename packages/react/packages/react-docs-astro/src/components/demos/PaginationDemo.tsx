@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pagination } from "@aether-meet/kumo";
+import { Pagination } from "@account/kumo";
 
 export function PaginationBasicDemo() {
   const [page, setPage] = useState(1);

@@ -7,7 +7,7 @@ import {
 	getThresholdsForMetric,
 	getUsagePercentage,
 	normalizeThresholds,
-} from "@aether-mailer/server/monitoring/status";
+} from "@account/server/monitoring/status";
 import { describe, expect, test } from "vitest";
 
 describe("getMetricStatus", () => {

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# Aether Meet container entrypoint — the single place that decides how a
+# Account container entrypoint — the single place that decides how a
 # container starts. Every target of the root Dockerfile calls this script, and the
-# role is selected by AETHER_MEET_ROLE (or by the first argument, which is how
+# role is selected by ACCOUNT_ROLE (or by the first argument, which is how
 # the one-shot `migrate` job asks for the migrations):
 #
 #   api       backend: wait for PostgreSQL, optionally migrate, exec dist/server.mjs
@@ -20,17 +20,17 @@
 #   5. exec the server
 #
 # Escape hatches:
-#   AETHER_MEET_ROLE=api|client|migrate|status  select the role explicitly
-#   AETHER_MEET_ROLE=healthcheck                the Docker health probe
-#   AETHER_MEET_MODE=development                force dev mode
-#   AETHER_MEET_SKIP_DB_WAIT=1                  skip the wait-for-postgres step
-#   AETHER_MEET_SKIP_MIGRATIONS=1               skip migrations
-#   AETHER_MEET_RUN_MIGRATIONS=1                migrate before starting the API
-#   AETHER_MEET_COMMAND="<cmd>"                 run an arbitrary command instead
+#   ACCOUNT_ROLE=api|client|migrate|status  select the role explicitly
+#   ACCOUNT_ROLE=healthcheck                the Docker health probe
+#   ACCOUNT_MODE=development                force dev mode
+#   ACCOUNT_SKIP_DB_WAIT=1                  skip the wait-for-postgres step
+#   ACCOUNT_SKIP_MIGRATIONS=1               skip migrations
+#   ACCOUNT_RUN_MIGRATIONS=1                migrate before starting the API
+#   ACCOUNT_COMMAND="<cmd>"                 run an arbitrary command instead
 #   <entrypoint> shell                                drop into a bash shell
 set -euo pipefail
 
-ROLE="${1:-${AETHER_MEET_ROLE:-api}}"
+ROLE="${1:-${ACCOUNT_ROLE:-api}}"
 case "$ROLE" in
 api | client | migrate | status | healthcheck) ;;
 *)
@@ -38,7 +38,7 @@ api | client | migrate | status | healthcheck) ;;
 	;;
 esac
 
-MODE="${AETHER_MEET_MODE:-${NODE_ENV:-production}}"
+MODE="${ACCOUNT_MODE:-${NODE_ENV:-production}}"
 case "$MODE" in
 dev | development) MODE="development" ;;
 prod | production) MODE="production" ;;
@@ -47,14 +47,14 @@ prod | production) MODE="production" ;;
 	;;
 esac
 
-log() { printf '[aether-meet] %s\n' "$*"; }
+log() { printf '[account] %s\n' "$*"; }
 
 # --- Healthcheck ------------------------------------------------------------
 # One image serves every role, so the Docker HEALTHCHECK cannot hard-code a
 # single path: it asks the entrypoint, which probes the *container* role
-# (AETHER_MEET_ROLE) on its own port. Exits 0 when the app answers.
+# (ACCOUNT_ROLE) on its own port. Exits 0 when the app answers.
 if [ "$ROLE" = "healthcheck" ]; then
-	probe_role="${AETHER_MEET_ROLE:-api}"
+	probe_role="${ACCOUNT_ROLE:-api}"
 	case "$probe_role" in
 	client)
 		# Plain TCP probe: no HTTP GET at all. Fetching `/login` produced an
@@ -76,13 +76,13 @@ fi
 if [ "${2:-}" = "shell" ] || [ "${1:-}" = "shell" ]; then
 	exec bash
 fi
-if [ -n "${AETHER_MEET_COMMAND:-}" ]; then
-	log "running custom command: ${AETHER_MEET_COMMAND}"
-	exec bash -lc "${AETHER_MEET_COMMAND}"
+if [ -n "${ACCOUNT_COMMAND:-}" ]; then
+	log "running custom command: ${ACCOUNT_COMMAND}"
+	exec bash -lc "${ACCOUNT_COMMAND}"
 fi
 
 # --- Status page application -----------------------------------------------
-# `AETHER_MEET_ROLE=status` runs the standalone status page (apps/status)
+# `ACCOUNT_ROLE=status` runs the standalone status page (apps/status)
 # instead of the platform: no PostgreSQL, no Redis, no migrations. The engine keeps
 # its state in a SQLite file under STATUS_DATA_DIR.
 if [ "$ROLE" = "status" ]; then
@@ -105,7 +105,7 @@ if [ "$ROLE" = "client" ]; then
 	CLIENT_BIND_HOST="${HOST:-${HOSTNAME:-0.0.0.0}}"
 	if [ "$MODE" = "development" ]; then
 		log "role: client (development, port ${CLIENT_CONTAINER_PORT})"
-		[ -d ./apps/meet ] && cd apps/meet
+		[ -d ./apps/account ] && cd apps/account
 		# Turbopack is the dev bundler (Next 16 default): a route compiles in about a
 		# second instead of the ~7s webpack needs for the same page. The webpack
 		# configuration is only exported for `next build --webpack`.
@@ -116,11 +116,11 @@ if [ "$ROLE" = "client" ]; then
 fi
 
 # --- Locate the backend application ----------------------------------------
-if [ -n "${AETHER_MEET_APP_DIR:-}" ]; then
-	cd "${AETHER_MEET_APP_DIR}"
-elif [ ! -f "./dist/server.mjs" ] && [ -f "./apps/meet/package.json" ]; then
-	# Dev image: we are at the monorepo root, the app lives in apps/meet.
-	cd apps/meet
+if [ -n "${ACCOUNT_APP_DIR:-}" ]; then
+	cd "${ACCOUNT_APP_DIR}"
+elif [ ! -f "./dist/server.mjs" ] && [ -f "./apps/account/package.json" ]; then
+	# Dev image: we are at the monorepo root, the app lives in apps/account.
+	cd apps/account
 fi
 
 if [ "$MODE" = "development" ]; then
@@ -131,7 +131,7 @@ if [ "$MODE" = "development" ]; then
 	# `pnpm dev` is the Next.js frontend (`next dev --port 3000`): running it here
 	# made the API container serve the dashboard on 3000 instead of the backend on
 	# 4000. `pnpm dev:api` starts `tsx watch server/server.ts`, which honours PORT.
-	# Compose still uses `sync+restart` for apps/meet and packages because inotify
+	# Compose still uses `sync+restart` for apps/account and packages because inotify
 	# events are unreliable through bind mounts: a saved source file is copied in
 	# and the container is restarted in place.
 	SERVER_CMD=(pnpm dev:api)
@@ -144,7 +144,7 @@ else
 fi
 
 # --- Wait for PostgreSQL ---------------------------------------------------
-if [ "${AETHER_MEET_SKIP_DB_WAIT:-0}" != "1" ]; then
+if [ "${ACCOUNT_SKIP_DB_WAIT:-0}" != "1" ]; then
 	if [ -f "${SCRIPT_DIR}/wait-for-postgres.${SCRIPT_EXT}" ]; then
 		log "waiting for the database to accept connections..."
 		"${RUNNER[@]}" "${SCRIPT_DIR}/wait-for-postgres.${SCRIPT_EXT}"
@@ -152,18 +152,18 @@ if [ "${AETHER_MEET_SKIP_DB_WAIT:-0}" != "1" ]; then
 		log "wait-for-postgres script not found, skipping"
 	fi
 else
-	log "database wait disabled (AETHER_MEET_SKIP_DB_WAIT=1)"
+	log "database wait disabled (ACCOUNT_SKIP_DB_WAIT=1)"
 fi
 
 # --- Migrations ------------------------------------------------------------
 # Only the `migrate` job and an explicitly opted-in API run them: two API
 # replicas must never race on the same schema.
 RUN_MIGRATIONS="0"
-if [ "$ROLE" = "migrate" ] || [ "${AETHER_MEET_RUN_MIGRATIONS:-0}" = "1" ]; then
+if [ "$ROLE" = "migrate" ] || [ "${ACCOUNT_RUN_MIGRATIONS:-0}" = "1" ]; then
 	RUN_MIGRATIONS="1"
 fi
 
-if [ "$RUN_MIGRATIONS" = "1" ] && [ "${AETHER_MEET_SKIP_MIGRATIONS:-0}" != "1" ]; then
+if [ "$RUN_MIGRATIONS" = "1" ] && [ "${ACCOUNT_SKIP_MIGRATIONS:-0}" != "1" ]; then
 	if [ -f "${SCRIPT_DIR}/migration.${SCRIPT_EXT}" ]; then
 		log "applying database migrations..."
 		"${RUNNER[@]}" "${SCRIPT_DIR}/migration.${SCRIPT_EXT}"
@@ -179,5 +179,5 @@ if [ "$ROLE" = "migrate" ]; then
 fi
 
 # --- Start -----------------------------------------------------------------
-log "starting Aether Meet (${ROLE})..."
+log "starting Account (${ROLE})..."
 exec "${SERVER_CMD[@]}"

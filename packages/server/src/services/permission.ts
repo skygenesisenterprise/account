@@ -1,5 +1,5 @@
-import { db } from "@aether-meet/server/db";
-import { member, organizationRole } from "@aether-meet/server/db/schema";
+import { db } from "@account/server/db";
+import { member, organizationRole } from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import {

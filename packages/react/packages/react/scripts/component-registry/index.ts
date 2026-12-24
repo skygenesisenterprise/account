@@ -103,7 +103,7 @@ function loadDemoExamples(): Map<string, { aiExamples: string[] }> {
       `Warning: demo-metadata.json not found at ${demoMetadataPath}`,
     );
     console.warn(
-      "Run 'pnpm --filter @aether-meet/kumo-docs-astro codegen:demos' first",
+      "Run 'pnpm --filter @account/kumo-docs-astro codegen:demos' first",
     );
     return new Map();
   }
@@ -701,7 +701,7 @@ async function processComponent(
     name: config.name,
     type: config.type,
     description: config.description,
-    importPath: "@aether-meet/kumo",
+    importPath: "@account/kumo",
     category: config.category,
     props,
     examples,
@@ -871,7 +871,7 @@ async function generateRegistry(): Promise<GenerateRegistryResult> {
       type: "component",
       description:
         "Multi-line textarea input with Input variants and InputArea-specific dimensions",
-      importPath: "@aether-meet/kumo (synthetic - uses Input component)",
+      importPath: "@account/kumo (synthetic - uses Input component)",
       category: "Input",
       props: {
         size: {

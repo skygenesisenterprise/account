@@ -9,8 +9,8 @@ import {
 	registryProviderDescriptors,
 	removeRegistry,
 	updateRegistry,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+} from "@account/server";
+import { db } from "@account/server/db";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { audit } from "@/server/api/utils/audit";

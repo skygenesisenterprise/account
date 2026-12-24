@@ -1,4 +1,4 @@
-import { getEnvironmentVariablesObject } from "@aether-mailer/server/index";
+import { getEnvironmentVariablesObject } from "@account/server/index";
 import { describe, expect, it } from "vitest";
 
 const projectEnv = `

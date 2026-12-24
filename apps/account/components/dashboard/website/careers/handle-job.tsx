@@ -106,7 +106,7 @@ export const HandleJob = () => {
 				<DialogHeader>
 					<DialogTitle>New Job Offer</DialogTitle>
 					<DialogDescription>
-						Publish a new open position on the Aether Mailer website.
+						Publish a new open position on the Account website.
 					</DialogDescription>
 				</DialogHeader>
 				<Form {...form}>

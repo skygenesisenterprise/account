@@ -28,7 +28,7 @@ async function main() {
   }
 
   console.error(
-    "Kumo CLI entrypoint not found. If you're in the repo, run: pnpm --filter @aether-meet/kumo build",
+    "Kumo CLI entrypoint not found. If you're in the repo, run: pnpm --filter @account/kumo build",
   );
   process.exit(1);
 }

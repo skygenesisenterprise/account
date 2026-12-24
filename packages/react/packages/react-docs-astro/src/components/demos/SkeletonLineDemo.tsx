@@ -1,4 +1,4 @@
-import { SkeletonLine } from "@aether-meet/kumo";
+import { SkeletonLine } from "@account/kumo";
 import type { ReactNode } from "react";
 
 export function SkeletonLineDemo() {

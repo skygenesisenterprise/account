@@ -1,13 +1,13 @@
 http:
   routers:
-    aether-meet-router-app:
-      rule: Host(`aether-meet.docker.localhost`) && PathPrefix(`/`)
-      service: aether-meet-service-app
+    account-router-app:
+      rule: Host(`account.docker.localhost`) && PathPrefix(`/`)
+      service: account-service-app
       entryPoints:
         - web
   services:
-    aether-meet-service-app:
+    account-service-app:
       loadBalancer:
         servers:
-          - url: http://aether-meet:3000
+          - url: http://account:3000
         passHostHeader: true

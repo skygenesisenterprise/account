@@ -2,7 +2,7 @@ export { Input, inputVariants, type InputProps } from "./input";
 export { InputArea, Textarea, type InputAreaProps } from "./input-area";
 
 // Re-export InputGroup from its new dedicated directory so that the subpath
-// `@aether-meet/kumo/components/input` continues to resolve InputGroup.
+// `@account/kumo/components/input` continues to resolve InputGroup.
 export {
   InputGroup,
   KUMO_INPUT_GROUP_VARIANTS,
@@ -10,7 +10,7 @@ export {
 } from "../input-group";
 
 // Backward-compatible type aliases — the old `input-group.tsx` exported these
-// names. External consumers importing from `@aether-meet/kumo/components/input`
+// names. External consumers importing from `@account/kumo/components/input`
 // may reference them, so we keep the aliases to avoid breaking type imports.
 
 /**
@@ -23,7 +23,7 @@ export type KumoInputGroupFocusMode = "container" | "individual";
 /**
  * @deprecated `focusMode` is no longer a public prop — it is auto-detected by
  * `InputGroup` based on its children. Use `InputGroupRootProps` from
- * `@aether-meet/kumo` instead. This type will be removed in a future major
+ * `@account/kumo` instead. This type will be removed in a future major
  * version.
  */
 export interface KumoInputGroupVariantsProps {

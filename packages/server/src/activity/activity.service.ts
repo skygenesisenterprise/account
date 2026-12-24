@@ -1,5 +1,5 @@
-import { db } from "@aether-meet/server/db";
-import { activityEvents } from "@aether-meet/server/db/schema";
+import { db } from "@account/server/db";
+import { activityEvents } from "@account/server/db/schema";
 import { lt } from "drizzle-orm";
 
 export * from "./activity.types";

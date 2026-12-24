@@ -1,16 +1,16 @@
 ---
 title: Capabilities
-description: "What Aether Mailer can do today, organized by the jobs it does: deploy, operate, automate and scale."
+description: "What Account can do today, organized by the jobs it does: deploy, operate, automate and scale."
 ---
 
-This page is an inventory of what Aether Mailer does, grouped by intent rather than by screen. Each capability links to the page that explains it. Features that are experimental or edition-specific are labelled where they appear in the detailed pages.
+This page is an inventory of what Account does, grouped by intent rather than by screen. Each capability links to the page that explains it. Features that are experimental or edition-specific are labelled where they appear in the detailed pages.
 
 ## Deploy
 
 - **Applications** built from a Git provider, any Git URL, a container image, or an uploaded archive.
 - **Build types**: Dockerfile, Nixpacks, Railpack, Heroku/Paketo buildpacks, or a prebuilt image (no build).
 - **Docker Compose** stacks from a repository or a raw `docker-compose.yml`, edited in-app.
-- **Blueprints** from the [Aether Mailer Templates gallery](https://templates.aether-mailer.com) for one-click starting points.
+- **Blueprints** from the [Account Templates gallery](https://templates.account.com) for one-click starting points.
 - **Databases**: PostgreSQL, MySQL, MariaDB, MongoDB and Redis.
 - **[Preview deployments](/docs/core/applications/preview-deployments)** for pull requests and branches.
 - **[Auto-deploy](/docs/core/auto-deploy)** from Git webhooks and CI.
@@ -74,33 +74,33 @@ and CLI group listed for a capability are the ones that actually implement it.
 {/* BEGIN GENERATED: core-features */}
 | Area | API namespaces | CLI | Guide |
 | --- | --- | --- | --- |
-| Applications | `application` | `aether-mailer application` | [Applications](/docs/core/applications) (+6) |
-| Projects | `project`, `environment`, `tag` | `aether-mailer project`, `aether-mailer environment`, `aether-mailer tag` | [Projects](/docs/core/concepts) (+6) |
-| Deployments | `deployment` | `aether-mailer deployment` | [Deployments](/docs/core/first-deployment) (+3) |
-| Docker Compose | `compose` | `aether-mailer compose` | [Docker Compose](/docs/core/docker-compose) (+3) |
-| Databases | `postgres`, `mysql`, `mariadb`, `mongo`, `redis`, `libsql` | `aether-mailer postgres`, `aether-mailer mysql`, `aether-mailer mariadb`, `aether-mailer mongo`, `aether-mailer redis`, `aether-mailer libsql` | [Databases](/docs/core/databases) (+3) |
-| Backups | `backup`, `volumeBackups`, `destination`, `objectStorage` | `aether-mailer backup`, `aether-mailer volume-backups`, `aether-mailer destination`, `aether-mailer object-storage` | [Backups](/docs/core/backups) (+3) |
-| Domains & TLS | `domain`, `certificates` | `aether-mailer domain`, `aether-mailer certificates` | [Domains & TLS](/docs/core/domains) (+3) |
-| DNS | `dnsProvider` | `aether-mailer dns-provider` | [DNS](/docs/core/dns-providers) (+2) |
-| Git sources | `github`, `gitlab`, `bitbucket`, `gitea`, `gitProvider` | `aether-mailer github`, `aether-mailer gitlab`, `aether-mailer bitbucket`, `aether-mailer gitea`, `aether-mailer git-provider` | [Git sources](/docs/core/github) (+4) |
-| Servers | `server` | `aether-mailer server` | [Servers](/docs/core/infrastructure) (+5) |
-| Swarm | `swarm` | `aether-mailer swarm` | [Swarm](/docs/core/cluster) |
-| Docker | `docker`, `dockerImage`, `dockerVolume`, `dockerDiskUsage`, `registry` | `aether-mailer docker`, `aether-mailer docker-image`, `aether-mailer docker-volume`, `aether-mailer docker-disk-usage`, `aether-mailer registry` | [Docker](/docs/core/docker) (+2) |
-| Notifications | `notification` | `aether-mailer notification` | [Notifications](/docs/core/overview) (+2) |
-| Secrets | `vaultProvider` | `aether-mailer vault-provider` | [Secrets](/docs/core/secrets) (+2) |
-| AI | `ai` | `aether-mailer ai` | [AI](/docs/core/ai) |
-| SSO | `sso` | `aether-mailer sso` | [SSO](/docs/core/sso) (+6) |
-| SCIM | `scim` | `aether-mailer scim` | [SCIM](/docs/core/scim) |
-| Audit logs | `auditLog` | `aether-mailer audit-log` | [Audit logs](/docs/core/audit-logs) |
-| Custom roles | `customRole` | `aether-mailer custom-role` | [Custom roles](/docs/core/permissions) |
-| Whitelabeling | `whitelabeling` | `aether-mailer whitelabeling` | [Whitelabeling](/docs/core/whitelabeling) |
+| Applications | `application` | `account application` | [Applications](/docs/core/applications) (+6) |
+| Projects | `project`, `environment`, `tag` | `account project`, `account environment`, `account tag` | [Projects](/docs/core/concepts) (+6) |
+| Deployments | `deployment` | `account deployment` | [Deployments](/docs/core/first-deployment) (+3) |
+| Docker Compose | `compose` | `account compose` | [Docker Compose](/docs/core/docker-compose) (+3) |
+| Databases | `postgres`, `mysql`, `mariadb`, `mongo`, `redis`, `libsql` | `account postgres`, `account mysql`, `account mariadb`, `account mongo`, `account redis`, `account libsql` | [Databases](/docs/core/databases) (+3) |
+| Backups | `backup`, `volumeBackups`, `destination`, `objectStorage` | `account backup`, `account volume-backups`, `account destination`, `account object-storage` | [Backups](/docs/core/backups) (+3) |
+| Domains & TLS | `domain`, `certificates` | `account domain`, `account certificates` | [Domains & TLS](/docs/core/domains) (+3) |
+| DNS | `dnsProvider` | `account dns-provider` | [DNS](/docs/core/dns-providers) (+2) |
+| Git sources | `github`, `gitlab`, `bitbucket`, `gitea`, `gitProvider` | `account github`, `account gitlab`, `account bitbucket`, `account gitea`, `account git-provider` | [Git sources](/docs/core/github) (+4) |
+| Servers | `server` | `account server` | [Servers](/docs/core/infrastructure) (+5) |
+| Swarm | `swarm` | `account swarm` | [Swarm](/docs/core/cluster) |
+| Docker | `docker`, `dockerImage`, `dockerVolume`, `dockerDiskUsage`, `registry` | `account docker`, `account docker-image`, `account docker-volume`, `account docker-disk-usage`, `account registry` | [Docker](/docs/core/docker) (+2) |
+| Notifications | `notification` | `account notification` | [Notifications](/docs/core/overview) (+2) |
+| Secrets | `vaultProvider` | `account vault-provider` | [Secrets](/docs/core/secrets) (+2) |
+| AI | `ai` | `account ai` | [AI](/docs/core/ai) |
+| SSO | `sso` | `account sso` | [SSO](/docs/core/sso) (+6) |
+| SCIM | `scim` | `account scim` | [SCIM](/docs/core/scim) |
+| Audit logs | `auditLog` | `account audit-log` | [Audit logs](/docs/core/audit-logs) |
+| Custom roles | `customRole` | `account custom-role` | [Custom roles](/docs/core/permissions) |
+| Whitelabeling | `whitelabeling` | `account whitelabeling` | [Whitelabeling](/docs/core/whitelabeling) |
 | Cicd | `cicd` | — | [Cicd](/docs/core/github-actions) (+1) |
-| Traffic | `traffic` | `aether-mailer traffic` | [Traffic](/docs/core/traffic-manager) |
-| Monitoring | `operationalEvent`, `status` | `aether-mailer operational-event`, `aether-mailer status` | [Monitoring](/docs/core/monitoring) (+1) |
-| Security | `security` | `aether-mailer security` | [Security](/docs/core/account-security) (+3) |
-| Organizations | `organization`, `user` | `aether-mailer organization`, `aether-mailer user` | [Organizations](/docs/core/multi-tenancy) (+1) |
-| Cloud | `stripe` | `aether-mailer stripe` | [Cloud](/docs/core/cloud) (+1) |
-| Administration | `admin`, `settings` | `aether-mailer admin`, `aether-mailer settings` | [Administration](/docs/core/administration) |
+| Traffic | `traffic` | `account traffic` | [Traffic](/docs/core/traffic-manager) |
+| Monitoring | `operationalEvent`, `status` | `account operational-event`, `account status` | [Monitoring](/docs/core/monitoring) (+1) |
+| Security | `security` | `account security` | [Security](/docs/core/account-security) (+3) |
+| Organizations | `organization`, `user` | `account organization`, `account user` | [Organizations](/docs/core/multi-tenancy) (+1) |
+| Cloud | `stripe` | `account stripe` | [Cloud](/docs/core/cloud) (+1) |
+| Administration | `admin`, `settings` | `account admin`, `account settings` | [Administration](/docs/core/administration) |
 {/* END GENERATED: core-features */}
 
 ## Related

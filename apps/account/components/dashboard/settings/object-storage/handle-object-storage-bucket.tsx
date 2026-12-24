@@ -266,7 +266,7 @@ export const HandleObjectStorageBucket = ({
 								<FormItem>
 									<FormLabel>Bucket name</FormLabel>
 									<FormControl>
-										<Input placeholder="aether-mailer-backups" {...field} />
+										<Input placeholder="account-backups" {...field} />
 									</FormControl>
 									<FormMessage />
 								</FormItem>

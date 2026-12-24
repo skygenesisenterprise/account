@@ -108,11 +108,11 @@ describe("Link", () => {
 
   it("should render with ExternalIcon as child", () => {
     const props = {
-      href: "https://github.com/skygenesisenterprise/aether-meet",
+      href: "https://github.com/skygenesisenterprise/account",
       target: "_blank",
       rel: "noopener noreferrer",
       children: [
-        "Visit AetherMeet ",
+        "Visit Account ",
         createElement(Link.ExternalIcon, { key: "icon" }),
       ],
     };

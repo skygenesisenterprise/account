@@ -1,4 +1,4 @@
-import { sendNotificationEvent } from "@aether-meet/server/utils/notifications/dispatch";
+import { sendNotificationEvent } from "@account/server/utils/notifications/dispatch";
 
 /**
  * Team and channel event names. They reuse the existing generic notification

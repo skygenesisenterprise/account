@@ -1,6 +1,6 @@
 ---
-"@aether-meet/server": patch
-"@aether-meet/app": patch
+"@account/server": patch
+"@account/app": patch
 ---
 
 Harden logical service moves: refuse cross-organization targets, require

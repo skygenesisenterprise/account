@@ -3,28 +3,28 @@ import {
 	isExternalJobsEnabled,
 	removeScheduleJob,
 	scheduleJob,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
-import { deployments } from "@aether-mailer/server/db/schema/deployment";
+} from "@account/server";
+import { db } from "@account/server/db";
+import { deployments } from "@account/server/db/schema/deployment";
 import {
 	createScheduleSchema,
 	schedules,
 	updateScheduleSchema,
-} from "@aether-mailer/server/db/schema/schedule";
-import { runCommand } from "@aether-mailer/server/index";
+} from "@account/server/db/schema/schedule";
+import { runCommand } from "@account/server/index";
 import {
 	checkPermission,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@aether-mailer/server/services/permission";
+} from "@account/server/services/permission";
 import {
 	assertHostScheduleAccess,
 	createSchedule,
 	deleteSchedule,
 	findScheduleById,
 	updateSchedule,
-} from "@aether-mailer/server/services/schedule";
-import { findServerById } from "@aether-mailer/server/services/server";
+} from "@account/server/services/schedule";
+import { findServerById } from "@account/server/services/server";
 import { TRPCError } from "@trpc/server";
 import { asc, desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -64,7 +64,7 @@ export const scheduleRouter = createTRPCRouter({
 			}
 			const newSchedule = await createSchedule({
 				...input,
-				...(input.scheduleType === "aether-mailer-server" && {
+				...(input.scheduleType === "account-server" && {
 					organizationId: ctx.session.activeOrganizationId,
 				}),
 			});
@@ -213,7 +213,7 @@ export const scheduleRouter = createTRPCRouter({
 					"application",
 					"compose",
 					"server",
-					"aether-mailer-server",
+					"account-server",
 				]),
 			}),
 		)
@@ -240,7 +240,7 @@ export const scheduleRouter = createTRPCRouter({
 					}
 				}
 
-				if (input.scheduleType === "aether-mailer-server") {
+				if (input.scheduleType === "account-server") {
 					const member = await findMemberByUserId(
 						ctx.user.id,
 						ctx.session.activeOrganizationId,
@@ -257,7 +257,7 @@ export const scheduleRouter = createTRPCRouter({
 				application: eq(schedules.applicationId, input.id),
 				compose: eq(schedules.composeId, input.id),
 				server: eq(schedules.serverId, input.id),
-				"aether-mailer-server": eq(
+				"account-server": eq(
 					schedules.organizationId,
 					ctx.session.activeOrganizationId,
 				),

@@ -1,8 +1,8 @@
-import { db } from "@aether-meet/server/db";
+import { db } from "@account/server/db";
 import {
 	organization,
 	organizationRole,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { and, eq } from "drizzle-orm";
 
 /**

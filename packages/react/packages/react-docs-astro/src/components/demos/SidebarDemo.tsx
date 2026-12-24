@@ -4,7 +4,7 @@ import {
   DropdownMenu,
   Breadcrumbs,
   type SidebarState,
-} from "@aether-meet/kumo";
+} from "@account/kumo";
 import {
   HouseIcon,
   GlobeIcon,

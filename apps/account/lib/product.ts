@@ -1,19 +1,19 @@
 /**
  * Product the instance runs as, as seen by the UI. Mirrors the server's
- * `AetherMailerProduct` without importing the server barrel (which is server-only).
+ * `AccountProduct` without importing the server barrel (which is server-only).
  */
 export type AppProduct = "self" | "cloud" | "console";
 
 /**
- * Branded names for the three AetherMailer environments:
- *   self    → "AetherMailer"
- *   cloud   → "AetherMailer Cloud"
- *   console → "AetherMailer Console"
+ * Branded names for the three Account environments:
+ *   self    → "Account"
+ *   cloud   → "Account Cloud"
+ *   console → "Account Console"
  */
 export const PRODUCT_BRAND_NAMES: Record<AppProduct, string> = {
-	self: "AetherMailer",
-	cloud: "AetherMailer Cloud",
-	console: "AetherMailer Console",
+	self: "Account",
+	cloud: "Account Cloud",
+	console: "Account Console",
 };
 
 /** Brand name of a product; falls back to self-hosted while loading/unknown. */

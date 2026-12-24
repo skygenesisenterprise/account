@@ -2,12 +2,12 @@
 
 # Governance Model
 
-**Sky Genesis Enterprise - Aether Mail Project**
+**Sky Genesis Enterprise - Account Project**
 
 _Building the future of email through transparent, collaborative governance_
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Contributors](https://img.shields.io/github/contributors/skygenesisenterprise/aether-mail.svg)](https://github.com/skygenesisenterprise/aether-mail/graphs/contributors)
+[![Contributors](https://img.shields.io/github/contributors/skygenesisenterprise/account.svg)](https://github.com/skygenesisenterprise/account/graphs/contributors)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 </div>
@@ -262,8 +262,8 @@ We are committed to providing a welcoming and inclusive environment for everyone
 
 ```bash
 # Clone and setup
-git clone https://github.com/skygenesisenterprise/aether-mail.git
-cd aether-mail
+git clone https://github.com/skygenesisenterprise/account.git
+cd account
 pnpm install
 pnpm env:setup
 
@@ -669,7 +669,7 @@ pnpm dev
 - **License**: Apache License 2.0
 - **Copyright**: Sky Genesis Enterprise
 - **Patent Grant**: Explicit patent rights for contributors
-- **Trademark**: "Aether Mail" and "Sky Genesis Enterprise" trademarks
+- **Trademark**: "Account" and "Sky Genesis Enterprise" trademarks
 
 ### **Contributor License Agreement (CLA)**
 
@@ -699,9 +699,9 @@ This governance model represents our commitment to building a sustainable, inclu
 
 **🚀 Join us in building the future of email!**
 
-[⭐ Star This Project](https://github.com/skygenesisenterprise/aether-mail) •
+[⭐ Star This Project](https://github.com/skygenesisenterprise/account) •
 [🤝 Contribute](./CONTRIBUTING.md) •
-[💬 Join Community](https://discord.gg/aether-mail) •
+[💬 Join Community](https://discord.gg/account) •
 [📧 Contact Us](mailto:governance@skygenesisenterprise.com)
 
 ---

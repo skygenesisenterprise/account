@@ -17,7 +17,7 @@ build({
 	format: "esm",
 	plugins: [
 		alias({
-			"@aether-meet/server": path.resolve(__dirname, "src"),
+			"@account/server": path.resolve(__dirname, "src"),
 		}),
 	],
 	packages: "external",

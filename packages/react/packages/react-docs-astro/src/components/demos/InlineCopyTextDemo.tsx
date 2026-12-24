@@ -1,4 +1,4 @@
-import { InlineCopyText } from "@aether-meet/kumo";
+import { InlineCopyText } from "@account/kumo";
 
 /** Compact copy control for a short identifier. */
 export function InlineCopyTextBasicDemo() {

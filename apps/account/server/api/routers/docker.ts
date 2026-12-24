@@ -21,9 +21,9 @@ import {
 	readContainerFile,
 	uploadFileToContainer,
 	writeContainerFile,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
-import { checkPermission } from "@aether-mailer/server/services/permission";
+} from "@account/server";
+import { db } from "@account/server/db";
+import { checkPermission } from "@account/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -135,7 +135,7 @@ export const dockerRouter = createTRPCRouter({
 		});
 		const targets = [
 			...(!IS_CLOUD
-				? [{ serverId: null, name: "AetherMailer instance", local: true }]
+				? [{ serverId: null, name: "Account instance", local: true }]
 				: []),
 			...configuredServers
 				.filter((item) => accessibleIds.has(item.serverId) && item.sshKeyId)

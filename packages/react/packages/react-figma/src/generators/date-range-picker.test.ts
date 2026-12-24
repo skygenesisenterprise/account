@@ -24,7 +24,7 @@ import {
 } from "./date-range-picker";
 
 // Import registry as source of truth
-import registry from "@aether-meet/kumo/ai/component-registry.json";
+import registry from "@account/kumo/ai/component-registry.json";
 
 const componentData = registry.components.DateRangePicker;
 const props = componentData.props;

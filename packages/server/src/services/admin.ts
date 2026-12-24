@@ -1,10 +1,10 @@
-import { db } from "@aether-meet/server/db";
+import { db } from "@account/server/db";
 import {
 	invitation,
 	member,
 	organization,
 	user,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { IS_CLOUD } from "../constants";
@@ -103,10 +103,10 @@ export const removeUserById = async (userId: string) => {
 		.then((res) => res[0]);
 };
 
-/** Public base URL of this Aether Meet instance, from configuration. */
-export const getAetherMeetUrl = async () =>
-	process.env.AETHER_MEET_URL ||
-	(IS_CLOUD ? "https://app.aether-meet.com" : "http://localhost:3000");
+/** Public base URL of this Account instance, from configuration. */
+export const getAccountUrl = async () =>
+	process.env.ACCOUNT_URL ||
+	(IS_CLOUD ? "https://app.account.com" : "http://localhost:3000");
 
 const TRUSTED_ORIGINS_CACHE_TTL_MS = 30 * 60_000;
 let trustedOriginsCache: { data: string[]; expiresAt: number } | null = null;

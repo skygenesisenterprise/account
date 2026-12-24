@@ -15,7 +15,7 @@ import {
 	trackCommunityRepository,
 	untrackCommunityRepository,
 	updateCommunitySource,
-} from "@aether-mailer/server";
+} from "@account/server";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "@/server/api/trpc";

@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Separator } from '@aether-meet/kumo/primitives/separator';
+ * import { Separator } from '@account/kumo/primitives/separator';
  * ```
  */
 

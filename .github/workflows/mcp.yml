@@ -42,16 +42,16 @@ jobs:
           cache: pnpm
 
       - name: Install MCP dependencies
-        run: pnpm install --frozen-lockfile --filter "@aether-meet/mcp..."
+        run: pnpm install --frozen-lockfile --filter "@account/mcp..."
 
       - name: Check generated catalog is current
-        run: pnpm --filter @aether-meet/mcp run generate:check
+        run: pnpm --filter @account/mcp run generate:check
 
       - name: Lint and format check
-        run: pnpm --filter @aether-meet/mcp run lint:ci
+        run: pnpm --filter @account/mcp run lint:ci
 
       - name: Type-check
-        run: pnpm --filter @aether-meet/mcp run typecheck
+        run: pnpm --filter @account/mcp run typecheck
 
       - name: Test
-        run: pnpm --filter @aether-meet/mcp run test
+        run: pnpm --filter @account/mcp run test

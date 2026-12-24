@@ -3,7 +3,7 @@ import { z } from "zod";
 const internalLinkSchema = z
 	.string()
 	.max(512)
-	.refine((value) => value.startsWith("/meet/"), {
+	.refine((value) => value.startsWith("/account/"), {
 		message: "Activity links must point inside /meet.",
 	});
 

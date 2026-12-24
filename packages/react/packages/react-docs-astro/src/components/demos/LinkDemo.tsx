@@ -1,4 +1,4 @@
-import { Link } from "@aether-meet/kumo";
+import { Link } from "@account/kumo";
 
 export function LinkBasicDemo() {
   return (
@@ -27,12 +27,12 @@ export function LinkInParagraphDemo() {
 export function LinkExternalDemo() {
   return (
     <Link
-      href="https://github.com/skygenesisenterprise/aether-meet"
+      href="https://github.com/skygenesisenterprise/account"
       target="_blank"
       rel="noopener noreferrer"
       className="text-base"
     >
-      Visit AetherMeet <Link.ExternalIcon />
+      Visit Account <Link.ExternalIcon />
     </Link>
   );
 }
@@ -68,14 +68,14 @@ export function LinkRenderDemo() {
       <Link
         render={
           <CustomRouterLink
-            href="https://github.com/skygenesisenterprise/aether-meet"
+            href="https://github.com/skygenesisenterprise/account"
             target="_blank"
             rel="noopener noreferrer"
           />
         }
         variant="inline"
       >
-        AetherMeet Docs <Link.ExternalIcon />
+        Account Docs <Link.ExternalIcon />
       </Link>
     </div>
   );

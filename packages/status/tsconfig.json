@@ -20,8 +20,8 @@
 		"noImplicitReturns": true,
 		"noFallthroughCasesInSwitch": true,
 		"paths": {
-			"@aether-meet/status": ["./src/index.ts"],
-			"@aether-meet/status/*": ["./src/*"]
+			"@account/status": ["./src/index.ts"],
+			"@account/status/*": ["./src/*"]
 		}
 	},
 	"include": ["src/**/*.ts", "scripts/**/*.ts", "esbuild.config.ts"],

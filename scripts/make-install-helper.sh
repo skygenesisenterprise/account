@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# Aether Meet self-hosted installation helper
+# Account self-hosted installation helper
 # Orchestrates the full setup for 'make install'
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -140,13 +140,13 @@ generate_secrets() {
 # Create necessary directories
 setup_directories() {
     log_info "Creating directories..."
-    mkdir -p /etc/aether-meet 2>/dev/null || sudo mkdir -p /etc/aether-meet 2>/dev/null || true
+    mkdir -p /etc/account 2>/dev/null || sudo mkdir -p /etc/account 2>/dev/null || true
     log_success "Directories ready"
 }
 
 # Start the stack
 start_stack() {
-    log_info "Starting Aether Meet stack..."
+    log_info "Starting Account stack..."
     docker compose --profile prod up -d --build
     log_success "Stack started"
 }
@@ -180,7 +180,7 @@ check_status() {
 
 main() {
     echo -e "${GREEN}=====================================${NC}"
-    echo -e "${GREEN}   Aether Meet Installation Script       ${NC}"
+    echo -e "${GREEN}   Account Installation Script       ${NC}"
     echo -e "${GREEN}=====================================${NC}"
     echo ""
     
@@ -194,7 +194,7 @@ main() {
     check_status
     
     echo ""
-    echo -e "${GREEN}✓ Aether Meet installation completed${NC}"
+    echo -e "${GREEN}✓ Account installation completed${NC}"
     echo ""
     echo -e "${BLUE}Next steps:${NC}"
     echo -e "  1. Open http://localhost:3000 in your browser"

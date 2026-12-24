@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  AetherMeetLogo,
-  PoweredByAetherMeet,
+  AccountLogo,
+  PoweredByAccount,
   DropdownMenu,
-  generateAetherMeetLogoSvg,
-} from "@aether-meet/kumo";
+  generateAccountLogoSvg,
+} from "@account/kumo";
 import {
   CloudIcon,
   CodeIcon,
@@ -14,53 +14,53 @@ import {
 
 const COPIED_FEEDBACK_MS = 2000;
 
-export function AetherMeetLogoBasicDemo() {
-  return <AetherMeetLogo className="w-72" />;
+export function AccountLogoBasicDemo() {
+  return <AccountLogo className="w-72" />;
 }
 
-export function AetherMeetLogoGlyphDemo() {
-  return <AetherMeetLogo variant="glyph" className="w-24" />;
+export function AccountLogoGlyphDemo() {
+  return <AccountLogo variant="glyph" className="w-24" />;
 }
 
-export function AetherMeetLogoColorVariantsDemo() {
+export function AccountLogoColorVariantsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-8">
-      <AetherMeetLogo className="w-28" color="color" />
+      <AccountLogo className="w-28" color="color" />
       <div className="rounded-lg bg-white p-4">
-        <AetherMeetLogo className="w-28" color="black" />
+        <AccountLogo className="w-28" color="black" />
       </div>
       <div className="rounded-lg bg-black p-4">
-        <AetherMeetLogo className="w-28" color="white" />
+        <AccountLogo className="w-28" color="white" />
       </div>
     </div>
   );
 }
 
-export function AetherMeetLogoGlyphVariantsDemo() {
+export function AccountLogoGlyphVariantsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-8">
-      <AetherMeetLogo variant="glyph" className="w-12" color="color" />
+      <AccountLogo variant="glyph" className="w-12" color="color" />
       <div className="rounded-lg bg-white p-4">
-        <AetherMeetLogo variant="glyph" className="w-12" color="black" />
+        <AccountLogo variant="glyph" className="w-12" color="black" />
       </div>
       <div className="rounded-lg bg-black p-4">
-        <AetherMeetLogo variant="glyph" className="w-12" color="white" />
+        <AccountLogo variant="glyph" className="w-12" color="white" />
       </div>
     </div>
   );
 }
 
-export function AetherMeetLogoSizesDemo() {
+export function AccountLogoSizesDemo() {
   return (
     <div className="flex flex-wrap items-end gap-6">
-      <AetherMeetLogo className="w-20" />
-      <AetherMeetLogo className="w-28" />
-      <AetherMeetLogo className="w-44" />
+      <AccountLogo className="w-20" />
+      <AccountLogo className="w-28" />
+      <AccountLogo className="w-44" />
     </div>
   );
 }
 
-export function AetherMeetLogoCopyDemo() {
+export function AccountLogoCopyDemo() {
   const [copied, setCopied] = useState<string | null>(null);
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyAttemptRef = useRef(0);
@@ -108,7 +108,7 @@ export function AetherMeetLogoCopyDemo() {
             type="button"
             className="flex items-center gap-2 rounded-lg bg-black px-4 py-3 text-white transition-opacity hover:opacity-80"
           >
-            <AetherMeetLogo variant="glyph" color="white" className="w-8" />
+            <AccountLogo variant="glyph" color="white" className="w-8" />
             <span className="font-medium">Logo</span>
           </button>
         </DropdownMenu.Trigger>
@@ -117,7 +117,7 @@ export function AetherMeetLogoCopyDemo() {
             icon={CloudIcon}
             onClick={() =>
               copyToClipboard(
-                generateAetherMeetLogoSvg({ variant: "glyph" }),
+                generateAccountLogoSvg({ variant: "glyph" }),
                 "glyph",
               )
             }
@@ -128,7 +128,7 @@ export function AetherMeetLogoCopyDemo() {
             icon={CodeIcon}
             onClick={() =>
               copyToClipboard(
-                generateAetherMeetLogoSvg({ variant: "full" }),
+                generateAccountLogoSvg({ variant: "full" }),
                 "full",
               )
             }
@@ -139,7 +139,7 @@ export function AetherMeetLogoCopyDemo() {
             icon={DownloadSimpleIcon}
             onClick={() =>
               window.open(
-                "https://github.com/skygenesisenterprise/aether-meet",
+                "https://github.com/skygenesisenterprise/account",
                 "_blank",
                 "noopener",
               )
@@ -152,7 +152,7 @@ export function AetherMeetLogoCopyDemo() {
             icon={ArrowSquareOutIcon}
             onClick={() =>
               window.open(
-                "https://github.com/skygenesisenterprise/aether-meet",
+                "https://github.com/skygenesisenterprise/account",
                 "_blank",
                 "noopener",
               )
@@ -171,32 +171,32 @@ export function AetherMeetLogoCopyDemo() {
 }
 
 // =============================================================================
-// PoweredByAetherMeet Demos
+// PoweredByAccount Demos
 // =============================================================================
 
-export function PoweredByAetherMeetBasicDemo() {
-  return <PoweredByAetherMeet />;
+export function PoweredByAccountBasicDemo() {
+  return <PoweredByAccount />;
 }
 
-export function PoweredByAetherMeetVariantsDemo() {
+export function PoweredByAccountVariantsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <PoweredByAetherMeet />
-      <PoweredByAetherMeet color="black" />
+      <PoweredByAccount />
+      <PoweredByAccount color="black" />
       <div className="rounded-lg bg-black p-3">
-        <PoweredByAetherMeet color="white" />
+        <PoweredByAccount color="white" />
       </div>
     </div>
   );
 }
 
-export function PoweredByAetherMeetFooterDemo() {
+export function PoweredByAccountFooterDemo() {
   return (
     <footer className="flex w-full items-center justify-between rounded-lg border border-kumo-hairline bg-kumo-elevated px-6 py-4">
       <span className="text-sm text-kumo-subtle">
         &copy; 2026 Your Company. All rights reserved.
       </span>
-      <PoweredByAetherMeet />
+      <PoweredByAccount />
     </footer>
   );
 }

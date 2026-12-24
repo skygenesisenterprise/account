@@ -1,13 +1,13 @@
 /**
- * @module @aether-meet/react
+ * @module @account/react
  *
- * AetherMeet's React component library built on Base UI and Tailwind CSS v4.
+ * Account's React component library built on Base UI and Tailwind CSS v4.
  *
  * **Key rules:**
  * - Use **semantic tokens only** (`bg-aether-base`, `text-aether-default`, etc.) — never raw Tailwind colors.
  * - **No `dark:` variant** — light/dark mode is handled automatically via CSS `light-dark()`.
  * - Merge custom classes with the `cn()` utility exported from this package.
- * - Import the precompiled stylesheet once: `import "@aether-meet/react/styles.css"`.
+ * - Import the precompiled stylesheet once: `import "@account/react/styles.css"`.
  *   Tailwind is not required in the consuming application.
  *
  * **Component categories:**
@@ -21,12 +21,12 @@
  * - **Other:** Label, Link
  *
  * **Blocks** (composite page-level components) are NOT exported here.
- * Install them via the CLI: `npx @aether-meet/react add <block-name>`.
+ * Install them via the CLI: `npx @account/react add <block-name>`.
  *
- * **AI resources:** See `@aether-meet/react/ai/component-registry.json` for full
+ * **AI resources:** See `@account/react/ai/component-registry.json` for full
  * component metadata including prop descriptions, variant values, and examples.
  *
- * @see {@link https://github.com/skygenesisenterprise/aether-meet} — Documentation
+ * @see {@link https://github.com/skygenesisenterprise/account} — Documentation
  */
 
 // Components
@@ -232,20 +232,20 @@ export {
   type KumoGridGap,
 } from "./components/grid";
 export {
-  AetherMeetLogo,
-  KUMO_AETHER_MEET_LOGO_VARIANTS,
-  KUMO_AETHER_MEET_LOGO_DEFAULT_VARIANTS,
-  type AetherMeetLogoProps,
-  type AetherMeetLogoVariant,
-  type AetherMeetLogoColor,
-  // PoweredByAetherMeet component
-  PoweredByAetherMeet,
-  type PoweredByAetherMeetProps,
+  AccountLogo,
+  KUMO_ACCOUNT_LOGO_VARIANTS,
+  KUMO_ACCOUNT_LOGO_DEFAULT_VARIANTS,
+  type AccountLogoProps,
+  type AccountLogoVariant,
+  type AccountLogoColor,
+  // PoweredByAccount component
+  PoweredByAccount,
+  type PoweredByAccountProps,
   // SVG generation helper
-  generateAetherMeetLogoSvg,
-  type GenerateAetherMeetLogoSvgOptions,
-  type AetherMeetLogoSvgVariant,
-  type AetherMeetLogoSvgColor,
+  generateAccountLogoSvg,
+  type GenerateAccountLogoSvgOptions,
+  type AccountLogoSvgVariant,
+  type AccountLogoSvgColor,
 } from "./components/aether-identity-logo";
 // DatePicker
 export {

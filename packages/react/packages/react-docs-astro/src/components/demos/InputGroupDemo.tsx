@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { InputGroup, Loader } from "@aether-meet/kumo";
+import { InputGroup, Loader } from "@account/kumo";
 import {
   MagnifyingGlassIcon,
   CheckCircleIcon,

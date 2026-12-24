@@ -1,6 +1,6 @@
-name: Aether Meet
+name: Account
 
-# Bootstrap repository-level environments without invoking Aether Meet Actions
+# Bootstrap repository-level environments without invoking Account Actions
 # or creating deployment records. Run manually after merging.
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: aether-meet-environments-bootstrap
+  group: account-environments-bootstrap
   cancel-in-progress: false
 
 jobs:
@@ -35,7 +35,7 @@ jobs:
     steps:
       - name: Confirm environment initialization
         env:
-          AETHER_MEET_ENVIRONMENT: ${{ matrix.environment }}
+          ACCOUNT_ENVIRONMENT: ${{ matrix.environment }}
         run: |
-          printf 'Environment referenced: %s\n' "$AETHER_MEET_ENVIRONMENT"
-          printf 'No Aether Meet deployment was requested.\n'
+          printf 'Environment referenced: %s\n' "$ACCOUNT_ENVIRONMENT"
+          printf 'No Account deployment was requested.\n'

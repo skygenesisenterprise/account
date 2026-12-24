@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import componentRegistry from "@aether-meet/kumo/ai/component-registry.json";
+import componentRegistry from "@account/kumo/ai/component-registry.json";
 
 export const GET: APIRoute = () => {
   return new Response(JSON.stringify(componentRegistry), {

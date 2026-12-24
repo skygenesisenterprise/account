@@ -1,7 +1,7 @@
 import {
 	prepareEnvironmentVariables,
 	prepareEnvironmentVariablesForShell,
-} from "@aether-mailer/server/index";
+} from "@account/server/index";
 import { describe, expect, it } from "vitest";
 
 const projectEnv = `

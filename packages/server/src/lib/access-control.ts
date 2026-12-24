@@ -1,11 +1,11 @@
 import { createAccessControl } from "better-auth/plugins/access";
 
 /**
- * Aether Meet access control statements.
+ * Account access control statements.
  *
  * Only generic organization, identity and foundation resources are declared.
  * The first five keys are the Better Auth organization plugin defaults; the
- * rest map to Aether Meet's generic building blocks (API keys, audit logging,
+ * rest map to Account's generic building blocks (API keys, audit logging,
  * notifications, S3-compatible object storage, vault providers and AI
  * providers). Hosting/orchestration resources (Docker, SSH, Traefik, servers,
  * deployments, domains, certificates, backups, ...) are deliberately absent:
@@ -20,7 +20,7 @@ export const statements = {
 	team: ["create", "update", "delete"],
 	ac: ["create", "read", "update", "delete"],
 
-	// Generic Aether Meet foundation resources
+	// Generic Account foundation resources
 	api: ["read"],
 	auditLog: ["read"],
 	notification: ["read", "create", "update", "delete"],

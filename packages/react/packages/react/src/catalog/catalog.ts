@@ -84,7 +84,7 @@ function getSchemas(): SchemasModule {
  * - Generates AI prompts describing available components
  *
  * @example
- * import { createKumoCatalog, initCatalog } from '@aether-meet/kumo/catalog';
+ * import { createKumoCatalog, initCatalog } from '@account/kumo/catalog';
  *
  * const catalog = createKumoCatalog({
  *   actions: {

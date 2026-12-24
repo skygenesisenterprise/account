@@ -6,7 +6,7 @@ import {
 } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { paths } from "@aether-meet/server/constants";
+import { paths } from "@account/server/constants";
 import { betterAuthSecret } from "./auth-secret";
 import { encryptionSecret } from "./encryption-secret";
 
@@ -17,14 +17,14 @@ const IV_LENGTH = 12;
 const AUTH_TAG_LENGTH = 16;
 
 const deriveKey = (secret: string) =>
-	createHmac("sha256", secret).update("aether-meet:db-encryption:v1").digest();
+	createHmac("sha256", secret).update("account:db-encryption:v1").digest();
 
-// Dokploy (the project Aether Meet migrates from) derived its at-rest key with a
+// Dokploy (the project Account migrates from) derived its at-rest key with a
 // different domain-separation tag. Keep that derivation as a decrypt-only
 // fallback so values imported from a Dokploy installation (environment
 // variables, build args/secrets, registry and git credentials, web server
 // secrets) stay readable after migration; they are lazily re-encrypted under
-// the Aether Meet key on their next write. Encryption never uses this key.
+// the Account key on their next write. Encryption never uses this key.
 const deriveLegacyDokployKey = (secret: string) =>
 	createHmac("sha256", secret).update("dokploy:db-encryption:v1").digest();
 

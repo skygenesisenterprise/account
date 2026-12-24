@@ -99,7 +99,7 @@ export const ShowTraefikActions = ({ serverId }: Props) => {
 						<span>Reload</span>
 					</DropdownMenuItem>
 					<ShowModalLogs
-						appName="aether-mailer-traefik"
+						appName="account-traefik"
 						serverId={serverId}
 						type="standalone"
 					>

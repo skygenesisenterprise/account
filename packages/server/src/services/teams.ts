@@ -1,8 +1,8 @@
 import {
 	ACTIVITY_EVENT_TYPES,
 	publishActivityEvent,
-} from "@aether-meet/server/activity";
-import { db } from "@aether-meet/server/db";
+} from "@account/server/activity";
+import { db } from "@account/server/db";
 import {
 	channelMember,
 	channelPost,
@@ -15,7 +15,7 @@ import {
 	type ChannelType,
 	type TeamRole,
 	type TeamVisibility,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import {
 	and,
@@ -728,7 +728,7 @@ export async function addTeamMember(
 		payload: {
 			title: `Added to ${targetTeam.name}`,
 			body: `You were added to the team "${targetTeam.name}".`,
-			link: `/meet/teams/${targetTeam.id}`,
+			link: `/account/teams/${targetTeam.id}`,
 			teamId: targetTeam.id,
 			teamName: targetTeam.name,
 		},
@@ -799,7 +799,7 @@ export async function updateTeamMemberRole(
 		payload: {
 			title: `Role updated in ${targetTeam.name}`,
 			body: `Your team role is now ${input.role}.`,
-			link: `/meet/teams/${targetTeam.id}`,
+			link: `/account/teams/${targetTeam.id}`,
 			teamId: targetTeam.id,
 			teamName: targetTeam.name,
 		},
@@ -977,7 +977,7 @@ export async function createTeamInvitation(
 	if (!targetAccount) {
 		throw new TRPCError({
 			code: "BAD_REQUEST",
-			message: "No Aether Meet account uses this email address.",
+			message: "No Account account uses this email address.",
 		});
 	}
 	const targetOrgMember = await db.query.member.findFirst({
@@ -1055,7 +1055,7 @@ export async function createTeamInvitation(
 		payload: {
 			title: `Invitation to ${invitedTeam.name}`,
 			body: `You were invited to join ${invitedTeam.name} as ${role}.`,
-			link: "/meet/teams",
+			link: "/account/teams",
 			teamId: invitedTeam.id,
 			teamName: invitedTeam.name,
 			invitationId: created.id,

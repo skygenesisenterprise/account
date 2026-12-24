@@ -4,15 +4,15 @@ import { select } from "./docker-catalog.mjs";
 
 const sha = "a100fa62d0b124bf63ef09774220c16838ce69b0";
 for (const [tag, suffix, file, title] of [
-	["v1.3.2", "", "./Dockerfile", "Aether Meet v1.3.2"],
-	["v1.3.5-mcp", "-mcp", "./packages/mcp/Dockerfile", "Aether Meet MCP v1.3.5"],
-	["v1.3.0-github", "-github", "./packages/github/Dockerfile", "Aether Meet GitHub v1.3.0"],
-	["v1.3.1-templates", "-templates", "./templates/Dockerfile", "Aether Meet Templates v1.3.1"],
+	["v1.3.2", "", "./Dockerfile", "Account v1.3.2"],
+	["v1.3.5-mcp", "-mcp", "./packages/mcp/Dockerfile", "Account MCP v1.3.5"],
+	["v1.3.0-github", "-github", "./packages/github/Dockerfile", "Account GitHub v1.3.0"],
+	["v1.3.1-templates", "-templates", "./templates/Dockerfile", "Account Templates v1.3.1"],
 ]) {
 	test(`${tag} selects only its native pair and release aliases`, () => {
 		const { matrix, tags, product, title: releaseTitle } = select(tag, sha);
 		assert.equal(releaseTitle, title);
-		assert.equal(product.image, `aether-meet${suffix}`);
+		assert.equal(product.image, `account${suffix}`);
 		assert.equal(product.release_assets, !suffix);
 		assert.equal(product.release_latest, !suffix);
 		assert.ok(matrix.every(m => m.file === file));

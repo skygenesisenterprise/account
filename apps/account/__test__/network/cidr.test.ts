@@ -5,7 +5,7 @@ import {
 	isValidCidr,
 	isValidIp,
 	parseCidr,
-} from "@aether-mailer/server/utils/network/cidr";
+} from "@account/server/utils/network/cidr";
 import { describe, expect, it } from "vitest";
 
 describe("isValidCidr", () => {

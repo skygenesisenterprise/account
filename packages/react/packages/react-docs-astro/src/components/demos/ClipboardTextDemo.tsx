@@ -1,4 +1,4 @@
-import { ClipboardText } from "@aether-meet/kumo";
+import { ClipboardText } from "@account/kumo";
 
 export function ClipboardTextBasicDemo() {
   return <ClipboardText text="0c239dd2" />;

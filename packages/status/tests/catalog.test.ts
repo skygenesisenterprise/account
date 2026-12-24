@@ -1,7 +1,7 @@
 /**
  * Catalog seeding tests.
  *
- * The seed is what gives a fresh install the six Aether Meet offerings. Two
+ * The seed is what gives a fresh install the six Account offerings. Two
  * properties matter: it must produce exactly the catalog, and it must be safe
  * to re-run — a second run never duplicates a component nor overwrites an
  * operator edit.
@@ -9,7 +9,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	buildPublicPage,
-	AETHER_MEET_STATUS_CATALOG,
+	ACCOUNT_STATUS_CATALOG,
 	resolveSettings,
 	seedCatalog,
 	updateComponent,
@@ -17,7 +17,7 @@ import {
 import { createHarness } from "./helpers";
 
 const EXPECTED = [
-	"Aether Meet Cloud",
+	"Account Cloud",
 	"API",
 	"MCP Server",
 	"GitHub App",
@@ -25,16 +25,16 @@ const EXPECTED = [
 	"Docs",
 ];
 
-describe("Aether Meet catalog", () => {
+describe("Account catalog", () => {
 	it("declares the six offerings the status page tracks", () => {
-		expect(AETHER_MEET_STATUS_CATALOG.components.map((c) => c.name)).toEqual(
+		expect(ACCOUNT_STATUS_CATALOG.components.map((c) => c.name)).toEqual(
 			EXPECTED,
 		);
 	});
 
 	it("creates the page and every component, grouped for the public page", () => {
 		const { ctx } = createHarness();
-		const result = seedCatalog(ctx, AETHER_MEET_STATUS_CATALOG);
+		const result = seedCatalog(ctx, ACCOUNT_STATUS_CATALOG);
 
 		expect(result.created).toEqual(EXPECTED);
 		expect(result.existing).toEqual([]);
@@ -56,9 +56,9 @@ describe("Aether Meet catalog", () => {
 
 	it("is idempotent and preserves operator edits", () => {
 		const { ctx } = createHarness();
-		seedCatalog(ctx, AETHER_MEET_STATUS_CATALOG);
+		seedCatalog(ctx, ACCOUNT_STATUS_CATALOG);
 
-		const page = ctx.repos.pages.findBySlug(AETHER_MEET_STATUS_CATALOG.page.slug);
+		const page = ctx.repos.pages.findBySlug(ACCOUNT_STATUS_CATALOG.page.slug);
 		if (!page) {
 			throw new Error("seed did not create the page");
 		}
@@ -75,7 +75,7 @@ describe("Aether Meet catalog", () => {
 			{ type: "system", id: null, label: "test" },
 		);
 
-		const second = seedCatalog(ctx, AETHER_MEET_STATUS_CATALOG);
+		const second = seedCatalog(ctx, ACCOUNT_STATUS_CATALOG);
 		expect(second.created).toEqual([]);
 		expect(second.existing).toEqual(EXPECTED);
 		expect(ctx.repos.components.listByPage(page.id)).toHaveLength(
@@ -89,12 +89,12 @@ describe("Aether Meet catalog", () => {
 
 	it("can seed an alternative page without touching the default one", () => {
 		const { ctx } = createHarness();
-		seedCatalog(ctx, AETHER_MEET_STATUS_CATALOG);
-		const staging = seedCatalog(ctx, AETHER_MEET_STATUS_CATALOG, {
-			slug: "aether-meet-staging",
-			name: "Aether Meet Status (staging)",
+		seedCatalog(ctx, ACCOUNT_STATUS_CATALOG);
+		const staging = seedCatalog(ctx, ACCOUNT_STATUS_CATALOG, {
+			slug: "account-staging",
+			name: "Account Status (staging)",
 		});
-		expect(staging.page.slug).toBe("aether-meet-staging");
+		expect(staging.page.slug).toBe("account-staging");
 		expect(staging.created).toEqual(EXPECTED);
 		expect(ctx.repos.pages.list()).toHaveLength(2);
 	});

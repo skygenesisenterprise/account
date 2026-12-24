@@ -1,4 +1,4 @@
-import { ChartPalette, Chart, LayerCard, Table } from "@aether-meet/kumo";
+import { ChartPalette, Chart, LayerCard, Table } from "@account/kumo";
 import * as echarts from "echarts/core";
 import type { EChartsOption } from "echarts";
 import { BarChart, HeatmapChart, LineChart, PieChart } from "echarts/charts";

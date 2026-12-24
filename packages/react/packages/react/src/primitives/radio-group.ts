@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { RadioGroup } from '@aether-meet/kumo/primitives/radio-group';
+ * import { RadioGroup } from '@account/kumo/primitives/radio-group';
  * ```
  */
 

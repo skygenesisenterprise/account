@@ -1,4 +1,4 @@
-import { validateRequest } from "@aether-mailer/server/lib/auth";
+import { validateRequest } from "@account/server/lib/auth";
 import type { GetServerSidePropsContext, GetServerSidePropsResult } from "next";
 
 type ConsolePageProps = Record<string, never>;

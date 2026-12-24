@@ -239,10 +239,10 @@ export async function add(blockName: string | undefined): Promise<void> {
   if (block.dependencies.length > 0) {
     console.log(`\n📚 This block depends on the following Kumo components:\n`);
     for (const dep of block.dependencies) {
-      console.log(`  - ${dep} (from @aether-meet/kumo)`);
+      console.log(`  - ${dep} (from @account/kumo)`);
     }
-    console.log("\nMake sure @aether-meet/kumo is installed in your project:");
-    console.log("  pnpm add @aether-meet/kumo");
+    console.log("\nMake sure @account/kumo is installed in your project:");
+    console.log("  pnpm add @account/kumo");
   }
 
   // Show import path

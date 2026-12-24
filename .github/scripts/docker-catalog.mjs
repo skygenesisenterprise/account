@@ -47,7 +47,7 @@ export function select(tag, sha, allPlatforms = true) {
 	if (product.release_latest) tags.push("latest");
 	return {
 		matrix, tags, product, version,
-		title: ["Aether Meet", product.release_name, version].filter(Boolean).join(" "),
+		title: ["Account", product.release_name, version].filter(Boolean).join(" "),
 	};
 }
 

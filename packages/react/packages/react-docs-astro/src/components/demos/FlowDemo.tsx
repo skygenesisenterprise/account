@@ -1,5 +1,5 @@
 import { forwardRef, useState } from "react";
-import { Flow } from "@aether-meet/kumo";
+import { Flow } from "@account/kumo";
 import { CaretDownIcon } from "@phosphor-icons/react";
 
 const ExpandableNode = forwardRef<

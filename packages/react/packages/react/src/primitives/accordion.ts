@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Accordion } from '@aether-meet/kumo/primitives/accordion';
+ * import { Accordion } from '@account/kumo/primitives/accordion';
  * ```
  */
 

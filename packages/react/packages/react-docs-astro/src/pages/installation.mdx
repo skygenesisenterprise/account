@@ -11,7 +11,7 @@ export const kumoVersion =
 
 ## NPM Registry
 
-The `@aether-meet/kumo` package is published to the public npm registry. No special configuration is required for installation.
+The `@account/kumo` package is published to the public npm registry. No special configuration is required for installation.
 
 ## Install Package
 
@@ -20,19 +20,19 @@ Install Kumo using your preferred package manager. The current version is <code>
 #### npm
 
 ```bash
-npm install @aether-meet/kumo
+npm install @account/kumo
 ```
 
 #### pnpm
 
 ```bash
-pnpm add @aether-meet/kumo
+pnpm add @account/kumo
 ```
 
 #### yarn
 
 ```bash
-yarn add @aether-meet/kumo
+yarn add @account/kumo
 ```
 
 #### Peer Dependencies
@@ -51,14 +51,14 @@ Import components from the main package or use granular imports for better tree-
 #### Main Package Import
 
 ```tsx
-import { Button, Input, LayerCard } from "@aether-meet/kumo";
+import { Button, Input, LayerCard } from "@account/kumo";
 ```
 
 #### Granular Import (Recommended)
 
 ```tsx
-import { Button } from "@aether-meet/kumo/components/button";
-import { Input } from "@aether-meet/kumo/components/input";
+import { Button } from "@account/kumo/components/button";
+import { Input } from "@account/kumo/components/input";
 ```
 
 ## Base UI Primitives
@@ -69,16 +69,16 @@ Kumo is built on top of [Base UI](https://base-ui.com), a library of unstyled, a
 
 ```tsx
 // Import multiple primitives at once
-import { Popover, Slider, Accordion } from "@aether-meet/kumo/primitives";
+import { Popover, Slider, Accordion } from "@account/kumo/primitives";
 ```
 
 #### Granular Imports (Recommended for Performance)
 
 ```tsx
 // Import individual primitives for better tree-shaking
-import { Popover } from "@aether-meet/kumo/primitives/popover";
-import { Slider } from "@aether-meet/kumo/primitives/slider";
-import { Accordion } from "@aether-meet/kumo/primitives/accordion";
+import { Popover } from "@account/kumo/primitives/popover";
+import { Slider } from "@account/kumo/primitives/slider";
+import { Accordion } from "@account/kumo/primitives/accordion";
 ```
 
 Granular imports result in smaller bundle sizes by only including the primitives you actually use.
@@ -116,8 +116,8 @@ If your application uses Tailwind CSS, add Kumo's source files to your content c
 
 ```css
 /* app.css or main.css */
-@source "../node_modules/@aether-meet/kumo/dist/**/*.{js,jsx,ts,tsx}";
-@import "@aether-meet/kumo/styles/tailwind";
+@source "../node_modules/@account/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "@account/kumo/styles/tailwind";
 @import "tailwindcss";
 
 /* Your custom styles */
@@ -126,10 +126,10 @@ If your application uses Tailwind CSS, add Kumo's source files to your content c
 <Callout type="info">
   The `@source` path is relative to your CSS file. Adjust it based on your
   project structure — e.g. if your CSS is in `src/styles/`, you may need
-  `../../node_modules/@aether-meet/kumo/dist/**/*.{"{"}js,jsx,ts,tsx{"}"}`.
+  `../../node_modules/@account/kumo/dist/**/*.{"{"}js,jsx,ts,tsx{"}"}`.
 </Callout>
 
-Note: You can also use the default export `@aether-meet/kumo/styles` which is equivalent to `styles/tailwind`.
+Note: You can also use the default export `@account/kumo/styles` which is equivalent to `styles/tailwind`.
 
 ### For Non-Tailwind Users (Standalone)
 
@@ -137,7 +137,7 @@ If your application doesn't use Tailwind CSS, use the standalone build which inc
 
 ```tsx
 // In your app entry point (e.g., main.tsx, index.tsx)
-import "@aether-meet/kumo/styles/standalone";
+import "@account/kumo/styles/standalone";
 ```
 
 The standalone build includes all Tailwind utilities and Kumo component styles pre-compiled. No Tailwind configuration needed!
@@ -179,8 +179,8 @@ Here's a complete example of using Kumo components with Tailwind CSS:
 #### CSS File (app.css)
 
 ```css
-@source "../node_modules/@aether-meet/kumo/dist/**/*.{js,jsx,ts,tsx}";
-@import "@aether-meet/kumo/styles/tailwind";
+@source "../node_modules/@account/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "@account/kumo/styles/tailwind";
 @import "tailwindcss";
 ```
 
@@ -189,7 +189,7 @@ Note: The `@source` path is relative to your CSS file. Adjust it based on your p
 #### Component File (App.tsx)
 
 ```tsx
-import { Button, Input, LayerCard } from "@aether-meet/kumo";
+import { Button, Input, LayerCard } from "@account/kumo";
 import "./app.css";
 
 export default function App() {
@@ -212,7 +212,7 @@ Kumo provides two types of building blocks for your application:
 Components are published as NPM exports and can be imported directly from the package. These are the core UI primitives like `Button`, `Input`, and `Dialog`.
 
 ```tsx
-import { Button, Input, Dialog } from "@aether-meet/kumo";
+import { Button, Input, Dialog } from "@account/kumo";
 ```
 
 Use components when you need consistent, pre-styled UI primitives that integrate seamlessly with your application. Components are versioned, tree-shakeable, and receive automatic updates.
@@ -225,18 +225,18 @@ Blocks are higher-level compositions (like `PageHeader` and `ResourceListPage`) 
 
 # Initialize Kumo configuration
 
-npx @aether-meet/kumo init
+npx @account/kumo init
 
 # List available blocks
 
-npx @aether-meet/kumo blocks
+npx @account/kumo blocks
 
 # Install a block
 
-npx @aether-meet/kumo add PageHeader
+npx @account/kumo add PageHeader
 ```
 
-After installation, blocks live in your project (e.g., `src/components/kumo/`) and can be customized as needed. The CLI automatically transforms imports from relative paths to `@aether-meet/kumo` for seamless integration.
+After installation, blocks live in your project (e.g., `src/components/kumo/`) and can be customized as needed. The CLI automatically transforms imports from relative paths to `@account/kumo` for seamless integration.
 
 ```tsx
 import { PageHeader } from "src/components/kumo/page-header/page-header";
@@ -257,7 +257,7 @@ import { PageHeader } from "src/components/kumo/page-header/page-header";
 Kumo also exports utility functions for common tasks:
 
 ```tsx
-import { cn, safeRandomId, LinkProvider } from "@aether-meet/kumo";
+import { cn, safeRandomId, LinkProvider } from "@account/kumo";
 
 // Merge class names with Tailwind
 const className = cn("base-class", condition && "conditional-class");

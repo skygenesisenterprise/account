@@ -3,11 +3,11 @@ import {
 	findServerById,
 	isManagedCloud,
 	validateRequest,
-} from "@aether-mailer/server";
+} from "@account/server";
 import {
 	createRedactingLineBuffer,
 	safeErrorMessage,
-} from "@aether-mailer/server/utils/security/redact";
+} from "@account/server/utils/security/redact";
 import { spawn } from "node-pty";
 import { Client, type ClientChannel } from "ssh2";
 import { WebSocketServer } from "ws";

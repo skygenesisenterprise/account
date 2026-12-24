@@ -1,29 +1,29 @@
 ---
 layout: ~/layouts/MdxDocLayout.astro
-title: "AetherMeetLogo"
-description: "Official AetherMeet logo component with glyph and full logo variants."
-sourceFile: "components/aether-meet-logo"
+title: "AccountLogo"
+description: "Official Account logo component with glyph and full logo variants."
+sourceFile: "components/account-logo"
 ---
 
 import ComponentExample from "~/components/docs/ComponentExample.astro";
 import ComponentSection from "~/components/docs/ComponentSection.astro";
 import {
-  AetherMeetLogoBasicDemo,
-  AetherMeetLogoGlyphDemo,
-  AetherMeetLogoColorVariantsDemo,
-  AetherMeetLogoGlyphVariantsDemo,
-  AetherMeetLogoSizesDemo,
-  AetherMeetLogoCopyDemo,
-  PoweredByAetherMeetBasicDemo,
-  PoweredByAetherMeetVariantsDemo,
-  PoweredByAetherMeetFooterDemo,
-} from "~/components/demos/AetherMeetLogoDemo";
+  AccountLogoBasicDemo,
+  AccountLogoGlyphDemo,
+  AccountLogoColorVariantsDemo,
+  AccountLogoGlyphVariantsDemo,
+  AccountLogoSizesDemo,
+  AccountLogoCopyDemo,
+  PoweredByAccountBasicDemo,
+  PoweredByAccountVariantsDemo,
+  PoweredByAccountFooterDemo,
+} from "~/components/demos/AccountLogoDemo";
 
 {/* Hero Demo */}
 
 <ComponentSection>
-  <ComponentExample demo="AetherMeetLogoBasicDemo">
-    <AetherMeetLogoBasicDemo client:visible />
+  <ComponentExample demo="AccountLogoBasicDemo">
+    <AccountLogoBasicDemo client:visible />
   </ComponentExample>
 </ComponentSection>
 
@@ -37,20 +37,20 @@ import {
 
 ```tsx
 import {
-  AetherMeetLogo,
-  PoweredByAetherMeet,
-  generateAetherMeetLogoSvg,
-} from "@aether-meet/kumo";
+  AccountLogo,
+  PoweredByAccount,
+  generateAccountLogoSvg,
+} from "@account/kumo";
 ```
 
 ### Granular
 
 ```tsx
 import {
-  AetherMeetLogo,
-  PoweredByAetherMeet,
-  generateAetherMeetLogoSvg,
-} from "@aether-meet/kumo/components/aether-meet-logo";
+  AccountLogo,
+  PoweredByAccount,
+  generateAccountLogoSvg,
+} from "@account/kumo/components/account-logo";
 ```
 
 </ComponentSection>
@@ -62,10 +62,10 @@ import {
 ## Usage
 
 ```tsx
-import { AetherMeetLogo } from "@aether-meet/kumo";
+import { AccountLogo } from "@account/kumo";
 
 export default function Example() {
-  return <AetherMeetLogo className="w-36" />;
+  return <AccountLogo className="w-36" />;
 }
 ```
 
@@ -83,21 +83,21 @@ export default function Example() {
   Use <code>variant="glyph"</code> to display just the cloud icon without the
   wordmark.
 </p>
-<ComponentExample demo="AetherMeetLogoGlyphDemo">
-  <AetherMeetLogoGlyphDemo client:visible />
+<ComponentExample demo="AccountLogoGlyphDemo">
+  <AccountLogoGlyphDemo client:visible />
 </ComponentExample>
 
 ### Color Variants
 
 <p>The logo supports three color schemes: brand colors, black, and white.</p>
-<ComponentExample demo="AetherMeetLogoColorVariantsDemo">
-  <AetherMeetLogoColorVariantsDemo client:visible />
+<ComponentExample demo="AccountLogoColorVariantsDemo">
+  <AccountLogoColorVariantsDemo client:visible />
 </ComponentExample>
 
 ### Glyph Color Variants
 
-<ComponentExample demo="AetherMeetLogoGlyphVariantsDemo">
-  <AetherMeetLogoGlyphVariantsDemo client:visible />
+<ComponentExample demo="AccountLogoGlyphVariantsDemo">
+  <AccountLogoGlyphVariantsDemo client:visible />
 </ComponentExample>
 
 ### Sizing
@@ -106,47 +106,47 @@ export default function Example() {
   Size the logo using CSS width classes. The height adjusts automatically to
   maintain aspect ratio.
 </p>
-<ComponentExample demo="AetherMeetLogoSizesDemo">
-  <AetherMeetLogoSizesDemo client:visible />
+<ComponentExample demo="AccountLogoSizesDemo">
+  <AccountLogoSizesDemo client:visible />
 </ComponentExample>
 
 ### Brand Assets Menu
 
   <p>
-    Combine with DropdownMenu to create a brand assets menu. Use <code>generateAetherMeetLogoSvg()</code> to
+    Combine with DropdownMenu to create a brand assets menu. Use <code>generateAccountLogoSvg()</code> to
     get copy-paste ready SVG markup.
   </p>
-  <ComponentExample demo="AetherMeetLogoCopyDemo">
-    <AetherMeetLogoCopyDemo client:visible />
+  <ComponentExample demo="AccountLogoCopyDemo">
+    <AccountLogoCopyDemo client:visible />
   </ComponentExample>
 </ComponentSection>
 
-{/* PoweredByAetherMeet */}
+{/* PoweredByAccount */}
 
 <ComponentSection>
 
-## PoweredByAetherMeet
+## PoweredByAccount
 
   <p>
-    A pre-built "Powered by AetherMeet" badge component for footers and attribution.
+    A pre-built "Powered by Account" badge component for footers and attribution.
   </p>
 
 ### Basic Usage
 
-<ComponentExample demo="PoweredByAetherMeetBasicDemo">
-  <PoweredByAetherMeetBasicDemo client:visible />
+<ComponentExample demo="PoweredByAccountBasicDemo">
+  <PoweredByAccountBasicDemo client:visible />
 </ComponentExample>
 
 ### Color Variants
 
-<ComponentExample demo="PoweredByAetherMeetVariantsDemo">
-  <PoweredByAetherMeetVariantsDemo client:visible />
+<ComponentExample demo="PoweredByAccountVariantsDemo">
+  <PoweredByAccountVariantsDemo client:visible />
 </ComponentExample>
 
 ### Footer Example
 
-  <ComponentExample demo="PoweredByAetherMeetFooterDemo">
-    <PoweredByAetherMeetFooterDemo client:visible />
+  <ComponentExample demo="PoweredByAccountFooterDemo">
+    <PoweredByAccountFooterDemo client:visible />
   </ComponentExample>
 </ComponentSection>
 
@@ -157,24 +157,24 @@ export default function Example() {
 ## SVG Generation
 
   <p>
-    Use <code>generateAetherMeetLogoSvg()</code> to get copy-paste ready SVG markup for non-React contexts.
+    Use <code>generateAccountLogoSvg()</code> to get copy-paste ready SVG markup for non-React contexts.
   </p>
 
 ```tsx
-import { generateAetherMeetLogoSvg } from "@aether-meet/kumo";
+import { generateAccountLogoSvg } from "@account/kumo";
 
 // Generate glyph SVG (cloud only)
-const glyphSvg = generateAetherMeetLogoSvg({ variant: "glyph" });
+const glyphSvg = generateAccountLogoSvg({ variant: "glyph" });
 
 // Generate full logo SVG
-const fullSvg = generateAetherMeetLogoSvg({ variant: "full" });
+const fullSvg = generateAccountLogoSvg({ variant: "full" });
 
 // Generate black logo
-const blackSvg = generateAetherMeetLogoSvg({ color: "black" });
+const blackSvg = generateAccountLogoSvg({ color: "black" });
 
 // Copy to clipboard
 await navigator.clipboard.writeText(
-  generateAetherMeetLogoSvg({ variant: "glyph", color: "color" }),
+  generateAccountLogoSvg({ variant: "glyph", color: "color" }),
 );
 ```
 
@@ -187,7 +187,7 @@ await navigator.clipboard.writeText(
 ## API Reference
 
   <p>
-    AetherMeetLogo extends <code>SVGSVGElement</code> and accepts all standard SVG attributes.
+    AccountLogo extends <code>SVGSVGElement</code> and accepts all standard SVG attributes.
   </p>
   <div class="overflow-x-auto">
     <table class="w-full text-left text-sm">
@@ -222,7 +222,7 @@ await navigator.clipboard.writeText(
     </table>
   </div>
 
-### PoweredByAetherMeet
+### PoweredByAccount
 
   <p>
     Extends <code>HTMLAnchorElement</code> and accepts all standard anchor attributes.
@@ -247,7 +247,7 @@ await navigator.clipboard.writeText(
         <tr>
           <td class="py-3 pr-4 font-mono text-kumo-default">href</td>
           <td class="py-3 pr-4 font-mono">string</td>
-          <td class="py-3 pr-4 font-mono">"https://github.com/skygenesisenterprise/aether-meet"</td>
+          <td class="py-3 pr-4 font-mono">"https://github.com/skygenesisenterprise/account"</td>
           <td class="py-3">Link destination. Opens in a new tab by default.</td>
         </tr>
       </tbody>

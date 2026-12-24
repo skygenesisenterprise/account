@@ -8,7 +8,7 @@
 		"jsx": "react-jsx",
 		"declaration": false,
 		"paths": {
-			"@aether-mailer/server/*": ["../../packages/server/src/*"]
+			"@account/server/*": ["../../packages/server/src/*"]
 		}
 	},
 	"exclude": ["node_modules", "dist"],

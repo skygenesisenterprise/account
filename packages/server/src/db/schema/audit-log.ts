@@ -58,7 +58,7 @@ export type AuditAction =
 	| "revoke"
 	| "grant";
 
-/** Generic Aether Meet resources; hosting/deployment resources are excluded. */
+/** Generic Account resources; hosting/deployment resources are excluded. */
 export type AuditResourceType =
 	| "user"
 	| "organization"

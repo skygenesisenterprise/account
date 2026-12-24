@@ -18,9 +18,9 @@ export const ADDITIONAL_FLAG_ERROR =
 	"Additional flags must be rclone-style --flag or --flag=value entries";
 
 /**
- * Every object-storage provider Aether Meet can talk to.
+ * Every object-storage provider Account can talk to.
  *
- * Aether Meet speaks S3, so a "provider" is above all a preset (endpoint, region,
+ * Account speaks S3, so a "provider" is above all a preset (endpoint, region,
  * path-style, TLS expectations) over the same protocol. Managed object-storage
  * services and self-hosted S3-compatible stores sit behind a single adapter,
  * so buckets (attachments, files) use one generic interface.
@@ -45,8 +45,8 @@ export const objectStorageProviderTypes = [
 	"garage",
 	// Generic escape hatch for any other S3-compatible endpoint
 	"s3-compatible",
-	// First-party: storage Aether Meet manages itself, with no external dependency
-	"aether-meet-internal",
+	// First-party: storage Account manages itself, with no external dependency
+	"account-internal",
 ] as const;
 
 export type ObjectStorageProviderType =
@@ -85,7 +85,7 @@ export const objectStorageConfigSchema = z.object({
 	additionalFlags: z
 		.array(z.string().regex(ADDITIONAL_FLAG_REGEX, ADDITIONAL_FLAG_ERROR))
 		.default([]),
-	/** Internal provider only: Aether Meet-managed directory backing the buckets. */
+	/** Internal provider only: Account-managed directory backing the buckets. */
 	rootPath: z.string().trim().optional(),
 });
 
@@ -128,7 +128,7 @@ export const objectStorageProvider = pgTable(
 );
 
 /**
- * A bucket exposed by a provider. Aether Meet resources reference a bucket,
+ * A bucket exposed by a provider. Account resources reference a bucket,
  * not the raw S3 connection.
  */
 export const objectStorageBucket = pgTable(
@@ -205,7 +205,7 @@ const requireS3Connection = (
 	},
 	ctx: z.RefinementCtx,
 ) => {
-	if (value.providerType === "aether-meet-internal") {
+	if (value.providerType === "account-internal") {
 		return;
 	}
 	if (!value.config.endpoint) {

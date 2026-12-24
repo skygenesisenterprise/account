@@ -1,27 +1,27 @@
 ---
 title: "MariaDB"
-description: "Provision and operate MariaDB databases, including backups and external ports. Generated from the `aether-mailer` command surface."
+description: "Provision and operate MariaDB databases, including backups and external ports. Generated from the `account` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Provision and operate MariaDB databases, including backups and external ports.
 
-`aether-mailer mariadb` exposes **16 commands**. They map one-to-one onto the `mariadb.*` API operations, so anything reachable from the dashboard is reachable from here.
+`account mariadb` exposes **16 commands**. They map one-to-one onto the `mariadb.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer mariadb --help` to list these commands in your terminal, or
-	`aether-mailer mariadb <command> --help` for a single command.
+	Run `account mariadb --help` to list these commands in your terminal, or
+	`account mariadb <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer mariadb change-password`
+### `account mariadb change-password`
 
 Calls `POST /api/trpc/mariadb.changePassword`.
 
 ```bash
-aether-mailer mariadb change-password --mariadbId <value> --password <value> [options]
+account mariadb change-password --mariadbId <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -31,12 +31,12 @@ aether-mailer mariadb change-password --mariadbId <value> --password <value> [op
 | `--type <value>` | string | No | `user`, `root` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb change-status`
+### `account mariadb change-status`
 
 Calls `POST /api/trpc/mariadb.changeStatus`.
 
 ```bash
-aether-mailer mariadb change-status --mariadbId <value> --applicationStatus <value> [options]
+account mariadb change-status --mariadbId <value> --applicationStatus <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -45,12 +45,12 @@ aether-mailer mariadb change-status --mariadbId <value> --applicationStatus <val
 | `--applicationStatus <value>` | string | Yes | `idle`, `running`, `done`, `error` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb create`
+### `account mariadb create`
 
 Calls `POST /api/trpc/mariadb.create`.
 
 ```bash
-aether-mailer mariadb create --name <value> --environmentId <value> --databaseName <value> --databaseUser <value> --databasePassword <value> [options]
+account mariadb create --name <value> --environmentId <value> --databaseName <value> --databaseUser <value> --databasePassword <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -67,12 +67,12 @@ aether-mailer mariadb create --name <value> --environmentId <value> --databaseNa
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb deploy`
+### `account mariadb deploy`
 
 Calls `POST /api/trpc/mariadb.deploy`.
 
 ```bash
-aether-mailer mariadb deploy --mariadbId <value> [options]
+account mariadb deploy --mariadbId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -80,12 +80,12 @@ aether-mailer mariadb deploy --mariadbId <value> [options]
 | `--mariadbId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb move`
+### `account mariadb move`
 
 Calls `POST /api/trpc/mariadb.move`.
 
 ```bash
-aether-mailer mariadb move --mariadbId <value> --targetEnvironmentId <value> [options]
+account mariadb move --mariadbId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -94,12 +94,12 @@ aether-mailer mariadb move --mariadbId <value> --targetEnvironmentId <value> [op
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb one`
+### `account mariadb one`
 
 Calls `GET /api/trpc/mariadb.one`.
 
 ```bash
-aether-mailer mariadb one --mariadbId <value> [options]
+account mariadb one --mariadbId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -107,12 +107,12 @@ aether-mailer mariadb one --mariadbId <value> [options]
 | `--mariadbId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb read-logs`
+### `account mariadb read-logs`
 
 Calls `GET /api/trpc/mariadb.readLogs`.
 
 ```bash
-aether-mailer mariadb read-logs --mariadbId <value> [options]
+account mariadb read-logs --mariadbId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -123,12 +123,12 @@ aether-mailer mariadb read-logs --mariadbId <value> [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb rebuild`
+### `account mariadb rebuild`
 
 Calls `POST /api/trpc/mariadb.rebuild`.
 
 ```bash
-aether-mailer mariadb rebuild --mariadbId <value> [options]
+account mariadb rebuild --mariadbId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -136,12 +136,12 @@ aether-mailer mariadb rebuild --mariadbId <value> [options]
 | `--mariadbId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb reload`
+### `account mariadb reload`
 
 Calls `POST /api/trpc/mariadb.reload`.
 
 ```bash
-aether-mailer mariadb reload --mariadbId <value> --appName <value> [options]
+account mariadb reload --mariadbId <value> --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -150,12 +150,12 @@ aether-mailer mariadb reload --mariadbId <value> --appName <value> [options]
 | `--appName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb remove`
+### `account mariadb remove`
 
 Calls `POST /api/trpc/mariadb.remove`.
 
 ```bash
-aether-mailer mariadb remove --mariadbId <value> [options]
+account mariadb remove --mariadbId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -163,12 +163,12 @@ aether-mailer mariadb remove --mariadbId <value> [options]
 | `--mariadbId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb save-environment`
+### `account mariadb save-environment`
 
 Calls `POST /api/trpc/mariadb.saveEnvironment`.
 
 ```bash
-aether-mailer mariadb save-environment --mariadbId <value> --env <value> [options]
+account mariadb save-environment --mariadbId <value> --env <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -177,12 +177,12 @@ aether-mailer mariadb save-environment --mariadbId <value> --env <value> [option
 | `--env <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb save-external-port`
+### `account mariadb save-external-port`
 
 Calls `POST /api/trpc/mariadb.saveExternalPort`.
 
 ```bash
-aether-mailer mariadb save-external-port --mariadbId <value> --externalPort <value> [options]
+account mariadb save-external-port --mariadbId <value> --externalPort <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -191,12 +191,12 @@ aether-mailer mariadb save-external-port --mariadbId <value> --externalPort <val
 | `--externalPort <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb search`
+### `account mariadb search`
 
 Calls `GET /api/trpc/mariadb.search`.
 
 ```bash
-aether-mailer mariadb search [options]
+account mariadb search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -211,12 +211,12 @@ aether-mailer mariadb search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb start`
+### `account mariadb start`
 
 Calls `POST /api/trpc/mariadb.start`.
 
 ```bash
-aether-mailer mariadb start --mariadbId <value> [options]
+account mariadb start --mariadbId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -224,12 +224,12 @@ aether-mailer mariadb start --mariadbId <value> [options]
 | `--mariadbId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb stop`
+### `account mariadb stop`
 
 Calls `POST /api/trpc/mariadb.stop`.
 
 ```bash
-aether-mailer mariadb stop --mariadbId <value> [options]
+account mariadb stop --mariadbId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -237,12 +237,12 @@ aether-mailer mariadb stop --mariadbId <value> [options]
 | `--mariadbId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mariadb update`
+### `account mariadb update`
 
 Calls `POST /api/trpc/mariadb.update`.
 
 ```bash
-aether-mailer mariadb update --mariadbId <value> [options]
+account mariadb update --mariadbId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -280,6 +280,6 @@ aether-mailer mariadb update --mariadbId <value> [options]
 | `--createdAt <value>` | string | No | — |
 | `--environmentId <value>` | string | No | — |
 | `--networkIds <json>` | array | No | — |
-| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
-| `--no-detachAetherMailerNetwork` | boolean | No | — |
+| `--detachAccountNetwork [boolean]` | boolean | No | — |
+| `--no-detachAccountNetwork` | boolean | No | — |
 | `--profile <name>` | string | No | — |

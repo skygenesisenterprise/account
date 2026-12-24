@@ -1,4 +1,4 @@
-# Aether Meet — Serveur et fondation backend
+# Account — Serveur et fondation backend
 
 Ce document décrit l'architecture réelle de `packages/server` après la suppression
 de l'héritage PaaS Notploy.
@@ -77,10 +77,10 @@ Les schémas Drizzle conservés sont dans `src/db/schema/` :
 
 ### Schéma de base
 
-`apps/meet/drizzle/` contient un seul schéma SQL de base :
+`apps/account/drizzle/` contient un seul schéma SQL de base :
 
 - `0000_minimal_schema.sql` (journal idx 0) :
-- crée les 32 tables utilisées par l'API Aether Meet ;
+- crée les 32 tables utilisées par l'API Account ;
 - crée les 3 types énumérés (`notificationType`,
   `ObjectStorageProviderType`, `ObjectStorageCategory`) ;
 - crée les index et contraintes nécessaires (organisation, membres,
@@ -102,13 +102,13 @@ Variables principales :
 - `REDIS_URL`.
 - `BETTER_AUTH_SECRET` ou `BETTER_AUTH_SECRET_FILE`.
 - `BETTER_AUTH_URL`, `BETTER_AUTH_TRUSTED_ORIGINS`.
-- `AETHER_MEET_ENFORCE_SSO`.
+- `ACCOUNT_ENFORCE_SSO`.
 - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`,
   `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`.
 - `SMTP_SERVER`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`,
   `SMTP_FROM_ADDRESS`.
-- `AETHER_MEET_FLAVOR`, `AETHER_MEET_PRODUCT`, `IS_CLOUD` (affichage seulement).
-- `AETHER_MEET_URL`, `NEXT_PUBLIC_API_URL`, `PORT`, `HOST`.
+- `ACCOUNT_FLAVOR`, `ACCOUNT_PRODUCT`, `IS_CLOUD` (affichage seulement).
+- `ACCOUNT_URL`, `NEXT_PUBLIC_API_URL`, `PORT`, `HOST`.
 - `USER_ADMIN_ID`.
 
 Aucun identifiant de base par défaut n'est accepté : sans
@@ -122,7 +122,7 @@ Les champs `user.issuer` et `user.subject` stockent l'identité externe sans
 remplacer l'identifiant local, la session, l'organisation ou les permissions.
 Aether Identity est optionnel : aucune dépendance réseau obligatoire n'est
 introduite. L'authentification est déléguée au fournisseur configuré ;
-l'autorisation reste dans Aether Meet.
+l'autorisation reste dans Account.
 
 ## 6. Organisations et RBAC
 
@@ -138,7 +138,7 @@ droits globaux.
 
 - tRPC expose les routeurs `organization`, `onboarding`, `user`, `notification`,
   `object-storage`, `settings`, `audit-log`, `custom-role`, `scim`, `sso`,
-  `whitelabeling` dans `apps/meet/server/api/routers/`.
+  `whitelabeling` dans `apps/account/server/api/routers/`.
 - Les notifications utilisent un événement générique (type, organizationId,
   payload, canal) et les canaux stockés en base.
 - Le stockage objet expose fournisseurs et buckets S3, sans destination de
@@ -155,14 +155,14 @@ Le déploiement Docker garde quatre groupes :
 4. `api` : serveur et routeur API sur le port 4000.
 
 L'image unique est construite depuis la racine. Le rôle est choisi au démarrage
-par `AETHER_MEET_ROLE` (`api`, `client`, `migrate`) via `entrypoint.sh`.
+par `ACCOUNT_ROLE` (`api`, `client`, `migrate`) via `entrypoint.sh`.
 Voir `docker-compose.yml`, `Dockerfile`, `.env.example` et le `Makefile`.
 
 ## 9. Contraintes connues
 
-- Les pages `apps/meet/pages/meet*` sont conservées vides (0 octet) : l'interface
-  Aether Meet n'est pas encore implémentée. La vérification TypeScript de Next
+- Les pages `apps/account/pages/meet*` sont conservées vides (0 octet) : l'interface
+  Account n'est pas encore implémentée. La vérification TypeScript de Next
   échoue sur ces fichiers vides.
-- Le dossier `apps/meet/drizzle` est un historique remis à plat : une seule
+- Le dossier `apps/account/drizzle` est un historique remis à plat : une seule
   migration de base, générée depuis le schéma Drizzle. Les modifications
   suivantes créent de nouvelles migrations versionnées.

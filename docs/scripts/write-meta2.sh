@@ -14,7 +14,7 @@ JSON
 w core/meta.json <<'JSON'
 {
 	"title": "Core",
-	"description": "Everything about deploying and operating Aether Mailer.",
+	"description": "Everything about deploying and operating Account.",
 	"icon": "Package",
 	"root": true,
 	"pages": [
@@ -117,7 +117,7 @@ JSON
 w 'core/(S3-Destinations)/meta.json' <<'JSON'
 {
 	"title": "S3 Destinations",
-	"pages": ["index", "aws-s3", "aether-mailer-r2", "backblaze-b2", "cloud-storage", "actions"]
+	"pages": ["index", "aws-s3", "account-r2", "backblaze-b2", "cloud-storage", "actions"]
 }
 JSON
 
@@ -138,14 +138,14 @@ JSON
 w core/dns-providers/meta.json <<'JSON'
 {
 	"title": "DNS Providers",
-	"pages": ["index", "aether-mailer", "route53"]
+	"pages": ["index", "account", "route53"]
 }
 JSON
 
 w core/domains/meta.json <<'JSON'
 {
 	"title": "Domains",
-	"pages": ["index", "generated", "aether-mailer", "others"]
+	"pages": ["index", "generated", "account", "others"]
 }
 JSON
 
@@ -208,7 +208,7 @@ JSON
 w core/guides/meta.json <<'JSON'
 {
 	"title": "Guides",
-	"pages": ["production-hardening", "aether-mailer-tunnels", "tailscale"]
+	"pages": ["production-hardening", "account-tunnels", "tailscale"]
 }
 JSON
 
@@ -243,7 +243,7 @@ JSON
 w cli/meta.json <<'JSON'
 {
 	"title": "CLI",
-	"description": "Command-line interface for managing Aether Mailer from your terminal.",
+	"description": "Command-line interface for managing Account from your terminal.",
 	"icon": "SquareTerminal",
 	"root": true,
 	"pages": ["---Get started---", "index", "authentication", "---Commands---", "project", "application", "databases", "enviroment"]
@@ -253,7 +253,7 @@ JSON
 w api/meta.json <<'JSON'
 {
 	"title": "API",
-	"description": "RESTful API reference for programmatic access to Aether Mailer.",
+	"description": "RESTful API reference for programmatic access to Account.",
 	"icon": "Code",
 	"root": true,
 	"pages": ["---Get started---", "index", "---Reference---", "..."]
@@ -263,7 +263,7 @@ JSON
 w templates/meta.json <<'JSON'
 {
 	"title": "Templates",
-	"description": "Blueprints and application examples you can deploy on Aether Mailer.",
+	"description": "Blueprints and application examples you can deploy on Account.",
 	"icon": "LayoutTemplate",
 	"root": true,
 	"pages": ["index", "---Examples---", "examples"]

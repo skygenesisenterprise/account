@@ -1008,7 +1008,7 @@ SidebarRoot.displayName = "Sidebar";
  * @example
  * ```tsx
  * <Sidebar.Header>
- *   <AetherMeetLogo />
+ *   <AccountLogo />
  *   <span>Design Engineering</span>
  *   <Button shape="square" icon={CaretUpDownIcon} aria-label="Switch" />
  * </Sidebar.Header>
@@ -1650,7 +1650,7 @@ SidebarMenuButton.displayName = "Sidebar.MenuButton";
 
 /**
  * Badge pill displayed inside a menu button (e.g., "Beta", "New").
- * Uses dashed border styling matching the AetherMeet design system.
+ * Uses dashed border styling matching the Account design system.
  *
  * @example
  * ```tsx

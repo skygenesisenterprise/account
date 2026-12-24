@@ -1,5 +1,5 @@
-import { Button, LayerCard, Text } from "@aether-meet/kumo";
-import { CodeHighlighted } from "@aether-meet/kumo/code";
+import { Button, LayerCard, Text } from "@account/kumo";
+import { CodeHighlighted } from "@account/kumo/code";
 import { WarningIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { CollapseSizeExample } from "./CollapseSizeExample";

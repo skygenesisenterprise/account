@@ -71,7 +71,7 @@ import {
 import { cn } from "@/lib/utils";
 import { api } from "@/utils/api";
 
-const TEMPLATE_BASE_URL_KEY = "aether-mailer_template_base_url";
+const TEMPLATE_BASE_URL_KEY = "account_template_base_url";
 
 interface Props {
 	environmentId: string;
@@ -209,7 +209,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 	// the card's Create button deploys straight away (local server by
 	// default) instead of opening a second dialog with nothing to pick.
 	const shouldShowServerDropdown = hasServers || requiresServer;
-	const effectiveServerId = serverId === "aether-mailer" ? undefined : serverId;
+	const effectiveServerId = serverId === "account" ? undefined : serverId;
 	const isServerSelectionValid = !requiresServer || !!effectiveServerId;
 
 	const handleToggleBookmark = async (
@@ -491,7 +491,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 											<img
 												src={
 													template?.logoUrl ??
-													`${customBaseUrl || "https://templates.aether-mailer.com/"}/blueprints/${template?.id}/${template?.logo}`
+													`${customBaseUrl || "https://templates.account.com/"}/blueprints/${template?.id}/${template?.logo}`
 												}
 												className={cn(
 													"object-contain",
@@ -623,7 +623,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																	<Select
 																		value={
 																			serverId ??
-																			(showLocalOption ? "aether-mailer" : "")
+																			(showLocalOption ? "account" : "")
 																		}
 																		onValueChange={(e) => {
 																			setServerId(e);
@@ -633,7 +633,7 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																			<SelectValue
 																				placeholder={
 																					showLocalOption
-																						? "aether-mailer"
+																						? "account"
 																						: "Select a Server"
 																				}
 																			/>
@@ -641,9 +641,9 @@ export const AddTemplate = ({ environmentId, baseUrl }: Props) => {
 																		<SelectContent>
 																			<SelectGroup>
 																				{showLocalOption && (
-																					<SelectItem value="aether-mailer">
+																					<SelectItem value="account">
 																						<span className="flex items-center gap-2 justify-between w-full">
-																							<span>aether-mailer</span>
+																							<span>account</span>
 																							<span className="text-muted-foreground text-xs self-center">
 																								Default
 																							</span>

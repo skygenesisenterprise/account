@@ -26,12 +26,12 @@ Casing is not enforced.
 ## How this was verified
 
 <!--
-Tests, or the exact manual steps you followed. Aether Meet's test suite lives in
-apps/aether-meet/__test__ (vitest) and runs with `pnpm test`; `pnpm typecheck` and
+Tests, or the exact manual steps you followed. Account's test suite lives in
+apps/account/__test__ (vitest) and runs with `pnpm test`; `pnpm typecheck` and
 `pnpm lint` (Biome) cover the workspace.
 -->
 
-- [ ] Added or updated a test in `apps/aether-meet/__test__/` that fails without this change
+- [ ] Added or updated a test in `apps/account/__test__/` that fails without this change
 - [ ] Verified manually — steps: <!-- ... -->
 - [ ] No new test — the fix is in wiring, styling, or configuration
 

@@ -1,4 +1,4 @@
-import { Text } from "@aether-meet/kumo";
+import { Text } from "@account/kumo";
 
 export function TextVariantsDemo() {
   return (

@@ -7,7 +7,7 @@ import {
 	TrafficServiceError,
 	updateTrafficProperty,
 	upsertTrafficSource,
-} from "@aether-mailer/server";
+} from "@account/server";
 import {
 	getAudienceReport,
 	getHttpReport,
@@ -17,7 +17,7 @@ import {
 	listTrafficPlatforms,
 	resolveTrafficRange,
 	TrafficRangeError,
-} from "@aether-mailer/server/services/traffic-analytics";
+} from "@account/server/services/traffic-analytics";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "../trpc";

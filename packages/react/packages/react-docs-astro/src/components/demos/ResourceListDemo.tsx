@@ -1,8 +1,8 @@
-import { Surface, Code } from "@aether-meet/kumo";
+import { Surface, Code } from "@account/kumo";
 import { DatabaseIcon } from "@phosphor-icons/react";
 
 // Note: In a real project, ResourceListPage would be installed via CLI
-// npx @aether-meet/kumo add ResourceListPage
+// npx @account/kumo add ResourceListPage
 // For this demo, we're using a simplified inline version
 
 interface ResourceListPageProps {

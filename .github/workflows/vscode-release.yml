@@ -1,6 +1,6 @@
 name: VS Code Release
 
-# Publishes the official Aether Meet extension to the Visual Studio Marketplace.
+# Publishes the official Account extension to the Visual Studio Marketplace.
 #
 #   git tag v0.2.0-vscode
 #   git push origin v0.2.0-vscode      -> verify, package, publish, GitHub Release
@@ -21,10 +21,10 @@ name: VS Code Release
 # `v1.2.3-vscode` reaches the registry and npm nowhere and only this file acts
 # on it.
 #
-# Prerequisites, configured once by whoever owns the `aether-meet` publisher:
+# Prerequisites, configured once by whoever owns the `account` publisher:
 #
 #   * An Entra ID app registration with a federated credential trusting
-#     `repo:skygenesisenterprise/aether-meet:ref:refs/tags/v*.*.*-vscode`
+#     `repo:skygenesisenterprise/account:ref:refs/tags/v*.*.*-vscode`
 #     (or `...:environment:` if a GitHub environment is added later), and that
 #     identity added to the Marketplace publisher with the Contributor role.
 #     Marketplace access does not require an Azure subscription.
@@ -51,7 +51,7 @@ env:
   NODE_VERSION: "24.4.0"
   PNPM_VERSION: "10.22.0"
   EXTENSION_DIR: packages/vscode
-  # The workspace directory holding the extension is `aether-meet`, the same name as
+  # The workspace directory holding the extension is `account`, the same name as
   # the repository root package, so every pnpm command targets it by path
   # instead of by name.
   EXTENSION_FILTER: ./packages/vscode
@@ -93,7 +93,7 @@ jobs:
         # slow the release down.
         env:
           EXTENSION_FILTER: ${{ env.EXTENSION_FILTER }}
-        run: pnpm install --frozen-lockfile --filter "$EXTENSION_FILTER" --filter "@aether-meet/sdk..."
+        run: pnpm install --frozen-lockfile --filter "$EXTENSION_FILTER" --filter "@account/sdk..."
 
       - name: Resolve the release version
         id: release
@@ -148,10 +148,10 @@ jobs:
           done
 
       - name: Build the SDK
-        # The extension imports @aether-meet/sdk, whose export map points at dist/:
+        # The extension imports @account/sdk, whose export map points at dist/:
         # with no compiled SDK the typecheck cannot even resolve the module, so
         # this has to run before anything that reads the extension's source.
-        run: pnpm --filter "@aether-meet/sdk" run build
+        run: pnpm --filter "@account/sdk" run build
 
       - name: Verify the extension
         id: verify
@@ -263,7 +263,7 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: aether-meet-vscode-${{ steps.release.outputs.version }}
+          name: account-vscode-${{ steps.release.outputs.version }}
           path: ${{ steps.package.outputs.vsix }}
           if-no-files-found: error
           retention-days: 90
@@ -273,28 +273,28 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Aether Meet for VS Code ${{ steps.release.outputs.version }}
+          name: Account for VS Code ${{ steps.release.outputs.version }}
           generate_release_notes: true
           # Only the platform release is the server update/release latest.
           make_latest: false
           fail_on_unmatched_files: true
           files: ${{ steps.package.outputs.vsix }}
           body: |
-            ## Aether Meet for VS Code
+            ## Account for VS Code
 
             Version `${{ steps.release.outputs.version }}` is published to the
-            Visual Studio Marketplace as `aether-meet.aether-meet`, and installed from
+            Visual Studio Marketplace as `account.account`, and installed from
             there with:
 
             ```bash
-            code --install-extension aether-meet.aether-meet
+            code --install-extension account.account
             ```
 
             The `.vsix` attached below is the exact artifact that was published,
             for air-gapped machines or a pinned install:
 
             ```bash
-            code --install-extension aether-meet-vscode.vsix
+            code --install-extension account-vscode.vsix
             ```
 
       - name: Summarize the release
@@ -324,7 +324,7 @@ jobs:
           esac
 
           {
-            echo "### Aether Meet for VS Code ${VERSION:-unresolved}"
+            echo "### Account for VS Code ${VERSION:-unresolved}"
             echo
             echo "| Step | Result |"
             echo "| --- | --- |"

@@ -1,12 +1,12 @@
 {
-	"name": "@aether-mailer/app",
+	"name": "@account/app",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/aether-mailer.git"
+		"url": "git+https://github.com/skygenesisenterprise/account.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/aether-mailer",
+	"homepage": "https://github.com/skygenesisenterprise/account",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/aether-mailer/issues"
+		"url": "https://github.com/skygenesisenterprise/account/issues"
 	},
 	"version": "1.0.0",
 	"private": true,
@@ -94,10 +94,10 @@
 		"@xterm/addon-attach": "0.10.0",
 		"@xterm/addon-clipboard": "0.1.0",
 		"@xterm/xterm": "^5.5.0",
-		"@aether-mailer/server": "workspace:*",
-		"@aether-mailer/status": "workspace:*",
-		"@aether-mailer/react": "workspace:*",
-		"@aether-mailer/trpc-openapi": "npm:@dokploy/trpc-openapi@0.0.18",
+		"@account/server": "workspace:*",
+		"@account/status": "workspace:*",
+		"@account/react": "workspace:*",
+		"@account/trpc-openapi": "npm:@dokploy/trpc-openapi@0.0.18",
 		"adm-zip": "^0.6.1",
 		"ai": "^7.0.156",
 		"ai-sdk-ollama": "^4.6.0",

@@ -1,11 +1,11 @@
 ---
 name: kumo-design
-description: AetherMeet product design guidance. Use when designing, implementing, or reviewing AetherMeet dashboard interfaces, Kumo UI, responsive styling, dialogs, or frontend tests.
+description: Account product design guidance. Use when designing, implementing, or reviewing Account dashboard interfaces, Kumo UI, responsive styling, dialogs, or frontend tests.
 ---
 
-# AetherMeet Design
+# Account Design
 
-Apply these rules when designing, implementing, or reviewing AetherMeet product interfaces. Follow recommended examples and avoid patterns marked as examples to avoid.
+Apply these rules when designing, implementing, or reviewing Account product interfaces. Follow recommended examples and avoid patterns marked as examples to avoid.
 
 ## Rules
 

@@ -33,16 +33,16 @@ import {
 	isManagedCloud,
 	updateProjectById,
 	updateUser,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+} from "@account/server";
+import { db } from "@account/server/db";
 import {
 	addNewEnvironment,
 	addNewProject,
 	checkPermission,
 	checkProjectAccess,
 	findMemberByUserId,
-} from "@aether-mailer/server/services/permission";
-import { serviceColumns } from "@aether-mailer/server/services/project";
+} from "@account/server/services/permission";
+import { serviceColumns } from "@account/server/services/project";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";

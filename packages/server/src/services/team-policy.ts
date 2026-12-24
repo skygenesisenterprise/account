@@ -1,4 +1,4 @@
-import type { ChannelType, TeamRole } from "@aether-meet/server/db/schema";
+import type { ChannelType, TeamRole } from "@account/server/db/schema";
 
 export interface PolicyResult {
 	allowed: boolean;

@@ -1,4 +1,4 @@
-import { Badge, Link } from "@aether-meet/kumo";
+import { Badge, Link } from "@account/kumo";
 import { CheckCircleIcon } from "@phosphor-icons/react";
 
 export function BadgeSemanticVariantsDemo() {

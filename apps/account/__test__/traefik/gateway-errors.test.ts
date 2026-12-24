@@ -5,7 +5,7 @@ import {
 	createRouterConfig,
 	type ApplicationNested,
 	type Domain,
-} from "@aether-mailer/server";
+} from "@account/server";
 import { describe, expect, test } from "vitest";
 
 const app = {
@@ -46,28 +46,28 @@ describe("buildGatewayErrorsConfig", () => {
 		expect(http?.middlewares?.[GATEWAY_ERRORS_MIDDLEWARE_NAME]).toEqual({
 			errors: {
 				status: ["500-599"],
-				service: "aether-mailer-gateway-errors",
-				query: "/__aether-mailererror?status={status}",
+				service: "account-gateway-errors",
+				query: "/__accounterror?status={status}",
 			},
 		});
-		expect(http?.services?.["aether-mailer-gateway-errors"]).toEqual({
+		expect(http?.services?.["account-gateway-errors"]).toEqual({
 			loadBalancer: {
-				servers: [{ url: "http://aether-mailer-gateway-errors:8080" }],
+				servers: [{ url: "http://account-gateway-errors:8080" }],
 				passHostHeader: true,
 			},
 		});
-		expect(http?.routers?.["aether-mailer-gateway-errors-web"]).toMatchObject({
+		expect(http?.routers?.["account-gateway-errors-web"]).toMatchObject({
 			rule: "PathPrefix(`/`)",
 			priority: 1,
-			service: "aether-mailer-gateway-errors",
+			service: "account-gateway-errors",
 			entryPoints: ["web"],
 		});
 		expect(
-			http?.routers?.["aether-mailer-gateway-errors-websecure"],
+			http?.routers?.["account-gateway-errors-websecure"],
 		).toMatchObject({
 			rule: "PathPrefix(`/`)",
 			priority: 1,
-			service: "aether-mailer-gateway-errors",
+			service: "account-gateway-errors",
 			entryPoints: ["websecure"],
 		});
 	});

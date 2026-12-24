@@ -1,8 +1,8 @@
-import { db } from "@aether-meet/server/db";
+import { db } from "@account/server/db";
 import {
 	notificationPreferences,
 	type NotificationPreference,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { and, eq, inArray } from "drizzle-orm";
 import {
 	ACTIVITY_CATEGORIES,

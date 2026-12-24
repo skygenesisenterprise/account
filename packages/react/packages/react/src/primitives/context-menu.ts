@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { ContextMenu } from '@aether-meet/kumo/primitives/context-menu';
+ * import { ContextMenu } from '@account/kumo/primitives/context-menu';
  * ```
  */
 

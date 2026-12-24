@@ -1,16 +1,16 @@
-# @aether-meet/react
+# @account/react
 
-AetherMeet's React component library and design system for building modern web applications.
+Account's React component library and design system for building modern web applications.
 
 ## Installation
 
 ```bash
-pnpm add @aether-meet/react
+pnpm add @account/react
 ```
 
 ### Peer Dependencies
 
-AetherMeet React requires the following peer dependencies:
+Account React requires the following peer dependencies:
 
 ```bash
 pnpm add react react-dom @phosphor-icons/react
@@ -18,12 +18,12 @@ pnpm add react react-dom @phosphor-icons/react
 
 ## Component Documentation
 
-AetherMeet React includes a built-in CLI for quick component reference:
+Account React includes a built-in CLI for quick component reference:
 
 ```bash
-npx @aether-meet/react ls         # List all components
-npx @aether-meet/react doc Button # Get component documentation
-npx @aether-meet/react docs       # Get all component docs
+npx @account/react ls         # List all components
+npx @account/react doc Button # Get component documentation
+npx @account/react docs       # Get all component docs
 ```
 
 The CLI reads from `ai/component-registry.json` (generated from TypeScript types + demo examples).
@@ -34,10 +34,10 @@ The CLI reads from `ai/component-registry.json` (generated from TypeScript types
 
 ```tsx
 // Main package import
-import { Button, Input, Surface } from "@aether-meet/react";
+import { Button, Input, Surface } from "@account/react";
 
 // Granular imports (recommended for tree-shaking)
-import { Button } from "@aether-meet/react/components/button";
+import { Button } from "@account/react/components/button";
 ```
 
 ### Import Styles
@@ -45,18 +45,18 @@ import { Button } from "@aether-meet/react/components/button";
 Import the precompiled stylesheet once, in your application entry point:
 
 ```tsx
-import "@aether-meet/react/styles.css";
+import "@account/react/styles.css";
 ```
 
 That is all that is required. **Tailwind is not required in the consuming application**: no Tailwind install, config file, `@source` directive, or rebuild of the library styles.
 
-The stylesheet includes the AetherMeet design tokens, light/dark themes, accessibility rules, animations, and every utility class used by the compiled components.
+The stylesheet includes the Account design tokens, light/dark themes, accessibility rules, animations, and every utility class used by the compiled components.
 
 See **[docs/css.md](./docs/css.md)** for the full design system documentation: tokens, theming, customization, Next.js/Vite setup, exports and migration.
 
 #### Applying the theme surface
 
-The library never resets `html` or `body`. Set the color mode on the document and opt into the AetherMeet surface when you want its canvas, foreground color and typography:
+The library never resets `html` or `body`. Set the color mode on the document and opt into the Account surface when you want its canvas, foreground color and typography:
 
 ```html
 <html data-aether-mode="dark">
@@ -71,9 +71,9 @@ The library never resets `html` or `body`. Set the color mode on the document an
 #### Tokens only
 
 ```tsx
-import "@aether-meet/react/tokens.css";
-import "@aether-meet/react/themes/light.css";
-import "@aether-meet/react/themes/dark.css";
+import "@account/react/tokens.css";
+import "@account/react/themes/light.css";
+import "@account/react/themes/dark.css";
 ```
 
 #### For Tailwind CSS Users (optional)
@@ -81,38 +81,38 @@ import "@aether-meet/react/themes/dark.css";
 If your application already runs Tailwind CSS v4 and wants the `@theme` tokens to use `bg-aether-*` utilities in its own code, import the raw entry before `tailwindcss`:
 
 ```css
-@source "../node_modules/@aether-meet/react/dist/**/*.{js,jsx,ts,tsx}";
-@import "@aether-meet/react/styles/tailwind";
+@source "../node_modules/@account/react/dist/**/*.{js,jsx,ts,tsx}";
+@import "@account/react/styles/tailwind";
 @import "tailwindcss";
 ```
 
-> **Import order matters** — import the AetherMeet entry **before** `@import "tailwindcss"` so its `@theme` tokens are registered first.
+> **Import order matters** — import the Account entry **before** `@import "tailwindcss"` so its `@theme` tokens are registered first.
 
-> **Note:** The `@source` path is relative to your CSS file. Adjust it to your project layout — e.g. from `src/styles/` use `../../node_modules/@aether-meet/react/dist/**/*.{js,jsx,ts,tsx}`.
+> **Note:** The `@source` path is relative to your CSS file. Adjust it to your project layout — e.g. from `src/styles/` use `../../node_modules/@account/react/dist/**/*.{js,jsx,ts,tsx}`.
 
 This pipeline is optional. `styles.css` already covers every component.
 
 #### Legacy entry points (deprecated)
 
-`@aether-meet/react/styles`, `@aether-meet/react/styles/tailwind` and `@aether-meet/react/styles/standalone` still resolve. New code should use `styles.css`, or `styles/tailwind` when it needs the raw Tailwind source.
+`@account/react/styles`, `@account/react/styles/tailwind` and `@account/react/styles/standalone` still resolve. New code should use `styles.css`, or `styles/tailwind` when it needs the raw Tailwind source.
 
 ### Base UI Primitives
 
-AetherMeet React bundles [Base UI](https://base-ui.com) and re-exports all primitives for advanced use cases:
+Account React bundles [Base UI](https://base-ui.com) and re-exports all primitives for advanced use cases:
 
 ```tsx
 // Barrel import - imports all primitives (convenient but larger bundle)
-import { Popover, Slider, Accordion } from "@aether-meet/react/primitives";
+import { Popover, Slider, Accordion } from "@account/react/primitives";
 
 // Granular imports - tree-shakeable, smaller bundles (recommended)
-import { Popover } from "@aether-meet/react/primitives/popover";
-import { Slider } from "@aether-meet/react/primitives/slider";
-import { Accordion } from "@aether-meet/react/primitives/accordion";
+import { Popover } from "@account/react/primitives/popover";
+import { Slider } from "@account/react/primitives/slider";
+import { Accordion } from "@account/react/primitives/accordion";
 ```
 
-> **Note:** Prefer styled AetherMeet React components when available. Primitives are for custom components not yet in AetherMeet React or cases requiring fine-grained control.
+> **Note:** Prefer styled Account React components when available. Primitives are for custom components not yet in Account React or cases requiring fine-grained control.
 >
-> **Performance tip:** Use granular imports (`@aether-meet/react/primitives/{name}`) for better tree-shaking and smaller bundle sizes.
+> **Performance tip:** Use granular imports (`@account/react/primitives/{name}`) for better tree-shaking and smaller bundle sizes.
 
 #### Updating Primitives
 
@@ -257,7 +257,7 @@ pnpm dev
 
 When you edit a component:
 
-1. AetherMeet React rebuilds automatically (~400ms)
+1. Account React rebuilds automatically (~400ms)
 2. Refresh browser to see changes in docs site
 3. Changes are validated against the actual build output
 
@@ -288,10 +288,10 @@ pnpm test:coverage
 
 **What's tested:**
 
-- All components importable from main entry: `import { Component } from "@aether-meet/react"`
-- All components importable via deep imports: `import { Component } from "@aether-meet/react/components/component-name"`
-- All blocks importable from main entry: `import { Block } from "@aether-meet/react"`
-- All blocks importable via deep imports: `import { Block } from "@aether-meet/react/blocks/block-name"`
+- All components importable from main entry: `import { Component } from "@account/react"`
+- All components importable via deep imports: `import { Component } from "@account/react/components/component-name"`
+- All blocks importable from main entry: `import { Block } from "@account/react"`
+- All blocks importable via deep imports: `import { Block } from "@account/react/blocks/block-name"`
 - Package.json exports sync with actual components and blocks
 - Export paths and formats are correct
 - Build configuration consistency
@@ -310,15 +310,15 @@ Beta releases are automatically triggered for pull requests through GitHub Actio
 
 - **Workflow**: `package-preview-pr.yml`
 - **Triggers**: Pull requests with changes to `packages/react/**` or `.changeset/**`
-- **Dependencies**: Requires changeset to exist for `@aether-meet/react`
+- **Dependencies**: Requires changeset to exist for `@account/react`
 
 **Process Flow:**
 
-1. **Validate**: Ensures changeset exists for `@aether-meet/react`
+1. **Validate**: Ensures changeset exists for `@account/react`
 2. **Version**: Runs `pnpm run version:beta`
    - Consumes pending changesets
    - Appends `-beta.{commit-hash}` to version number
-3. **Build**: Runs `pnpm --filter @aether-meet/react build`
+3. **Build**: Runs `pnpm --filter @account/react build`
 4. **Publish**: Publishes to npm with `beta` tag
 5. **Notify**: Posts PR comment with installation instructions
 
@@ -343,10 +343,10 @@ When a beta is published, the PR will include a comment with installation instru
 
 ```bash
 # Install the specific beta version
-npm install @aether-meet/react@0.1.0-beta.a1b2c3d
+npm install @account/react@0.1.0-beta.a1b2c3d
 
 # Or with pnpm
-pnpm add @aether-meet/react@0.1.0-beta.a1b2c3d
+pnpm add @account/react@0.1.0-beta.a1b2c3d
 ```
 
 ### Testing Beta Releases
@@ -366,7 +366,7 @@ All pull requests with changes to `packages/react/` must include a changeset:
 pnpm changeset
 ```
 
-- Select `@aether-meet/react` when prompted
+- Select `@account/react` when prompted
 - Choose the type of change: `patch`, `minor`, or `major`
 - Write a clear description of what changed
 
@@ -391,7 +391,7 @@ This package uses [Changesets](https://github.com/changesets/changesets) for ver
    pnpm changeset
    ```
 
-   - Select `@aether-meet/react` from the list
+   - Select `@account/react` from the list
    - Select the type of change: `patch`, `minor`, or `major`
    - Write a clear description of what changed
    - This creates a `.changeset/*.md` file describing the change
@@ -440,7 +440,7 @@ After publishing:
 
    ```bash
    git add .
-   git commit -m "chore: release @aether-meet/react@{version}"
+   git commit -m "chore: release @account/react@{version}"
    git push
    ```
 
@@ -452,7 +452,7 @@ After publishing:
 
 3. **Verify publication**:
    ```bash
-   npm view @aether-meet/react versions
+   npm view @account/react versions
    ```
 
 ### Semantic Versioning
@@ -482,8 +482,8 @@ The changelog includes all changeset descriptions, providing clear documentation
 If the CI fails with a changeset validation error:
 
 1. **Check if changeset exists**: Run `ls .changeset/*.md` to see pending changesets
-2. **Create changeset**: Run `pnpm changeset` and select `@aether-meet/react`
-3. **Verify changeset targets correct package**: Open the changeset file and ensure it includes `@aether-meet/react`
+2. **Create changeset**: Run `pnpm changeset` and select `@account/react`
+3. **Verify changeset targets correct package**: Open the changeset file and ensure it includes `@account/react`
 4. **Commit changeset**: Add and commit the changeset file to your branch
 
 **Beta Publication Failed**

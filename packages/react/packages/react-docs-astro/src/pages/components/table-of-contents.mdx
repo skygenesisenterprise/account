@@ -35,13 +35,13 @@ import {
 ### Barrel
 
 ```tsx
-import { TableOfContents } from "@aether-meet/kumo";
+import { TableOfContents } from "@account/kumo";
 ```
 
 ### Granular
 
 ```tsx
-import { TableOfContents } from "@aether-meet/kumo/components/table-of-contents";
+import { TableOfContents } from "@account/kumo/components/table-of-contents";
 ```
 
 </ComponentSection>
@@ -53,7 +53,7 @@ import { TableOfContents } from "@aether-meet/kumo/components/table-of-contents"
 ## Usage
 
 ```tsx
-import { TableOfContents } from "@aether-meet/kumo";
+import { TableOfContents } from "@account/kumo";
 
 export default function Example() {
   return (
@@ -94,7 +94,7 @@ export default function Example() {
 </p>
 
 ```tsx
-import { TableOfContents, useTableOfContentsActiveId } from "@aether-meet/kumo";
+import { TableOfContents, useTableOfContentsActiveId } from "@account/kumo";
 
 export default function Example({ headings }) {
   const { activeId, selectSection } = useTableOfContentsActiveId({

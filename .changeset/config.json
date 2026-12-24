@@ -2,7 +2,7 @@
 	"$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
 	"changelog": [
 		"@changesets/changelog-github",
-		{ "repo": "skygenesisenterprise/aether-meet" }
+		{ "repo": "skygenesisenterprise/account" }
 	],
 	"commit": false,
 	"fixed": [],
@@ -11,8 +11,8 @@
 	"baseBranch": "master",
 	"updateInternalDependencies": "patch",
 	"ignore": [
-		"@aether-meet/api",
-		"@aether-meet/schedules"
+		"@account/api",
+		"@account/schedules"
 	],
 	"privatePackages": {
 		"version": true,

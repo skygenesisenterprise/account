@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Autocomplete } from "@aether-meet/kumo";
+import { Autocomplete } from "@account/kumo";
 import { languages, type Language } from "./data/languages";
 
 const fruits = [

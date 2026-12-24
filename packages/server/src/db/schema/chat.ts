@@ -14,7 +14,7 @@ import { organization } from "./account";
 import { user } from "./user";
 
 /**
- * Aether Meet conversations.
+ * Account conversations.
  *
  * A conversation belongs to the active organization context (or to no
  * organization for personal chats). Access is always derived from

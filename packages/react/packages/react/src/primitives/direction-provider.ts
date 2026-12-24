@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { DirectionProvider } from '@aether-meet/kumo/primitives/direction-provider';
+ * import { DirectionProvider } from '@account/kumo/primitives/direction-provider';
  * ```
  */
 

@@ -2,7 +2,7 @@ import { jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { user } from "./user";
 
 /**
- * Personal Aether Meet preferences stored in the Meet service context.
+ * Personal Account preferences stored in the Meet service context.
  *
  * Identity data (email, name, avatar, credentials) belongs to Aether Identity
  * and is never duplicated here. Organization-level policies are stored per

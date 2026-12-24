@@ -1,27 +1,27 @@
 ---
 title: "Forward auth"
-description: "Deploy an authentication proxy in front of applications and manage its domains. Generated from the `aether-mailer` command surface."
+description: "Deploy an authentication proxy in front of applications and manage its domains. Generated from the `account` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Deploy an authentication proxy in front of applications and manage its domains.
 
-`aether-mailer forward-auth` exposes **10 commands**. They map one-to-one onto the `forward-auth.*` API operations, so anything reachable from the dashboard is reachable from here.
+`account forward-auth` exposes **10 commands**. They map one-to-one onto the `forward-auth.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer forward-auth --help` to list these commands in your terminal, or
-	`aether-mailer forward-auth <command> --help` for a single command.
+	Run `account forward-auth --help` to list these commands in your terminal, or
+	`account forward-auth <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer forward-auth deploy-on-server`
+### `account forward-auth deploy-on-server`
 
 Calls `POST /api/trpc/forwardAuth.deployOnServer`.
 
 ```bash
-aether-mailer forward-auth deploy-on-server --serverId <value> --providerId <value> [options]
+account forward-auth deploy-on-server --serverId <value> --providerId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -30,12 +30,12 @@ aether-mailer forward-auth deploy-on-server --serverId <value> --providerId <val
 | `--providerId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth disable`
+### `account forward-auth disable`
 
 Calls `POST /api/trpc/forwardAuth.disable`.
 
 ```bash
-aether-mailer forward-auth disable --domainId <value> [options]
+account forward-auth disable --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -43,12 +43,12 @@ aether-mailer forward-auth disable --domainId <value> [options]
 | `--domainId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth enable`
+### `account forward-auth enable`
 
 Calls `POST /api/trpc/forwardAuth.enable`.
 
 ```bash
-aether-mailer forward-auth enable --domainId <value> [options]
+account forward-auth enable --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -56,12 +56,12 @@ aether-mailer forward-auth enable --domainId <value> [options]
 | `--domainId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth get-auth-domain`
+### `account forward-auth get-auth-domain`
 
 Calls `GET /api/trpc/forwardAuth.getAuthDomain`.
 
 ```bash
-aether-mailer forward-auth get-auth-domain --serverId <value> [options]
+account forward-auth get-auth-domain --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -69,24 +69,24 @@ aether-mailer forward-auth get-auth-domain --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth list-providers`
+### `account forward-auth list-providers`
 
 Calls `GET /api/trpc/forwardAuth.listProviders`.
 
 ```bash
-aether-mailer forward-auth list-providers [options]
+account forward-auth list-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth remove-auth-domain`
+### `account forward-auth remove-auth-domain`
 
 Calls `POST /api/trpc/forwardAuth.removeAuthDomain`.
 
 ```bash
-aether-mailer forward-auth remove-auth-domain --serverId <value> [options]
+account forward-auth remove-auth-domain --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -94,12 +94,12 @@ aether-mailer forward-auth remove-auth-domain --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth remove-on-server`
+### `account forward-auth remove-on-server`
 
 Calls `POST /api/trpc/forwardAuth.removeOnServer`.
 
 ```bash
-aether-mailer forward-auth remove-on-server --serverId <value> [options]
+account forward-auth remove-on-server --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -107,24 +107,24 @@ aether-mailer forward-auth remove-on-server --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth server-status`
+### `account forward-auth server-status`
 
 Calls `GET /api/trpc/forwardAuth.serverStatus`.
 
 ```bash
-aether-mailer forward-auth server-status [options]
+account forward-auth server-status [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth set-auth-domain`
+### `account forward-auth set-auth-domain`
 
 Calls `POST /api/trpc/forwardAuth.setAuthDomain`.
 
 ```bash
-aether-mailer forward-auth set-auth-domain --serverId <value> --authDomain <value> [options]
+account forward-auth set-auth-domain --serverId <value> --authDomain <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -137,12 +137,12 @@ aether-mailer forward-auth set-auth-domain --serverId <value> --authDomain <valu
 | `--customCertResolver <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer forward-auth status`
+### `account forward-auth status`
 
 Calls `GET /api/trpc/forwardAuth.status`.
 
 ```bash
-aether-mailer forward-auth status --domainId <value> [options]
+account forward-auth status --domainId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

@@ -3,7 +3,7 @@
  * Provides component registry data from the AI metadata.
  */
 declare module "virtual:kumo-registry" {
-  import type { ComponentRegistry } from "@aether-meet/kumo";
+  import type { ComponentRegistry } from "@account/kumo";
 
   /** Component registry markdown content for documentation */
   export const kumoRegistryMarkdown: string;

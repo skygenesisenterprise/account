@@ -1,27 +1,27 @@
 ---
 title: "MySQL"
-description: "Provision and operate MySQL databases, including backups and external ports. Generated from the `aether-mailer` command surface."
+description: "Provision and operate MySQL databases, including backups and external ports. Generated from the `account` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Provision and operate MySQL databases, including backups and external ports.
 
-`aether-mailer mysql` exposes **16 commands**. They map one-to-one onto the `mysql.*` API operations, so anything reachable from the dashboard is reachable from here.
+`account mysql` exposes **16 commands**. They map one-to-one onto the `mysql.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer mysql --help` to list these commands in your terminal, or
-	`aether-mailer mysql <command> --help` for a single command.
+	Run `account mysql --help` to list these commands in your terminal, or
+	`account mysql <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer mysql change-password`
+### `account mysql change-password`
 
 Calls `POST /api/trpc/mysql.changePassword`.
 
 ```bash
-aether-mailer mysql change-password --mysqlId <value> --password <value> [options]
+account mysql change-password --mysqlId <value> --password <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -31,12 +31,12 @@ aether-mailer mysql change-password --mysqlId <value> --password <value> [option
 | `--type <value>` | string | No | `user`, `root` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql change-status`
+### `account mysql change-status`
 
 Calls `POST /api/trpc/mysql.changeStatus`.
 
 ```bash
-aether-mailer mysql change-status --mysqlId <value> --applicationStatus <value> [options]
+account mysql change-status --mysqlId <value> --applicationStatus <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -45,12 +45,12 @@ aether-mailer mysql change-status --mysqlId <value> --applicationStatus <value> 
 | `--applicationStatus <value>` | string | Yes | `idle`, `running`, `done`, `error` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql create`
+### `account mysql create`
 
 Calls `POST /api/trpc/mysql.create`.
 
 ```bash
-aether-mailer mysql create --name <value> --environmentId <value> --databaseName <value> --databaseUser <value> --databasePassword <value> [options]
+account mysql create --name <value> --environmentId <value> --databaseName <value> --databaseUser <value> --databasePassword <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -67,12 +67,12 @@ aether-mailer mysql create --name <value> --environmentId <value> --databaseName
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql deploy`
+### `account mysql deploy`
 
 Calls `POST /api/trpc/mysql.deploy`.
 
 ```bash
-aether-mailer mysql deploy --mysqlId <value> [options]
+account mysql deploy --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -80,12 +80,12 @@ aether-mailer mysql deploy --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql move`
+### `account mysql move`
 
 Calls `POST /api/trpc/mysql.move`.
 
 ```bash
-aether-mailer mysql move --mysqlId <value> --targetEnvironmentId <value> [options]
+account mysql move --mysqlId <value> --targetEnvironmentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -94,12 +94,12 @@ aether-mailer mysql move --mysqlId <value> --targetEnvironmentId <value> [option
 | `--targetEnvironmentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql one`
+### `account mysql one`
 
 Calls `GET /api/trpc/mysql.one`.
 
 ```bash
-aether-mailer mysql one --mysqlId <value> [options]
+account mysql one --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -107,12 +107,12 @@ aether-mailer mysql one --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql read-logs`
+### `account mysql read-logs`
 
 Calls `GET /api/trpc/mysql.readLogs`.
 
 ```bash
-aether-mailer mysql read-logs --mysqlId <value> [options]
+account mysql read-logs --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -123,12 +123,12 @@ aether-mailer mysql read-logs --mysqlId <value> [options]
 | `--search <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql rebuild`
+### `account mysql rebuild`
 
 Calls `POST /api/trpc/mysql.rebuild`.
 
 ```bash
-aether-mailer mysql rebuild --mysqlId <value> [options]
+account mysql rebuild --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -136,12 +136,12 @@ aether-mailer mysql rebuild --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql reload`
+### `account mysql reload`
 
 Calls `POST /api/trpc/mysql.reload`.
 
 ```bash
-aether-mailer mysql reload --mysqlId <value> --appName <value> [options]
+account mysql reload --mysqlId <value> --appName <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -150,12 +150,12 @@ aether-mailer mysql reload --mysqlId <value> --appName <value> [options]
 | `--appName <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql remove`
+### `account mysql remove`
 
 Calls `POST /api/trpc/mysql.remove`.
 
 ```bash
-aether-mailer mysql remove --mysqlId <value> [options]
+account mysql remove --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -163,12 +163,12 @@ aether-mailer mysql remove --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql save-environment`
+### `account mysql save-environment`
 
 Calls `POST /api/trpc/mysql.saveEnvironment`.
 
 ```bash
-aether-mailer mysql save-environment --mysqlId <value> --env <value> [options]
+account mysql save-environment --mysqlId <value> --env <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -177,12 +177,12 @@ aether-mailer mysql save-environment --mysqlId <value> --env <value> [options]
 | `--env <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql save-external-port`
+### `account mysql save-external-port`
 
 Calls `POST /api/trpc/mysql.saveExternalPort`.
 
 ```bash
-aether-mailer mysql save-external-port --mysqlId <value> --externalPort <value> [options]
+account mysql save-external-port --mysqlId <value> --externalPort <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -191,12 +191,12 @@ aether-mailer mysql save-external-port --mysqlId <value> --externalPort <value> 
 | `--externalPort <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql search`
+### `account mysql search`
 
 Calls `GET /api/trpc/mysql.search`.
 
 ```bash
-aether-mailer mysql search [options]
+account mysql search [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -211,12 +211,12 @@ aether-mailer mysql search [options]
 | `--offset <value>` | number | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql start`
+### `account mysql start`
 
 Calls `POST /api/trpc/mysql.start`.
 
 ```bash
-aether-mailer mysql start --mysqlId <value> [options]
+account mysql start --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -224,12 +224,12 @@ aether-mailer mysql start --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql stop`
+### `account mysql stop`
 
 Calls `POST /api/trpc/mysql.stop`.
 
 ```bash
-aether-mailer mysql stop --mysqlId <value> [options]
+account mysql stop --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -237,12 +237,12 @@ aether-mailer mysql stop --mysqlId <value> [options]
 | `--mysqlId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer mysql update`
+### `account mysql update`
 
 Calls `POST /api/trpc/mysql.update`.
 
 ```bash
-aether-mailer mysql update --mysqlId <value> [options]
+account mysql update --mysqlId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -280,6 +280,6 @@ aether-mailer mysql update --mysqlId <value> [options]
 | `--createdAt <value>` | string | No | — |
 | `--environmentId <value>` | string | No | — |
 | `--networkIds <json>` | array | No | — |
-| `--detachAetherMailerNetwork [boolean]` | boolean | No | — |
-| `--no-detachAetherMailerNetwork` | boolean | No | — |
+| `--detachAccountNetwork [boolean]` | boolean | No | — |
+| `--no-detachAccountNetwork` | boolean | No | — |
 | `--profile <name>` | string | No | — |

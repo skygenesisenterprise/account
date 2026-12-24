@@ -10,8 +10,8 @@ import {
 	startOnionService,
 	stopOnionService,
 	updateOnionServiceDefinition,
-} from "@aether-mailer/server";
-import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
+} from "@account/server";
+import { checkServicePermissionAndAccess } from "@account/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 import { audit } from "@/server/api/utils/audit";

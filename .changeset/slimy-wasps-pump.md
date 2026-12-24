@@ -1,5 +1,5 @@
 ---
-"@aether-meet/cli": patch
+"@account/cli": patch
 ---
 
 cloud command support

@@ -1,5 +1,5 @@
-import { db } from "@aether-meet/server/db";
-import { organization } from "@aether-meet/server/db/schema";
+import { db } from "@account/server/db";
+import { organization } from "@account/server/db/schema";
 import { eq } from "drizzle-orm";
 
 export const getSSOProviders = async () => {

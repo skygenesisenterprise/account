@@ -3,9 +3,9 @@ import {
 	findUserById,
 	IS_CLOUD,
 	updateUser,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
-import { member, organization } from "@aether-mailer/server/db/schema";
+} from "@account/server";
+import { db } from "@account/server/db";
+import { member, organization } from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import Stripe from "stripe";
@@ -42,7 +42,7 @@ import {
 /**
  * Resolves the account that owns billing for the active organization.
  *
- * AetherMailer Cloud keeps Stripe state on the organization owner's user row, so
+ * Account Cloud keeps Stripe state on the organization owner's user row, so
  * every billing operation is scoped through that owner rather than the caller.
  * This is what makes billing organization-level even though the data model is
  * denormalized.
@@ -248,7 +248,7 @@ export const stripeRouter = createTRPCRouter({
 			if (!IS_CLOUD) {
 				throw new TRPCError({
 					code: "BAD_REQUEST",
-					message: "This feature is only available in AetherMailer Cloud",
+					message: "This feature is only available in Account Cloud",
 				});
 			}
 
@@ -613,7 +613,7 @@ export const stripeRouter = createTRPCRouter({
 			if (!IS_CLOUD) {
 				throw new TRPCError({
 					code: "BAD_REQUEST",
-					message: "This feature is only available in AetherMailer Cloud",
+					message: "This feature is only available in Account Cloud",
 				});
 			}
 			const owner = await findUserById(ctx.user.ownerId);

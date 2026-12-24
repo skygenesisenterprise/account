@@ -1,5 +1,5 @@
 import { logComplete } from "../logger";
-import registry from "@aether-meet/kumo/ai/component-registry.json";
+import registry from "@account/kumo/ai/component-registry.json";
 
 /**
  * DateRangePicker Component Generator

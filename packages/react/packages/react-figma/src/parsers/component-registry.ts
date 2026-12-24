@@ -5,13 +5,13 @@
  * Provides types and utilities for accessing component metadata.
  */
 
-// Import shared types from @aether-meet/kumo
+// Import shared types from @account/kumo
 import type {
   ComponentRegistry,
   ComponentSchema,
   PropSchema,
   SubComponentSchema,
-} from "@aether-meet/kumo";
+} from "@account/kumo";
 
 // Re-export with aliases for backwards compatibility
 export type { ComponentRegistry };

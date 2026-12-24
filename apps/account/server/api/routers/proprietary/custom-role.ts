@@ -1,11 +1,11 @@
-import { db } from "@aether-mailer/server/db";
+import { db } from "@account/server/db";
 import {
 	member,
 	organization,
 	organizationRole,
 	user,
-} from "@aether-mailer/server/db/schema";
-import { statements } from "@aether-mailer/server/lib/access-control";
+} from "@account/server/db/schema";
+import { statements } from "@account/server/lib/access-control";
 import { TRPCError } from "@trpc/server";
 import { and, count, eq } from "drizzle-orm";
 import { z } from "zod";

@@ -27,7 +27,7 @@
 		/* Path Aliases */
 		"paths": {
 			"@/*": ["./*"],
-			"@aether-mailer/server/*": ["../../packages/server/src/*"]
+			"@account/server/*": ["../../packages/server/src/*"]
 		}
 	},
 	"include": [
@@ -42,7 +42,7 @@
 	],
 	"exclude": [
 		"node_modules",
-		"aether-mailer",
+		"account",
 		"config",
 		"dist",
 		"electron",

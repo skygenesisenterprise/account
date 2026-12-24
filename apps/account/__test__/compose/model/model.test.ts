@@ -1,17 +1,17 @@
-import type { Compose, ComposeSpecification } from "@aether-mailer/server";
+import type { Compose, ComposeSpecification } from "@account/server";
 import {
 	addAppNameToPreventCollision,
 	addSuffixToAllProperties,
-} from "@aether-mailer/server";
-import { addDomainToCompose } from "@aether-mailer/server/utils/docker/domain";
-import { execAsyncRemote } from "@aether-mailer/server/utils/process/execAsync";
+} from "@account/server";
+import { addDomainToCompose } from "@account/server/utils/docker/domain";
+import { execAsyncRemote } from "@account/server/utils/process/execAsync";
 import { expect, test, vi } from "vitest";
 import { stringify } from "yaml";
 import composeSpec from "../../../components/shared/compose-spec.json";
 
-vi.mock("@aether-mailer/server/utils/process/execAsync", async (importOriginal) => ({
+vi.mock("@account/server/utils/process/execAsync", async (importOriginal) => ({
 	...(await importOriginal<
-		typeof import("@aether-mailer/server/utils/process/execAsync")
+		typeof import("@account/server/utils/process/execAsync")
 	>()),
 	execAsyncRemote: vi.fn(),
 }));

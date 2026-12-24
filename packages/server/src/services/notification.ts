@@ -1,4 +1,4 @@
-import { db } from "@aether-meet/server/db";
+import { db } from "@account/server/db";
 import {
 	type apiCreateCustom,
 	type apiCreateDiscord,
@@ -37,7 +37,7 @@ import {
 	slack,
 	teams,
 	telegram,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";

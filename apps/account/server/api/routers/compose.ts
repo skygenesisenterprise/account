@@ -33,25 +33,25 @@ import {
 	stopCompose,
 	updateCompose,
 	updateDeploymentStatus,
-} from "@aether-mailer/server";
-import { paths } from "@aether-mailer/server/constants";
-import { db } from "@aether-mailer/server/db";
-import { canEditDeployGitSource } from "@aether-mailer/server/services/git-provider";
+} from "@account/server";
+import { paths } from "@account/server/constants";
+import { db } from "@account/server/db";
+import { canEditDeployGitSource } from "@account/server/services/git-provider";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@aether-mailer/server/services/permission";
-import { assertServiceMoveAllowed } from "@aether-mailer/server/services/service-move";
-import { processTemplate } from "@aether-mailer/server/templates/processors";
+} from "@account/server/services/permission";
+import { assertServiceMoveAllowed } from "@account/server/services/service-move";
+import { processTemplate } from "@account/server/templates/processors";
 import {
 	type CompleteTemplate,
 	getTemplatesLogoBaseUrl,
 	resolveTemplateFiles,
 	resolveTemplateLogo,
 	resolveTemplatesList,
-} from "@aether-mailer/server/templates/resolver";
+} from "@account/server/templates/resolver";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import _ from "lodash";
@@ -81,7 +81,7 @@ import {
 	myQueue,
 } from "@/server/queues/queueSetup";
 import { cancelDeployment, deploy } from "@/server/utils/deploy";
-import { generatePassword } from "@aether-mailer/server/templates";
+import { generatePassword } from "@account/server/templates";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { audit } from "../utils/audit";
 

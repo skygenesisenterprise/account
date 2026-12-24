@@ -65,11 +65,11 @@ const resolveTrustedOrigins = async (
 
 /**
  * Whether direct password/social sign-in is disabled in favour of SSO.
- * Configured generically via `AETHER_MEET_ENFORCE_SSO`, with a fallback to the
+ * Configured generically via `ACCOUNT_ENFORCE_SSO`, with a fallback to the
  * legacy self-hosted setting column for existing installations.
  */
 const isSsoEnforced = async (): Promise<boolean> => {
-	if (process.env.AETHER_MEET_ENFORCE_SSO === "true") return true;
+	if (process.env.ACCOUNT_ENFORCE_SSO === "true") return true;
 	if (IS_CLOUD) return false;
 	try {
 		const legacy = await db.query.webServerSettings.findFirst({
@@ -122,7 +122,7 @@ const createBetterAuth = () =>
 				allowDifferentEmails: true,
 			},
 		},
-		appName: "Aether Meet",
+		appName: "Account",
 		// Only register a social provider when its credentials are configured:
 		// an entry with missing env vars makes better-auth warn on every boot
 		// and offers a sign-in path that can never succeed.
@@ -227,12 +227,12 @@ const createBetterAuth = () =>
 							return { data: { emailVerified: true } };
 						}
 						if (!IS_CLOUD) {
-							const xAetherMeetToken =
-								context?.request?.headers?.get("x-aether-meet-token");
-							if (xAetherMeetToken) {
+							const xAccountToken =
+								context?.request?.headers?.get("x-account-token");
+							if (xAccountToken) {
 								let invitation: Awaited<ReturnType<typeof getUserByToken>>;
 								try {
-									invitation = await getUserByToken(xAetherMeetToken);
+									invitation = await getUserByToken(xAccountToken);
 								} catch {
 									throw new APIError("BAD_REQUEST", {
 										message: "Invalid invitation token",
@@ -537,7 +537,7 @@ export interface RequestApiKey {
 /**
  * Reads the API key from a request.
  *
- * `x-api-key` is Aether Meet's own header and stays the documented one, but CI
+ * `x-api-key` is Account's own header and stays the documented one, but CI
  * clients (GitHub Actions included) speak `Authorization: Bearer <token>`, so
  * both are accepted rather than forcing every action to build a custom header.
  */

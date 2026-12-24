@@ -22,7 +22,7 @@ export interface WhitelabelingConfig {
 /**
  * Instance-wide generic settings.
  *
- * Only Aether Meet concerns live here: branding (whitelabeling) and the SSO
+ * Only Account concerns live here: branding (whitelabeling) and the SSO
  * enforcement flag. Hosting columns (Traefik, certificates, SSH keys, Docker
  * cleanup, metrics, build concurrency, …) were removed from the schema and are
  * dropped by the legacy-hosting cleanup migration.

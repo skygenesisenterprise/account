@@ -1,15 +1,15 @@
 import {
 	ACTIVITY_EVENT_TYPES,
 	publishActivityEvent,
-} from "@aether-meet/server/activity";
-import { db } from "@aether-meet/server/db";
+} from "@account/server/activity";
+import { db } from "@account/server/db";
 import {
 	channelPost,
 	channelReaction,
 	channelReply,
 	teamMember,
 	user,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { and, asc, desc, eq, inArray, isNull, lt, or } from "drizzle-orm";
 import { TEAM_EVENTS, emitTeamEvent } from "./team-events";
@@ -289,7 +289,7 @@ export async function createPost(
 				title: `You were mentioned in #${channel.name}`,
 				body: `You were mentioned in #${channel.name}.`,
 				excerpt: content.slice(0, 280),
-				link: `/meet/teams/${channel.teamId}/channels/${channel.id}#post-${created.id}`,
+				link: `/account/teams/${channel.teamId}/channels/${channel.id}#post-${created.id}`,
 				teamId: channel.teamId,
 				channelId: channel.id,
 				channelName: channel.name,
@@ -436,7 +436,7 @@ export async function createReply(
 				title: `New reply in #${channel.name}`,
 				body: `You have a new reply in #${channel.name}.`,
 				excerpt: content.slice(0, 280),
-				link: `/meet/teams/${channel.teamId}/channels/${channel.id}#post-${post.id}`,
+				link: `/account/teams/${channel.teamId}/channels/${channel.id}#post-${post.id}`,
 				teamId: channel.teamId,
 				channelId: channel.id,
 				channelName: channel.name,
@@ -465,7 +465,7 @@ export async function createReply(
 				title: `You were mentioned in #${channel.name}`,
 				body: `You were mentioned in #${channel.name}.`,
 				excerpt: content.slice(0, 280),
-				link: `/meet/teams/${channel.teamId}/channels/${channel.id}#post-${post.id}`,
+				link: `/account/teams/${channel.teamId}/channels/${channel.id}#post-${post.id}`,
 				teamId: channel.teamId,
 				channelId: channel.id,
 				channelName: channel.name,
@@ -630,7 +630,7 @@ export async function toggleReaction(
 				body: `You received a ${emoji} reaction on your ${replyId ? "reply" : "post"} in #${channel.name}.`,
 				excerpt: (replyId ? replyContent : post.content).slice(0, 280),
 				emoji,
-				link: `/meet/teams/${channel.teamId}/channels/${channel.id}#post-${post.id}`,
+				link: `/account/teams/${channel.teamId}/channels/${channel.id}#post-${post.id}`,
 				teamId: channel.teamId,
 				channelId: channel.id,
 				channelName: channel.name,

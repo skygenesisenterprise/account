@@ -12,7 +12,7 @@
 import {
 	type IdentityOauthConfig,
 	identityOauthConfigSchema,
-} from "@aether-meet/server/db/schema/sso";
+} from "@account/server/db/schema/sso";
 
 export type { IdentityOauthConfig };
 

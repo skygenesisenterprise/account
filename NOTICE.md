@@ -1,20 +1,20 @@
-# AETHER_MEET — NOTICE
+# ACCOUNT — NOTICE
 
 Copyright © 2026 Sky Genesis Enterprise
 
-Aether Meet is distributed under the Apache License, Version 2.0.
+Account is distributed under the Apache License, Version 2.0.
 
 ## Project origin
 
-Aether Meet is a derivative work based in part on the Dokploy project.
+Account is a derivative work based in part on the Dokploy project.
 
 The original Dokploy source code and applicable copyright, license, and attribution notices remain subject to their respective licensing terms.
 
 Dokploy is distributed under the Apache License, Version 2.0.
 
-Aether Meet has been substantially modified and developed by Sky Genesis Enterprise, including changes to the architecture, user interface, deployment model, infrastructure management, installation system, documentation, and additional functionality.
+Account has been substantially modified and developed by Sky Genesis Enterprise, including changes to the architecture, user interface, deployment model, infrastructure management, installation system, documentation, and additional functionality.
 
-The Aether Meet project is maintained and distributed by Sky Genesis Enterprise.
+The Account project is maintained and distributed by Sky Genesis Enterprise.
 
 ## Attribution
 
@@ -29,7 +29,7 @@ The Apache License, Version 2.0 permits the use, modification, and redistributio
 
 ## Modifications
 
-Aether Meet contains modifications and original contributions made after its derivation from upstream software.
+Account contains modifications and original contributions made after its derivation from upstream software.
 
 Modified source files remain subject to the applicable license requirements, including preservation of relevant copyright, attribution, and license notices.
 
@@ -41,11 +41,11 @@ Dokploy and related names, logos, trademarks, and service marks remain the prope
 
 Nothing in this project grants rights to use third-party trademarks or branding beyond what is permitted by applicable law and the relevant licenses.
 
-Aether Meet, Sky Genesis Enterprise, and their associated names, logos, and branding are distinct from Dokploy and are not intended to imply endorsement, affiliation, or sponsorship by Dokploy.
+Account, Sky Genesis Enterprise, and their associated names, logos, and branding are distinct from Dokploy and are not intended to imply endorsement, affiliation, or sponsorship by Dokploy.
 
 ## Third-party software
 
-Aether Meet may include, distribute, or depend upon software developed by third parties.
+Account may include, distribute, or depend upon software developed by third parties.
 
 Third-party software remains subject to its respective licenses and attribution requirements.
 
@@ -53,7 +53,7 @@ A detailed list of third-party dependencies and applicable licenses is maintaine
 
 ## License
 
-Except where otherwise indicated, the Aether Meet project is licensed under the Apache License, Version 2.0.
+Except where otherwise indicated, the Account project is licensed under the Apache License, Version 2.0.
 
 A complete copy of the license is provided in the `LICENSE` file.
 

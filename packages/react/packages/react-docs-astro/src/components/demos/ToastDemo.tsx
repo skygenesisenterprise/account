@@ -1,4 +1,4 @@
-import { Button, Toasty, useKumoToastManager, Link } from "@aether-meet/kumo";
+import { Button, Toasty, useKumoToastManager, Link } from "@account/kumo";
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr";
 
 function ToastTriggerButton() {

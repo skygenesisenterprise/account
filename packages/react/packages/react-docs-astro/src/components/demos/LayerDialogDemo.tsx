@@ -7,7 +7,7 @@ import {
   Text,
   type KumoLayerDialogSize,
   type KumoLayerDialogVerticalAlign,
-} from "@aether-meet/kumo";
+} from "@account/kumo";
 
 function LongContent() {
   return (

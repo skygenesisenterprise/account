@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Slider } from "@aether-meet/kumo";
+import { Slider } from "@account/kumo";
 
 export function SliderBasicDemo() {
   return <Slider label="Volume" defaultValue={40} className="w-72" />;

@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { CspProvider } from '@aether-meet/kumo/primitives/csp-provider';
+ * import { CspProvider } from '@account/kumo/primitives/csp-provider';
  * ```
  */
 

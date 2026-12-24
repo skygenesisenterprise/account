@@ -1,7 +1,7 @@
 /**
  * Phase 1 — shared observability contracts for Prometheus/Grafana.
  *
- * These types are intentionally transport-agnostic: the Aether Meet console must
+ * These types are intentionally transport-agnostic: the Account console must
  * not be coupled to whether metrics come from the managed stack or from an
  * external Prometheus/Grafana pair. Adapters (Phase 3) implement these
  * contracts; the console (Phase 4) only consumes them.
@@ -13,7 +13,7 @@
  */
 
 /**
- * Stable resource identity used to join Aether Meet objects to metric series.
+ * Stable resource identity used to join Account objects to metric series.
  * Only generic organization/service references are declared here: remote
  * servers, deployment environments and containers belong to the retired
  * hosting platform, not to the communication backend.
@@ -24,20 +24,20 @@ export interface ObservableResourceRef {
 }
 
 /**
- * Mastered Prometheus label set for Aether Meet series.
+ * Mastered Prometheus label set for Account series.
  * Keep cardinality bounded: no secrets, no unbounded/free-form values.
  */
 export type ObservabilityLabelKey =
-	| "aether_meet_org_id"
-	| "aether_meet_service_id";
+	| "account_org_id"
+	| "account_service_id";
 
 export type ObservabilityLabels = Partial<
 	Record<ObservabilityLabelKey, string>
 >;
 
 const OBSERVABILITY_LABEL_KEYS: ReadonlySet<string> = new Set([
-	"aether_meet_org_id",
-	"aether_meet_service_id",
+	"account_org_id",
+	"account_service_id",
 ]);
 
 /** Guard against secret, high-cardinality, or unbounded label keys. */
@@ -48,8 +48,8 @@ export const toObservabilityLabels = (
 	ref: ObservableResourceRef,
 ): ObservabilityLabels => {
 	const labels: ObservabilityLabels = {};
-	if (ref.organizationId) labels.aether_meet_org_id = ref.organizationId;
-	if (ref.serviceId) labels.aether_meet_service_id = ref.serviceId;
+	if (ref.organizationId) labels.account_org_id = ref.organizationId;
+	if (ref.serviceId) labels.account_service_id = ref.serviceId;
 	return labels;
 };
 

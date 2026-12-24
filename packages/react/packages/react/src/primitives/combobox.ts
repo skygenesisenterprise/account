@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Combobox } from '@aether-meet/kumo/primitives/combobox';
+ * import { Combobox } from '@account/kumo/primitives/combobox';
  * ```
  */
 

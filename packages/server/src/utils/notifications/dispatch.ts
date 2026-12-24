@@ -1,6 +1,6 @@
-import { db } from "@aether-meet/server/db";
-import { notifications } from "@aether-meet/server/db/schema";
-import { redactSecrets } from "@aether-meet/server/utils/security/redact";
+import { db } from "@account/server/db";
+import { notifications } from "@account/server/db/schema";
+import { redactSecrets } from "@account/server/utils/security/redact";
 import { and, eq } from "drizzle-orm";
 import {
 	sendCustomNotification,

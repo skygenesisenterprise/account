@@ -94,7 +94,7 @@ dist
 *.vsix
 
 # Browser extension packages
-aether-meet-browser-*.zip
+account-browser-*.zip
 
 # Gatsby files
 .cache/

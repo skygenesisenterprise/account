@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { ToggleGroup } from '@aether-meet/kumo/primitives/toggle-group';
+ * import { ToggleGroup } from '@account/kumo/primitives/toggle-group';
  * ```
  */
 

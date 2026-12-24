@@ -107,7 +107,7 @@ jobs:
           target: ${{ matrix.target }}
           platforms: ${{ matrix.platform }}
           outputs: type=image,name=${{ env.IMAGE_PREFIX }}/${{ matrix.image }},push-by-digest=true,name-canonical=true,oci-mediatypes=true,push=true
-          build-args: AETHER_MEET_VERSION=${{ needs.select.outputs.version }}
+          build-args: ACCOUNT_VERSION=${{ needs.select.outputs.version }}
           labels: |
             org.opencontainers.image.title=${{ matrix.image }}
             org.opencontainers.image.description=${{ fromJSON(needs.select.outputs.product).description }}
@@ -265,5 +265,5 @@ jobs:
           fail_on_unmatched_files: ${{ fromJSON(needs.select.outputs.product).release_assets }}
           files: |
             ${{ fromJSON(needs.select.outputs.product).release_assets && 'install.sh' || '' }}
-            ${{ fromJSON(needs.select.outputs.product).release_assets && 'install-aether-meet.sh' || '' }}
+            ${{ fromJSON(needs.select.outputs.product).release_assets && 'install-account.sh' || '' }}
             ${{ fromJSON(needs.select.outputs.product).release_assets && 'install.ps1' || '' }}

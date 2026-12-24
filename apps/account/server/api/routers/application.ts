@@ -35,16 +35,16 @@ import {
 	updateDeploymentStatus,
 	writeConfig,
 	writeConfigRemote,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
-import { canEditDeployGitSource } from "@aether-mailer/server/services/git-provider";
+} from "@account/server";
+import { db } from "@account/server/db";
+import { canEditDeployGitSource } from "@account/server/services/git-provider";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@aether-mailer/server/services/permission";
-import { assertServiceMoveAllowed } from "@aether-mailer/server/services/service-move";
+} from "@account/server/services/permission";
+import { assertServiceMoveAllowed } from "@account/server/services/service-move";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";

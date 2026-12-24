@@ -1,5 +1,5 @@
-import { db } from "@aether-mailer/server/db";
-import { operationalEvents } from "@aether-mailer/server/db/schema";
+import { db } from "@account/server/db";
+import { operationalEvents } from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import {
 	and,

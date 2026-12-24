@@ -1,8 +1,8 @@
-import type { ComposeSpecification } from "@aether-mailer/server";
+import type { ComposeSpecification } from "@account/server";
 import {
 	addSuffixToServiceNetworks,
 	generateRandomHash,
-} from "@aether-mailer/server";
+} from "@account/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -192,10 +192,10 @@ services:
   web:
     image: nginx:latest
     networks:
-      - aether-mailer-network
+      - account-network
 `;
 
-test("It shouldn't add suffix to aether-mailer-network in services", () => {
+test("It shouldn't add suffix to account-network in services", () => {
 	const composeData = parse(composeFile7) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -207,7 +207,7 @@ test("It shouldn't add suffix to aether-mailer-network in services", () => {
 	const service = networks.web;
 
 	expect(service).toBeDefined();
-	expect(service?.networks).toContain("aether-mailer-network");
+	expect(service?.networks).toContain("account-network");
 });
 
 const composeFile8 = `
@@ -219,7 +219,7 @@ services:
     networks:
       - frontend
       - backend
-      - aether-mailer-network
+      - account-network
 
 
   api:
@@ -228,23 +228,23 @@ services:
       frontend:
         aliases:
           - api
-      aether-mailer-network:
+      account-network:
         aliases:
           - api
   redis:
     image: redis:alpine
     networks:
-      aether-mailer-network:
+      account-network:
   db:
     image: myapi:latest
     networks:
-      aether-mailer-network:
+      account-network:
         aliases:
           - apid
 
 `;
 
-test("It shouldn't add suffix to aether-mailer-network in services multiples cases", () => {
+test("It shouldn't add suffix to account-network in services multiples cases", () => {
 	const composeData = parse(composeFile8) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -267,9 +267,9 @@ test("It shouldn't add suffix to aether-mailer-network in services multiples cas
 	};
 
 	expect(service).toBeDefined();
-	expect(service?.networks).toContain("aether-mailer-network");
+	expect(service?.networks).toContain("account-network");
 
-	expect(redis?.networks).toHaveProperty("aether-mailer-network");
-	expect(dbNetworks["aether-mailer-network"]).toBeDefined();
-	expect(apiNetworks["aether-mailer-network"]).toBeDefined();
+	expect(redis?.networks).toHaveProperty("account-network");
+	expect(dbNetworks["account-network"]).toBeDefined();
+	expect(apiNetworks["account-network"]).toBeDefined();
 });

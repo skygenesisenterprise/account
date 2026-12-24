@@ -2,8 +2,8 @@ import {
 	findRollbackById,
 	removeRollbackById,
 	rollback,
-} from "@aether-mailer/server";
-import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
+} from "@account/server";
+import { checkServicePermissionAndAccess } from "@account/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { audit } from "@/server/api/utils/audit";
 import { apiFindOneRollback } from "@/server/db/schema";

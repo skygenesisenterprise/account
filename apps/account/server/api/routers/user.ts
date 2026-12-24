@@ -4,7 +4,7 @@ import {
 	findNotificationById,
 	findOrganizationById,
 	findUserById,
-	getAetherMailerUrl,
+	getAccountUrl,
 	getUserByToken,
 	getWebServerSettings,
 	IS_CLOUD,
@@ -13,8 +13,8 @@ import {
 	sendEmailNotification,
 	sendResendNotification,
 	updateUser,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+} from "@account/server";
+import { db } from "@account/server/db";
 import {
 	account,
 	apiAssignPermissions,
@@ -25,11 +25,11 @@ import {
 	member,
 	session,
 	user,
-} from "@aether-mailer/server/db/schema";
+} from "@account/server/db/schema";
 import {
 	hasPermission,
 	resolvePermissions,
-} from "@aether-mailer/server/services/permission";
+} from "@account/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import * as bcrypt from "bcrypt";
 import { and, asc, desc, eq, gt, ne } from "drizzle-orm";
@@ -813,7 +813,7 @@ export const userRouter = createTRPCRouter({
 			const host =
 				process.env.NODE_ENV === "development"
 					? "http://localhost:3000"
-					: await getAetherMailerUrl();
+					: await getAccountUrl();
 			const inviteLink = `${host}/invitation?token=${input.invitationId}`;
 
 			const organization = await findOrganizationById(
@@ -823,7 +823,7 @@ export const userRouter = createTRPCRouter({
 			try {
 				const toEmail = currentInvitation?.email || "";
 				const orgName = organization?.name || "organization";
-				const subject = `You've been invited to join ${orgName} on AetherMailer`;
+				const subject = `You've been invited to join ${orgName} on Account`;
 				const html = await renderInvitationEmail({
 					email: toEmail,
 					inviteLink,

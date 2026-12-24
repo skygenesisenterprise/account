@@ -1,5 +1,5 @@
-import { db } from "@aether-meet/server/db";
-import { webServerSettings } from "@aether-meet/server/db/schema";
+import { db } from "@account/server/db";
+import { webServerSettings } from "@account/server/db/schema";
 import { eq } from "drizzle-orm";
 
 /** Get the instance-wide settings singleton (created on first read). */

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { cn } from "@aether-meet/kumo";
+import { cn } from "@account/kumo";
 
 interface KumoMenuIconProps {
   className?: string;

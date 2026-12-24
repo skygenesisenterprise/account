@@ -1,8 +1,8 @@
 /**
- * AetherMeet — legacy compatibility layer
+ * Account — legacy compatibility layer
  *
  * This file intentionally keeps the historical `kumo-*` names so that
- * applications upgrading from `@aether-meet/kumo` keep working:
+ * applications upgrading from `@account/kumo` keep working:
  *
  * - `--color-kumo-*` / `--text-color-kumo-*` variables alias the new
  *   `--color-aether-*` / `--text-color-aether-*` tokens.

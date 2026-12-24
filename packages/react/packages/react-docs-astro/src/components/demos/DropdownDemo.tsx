@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DropdownMenu, Button } from "@aether-meet/kumo";
+import { DropdownMenu, Button } from "@account/kumo";
 import {
   PlusIcon,
   UserIcon,
@@ -287,7 +287,7 @@ export function DropdownLinkItemDemo() {
         </DropdownMenu.LinkItem>
         <DropdownMenu.Separator />
         <DropdownMenu.LinkItem
-          href="https://github.com/skygenesisenterprise/aether-meet"
+          href="https://github.com/skygenesisenterprise/account"
           target="_blank"
           icon={ArrowSquareOutIcon}
         >

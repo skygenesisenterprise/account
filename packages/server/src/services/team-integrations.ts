@@ -44,7 +44,7 @@ export interface TeamCalendarIntegration {
 	scheduleMeeting(request: TeamMeetingRequest): Promise<{ id: string }>;
 }
 
-/** Aether Meet Meetings: create a meeting from a team or a channel. */
+/** Account Meetings: create a meeting from a team or a channel. */
 export interface TeamMeetingsIntegration {
 	createTeamMeeting(request: TeamMeetingRequest): Promise<{ id: string; joinUrl: string }>;
 }

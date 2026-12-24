@@ -42,8 +42,8 @@ const MonochromeIcon = ({
 	</svg>
 );
 
-export const AetherMailerIcon = ({ className }: Props) => (
-	<BrandIcon data={brandIcons.aether-mailer} className={className} />
+export const AccountIcon = ({ className }: Props) => (
+	<BrandIcon data={brandIcons.account} className={className} />
 );
 
 export const PorkbunIcon = ({ className }: Props) => (
@@ -196,12 +196,12 @@ export const CustomDnsIcon = ({ className }: Props) => (
 );
 
 /**
- * First-party AetherMailer Internal DNS. Uses the AetherMailer brand mark published in
- * `public/aether-mailer.png`.
+ * First-party Account Internal DNS. Uses the Account brand mark published in
+ * `public/account.png`.
  */
-export const AetherMailerInternalIcon = ({ className }: Props) => (
+export const AccountInternalIcon = ({ className }: Props) => (
 	<Image
-		src="/aether-mailer.png"
+		src="/account.png"
 		alt=""
 		aria-hidden="true"
 		width={1254}
@@ -211,7 +211,7 @@ export const AetherMailerInternalIcon = ({ className }: Props) => (
 );
 
 export const dnsProviderIcons = {
-	aether-mailer: AetherMailerIcon,
+	account: AccountIcon,
 	route53: Route53Icon,
 	porkbun: PorkbunIcon,
 	infomaniak: InfomaniakIcon,
@@ -233,7 +233,7 @@ export const dnsProviderIcons = {
 	coredns: CorednsIcon,
 	unbound: UnboundIcon,
 	custom: CustomDnsIcon,
-	"aether-mailer-internal": AetherMailerInternalIcon,
+	"account-internal": AccountInternalIcon,
 } as const;
 
 export type DnsProviderIconKey = keyof typeof dnsProviderIcons;

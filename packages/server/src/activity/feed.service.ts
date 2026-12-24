@@ -1,11 +1,11 @@
-import { db } from "@aether-meet/server/db";
+import { db } from "@account/server/db";
 import {
 	activityEvents,
 	member,
 	user,
 	userActivities,
 	userNotifications,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import {
 	and,
@@ -249,7 +249,7 @@ export async function listActivityFeed(
 								actorName ||
 								(actorType === "agent"
 									? "Copilot"
-									: "Aether Meet"),
+									: "Account"),
 							email: row.actorEmail ?? "",
 							image: row.actorImage ?? payload.actorImage ?? null,
 							type: actorType,

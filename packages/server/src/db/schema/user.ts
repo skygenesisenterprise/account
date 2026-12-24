@@ -14,7 +14,7 @@ import { account, apikey, organization } from "./account";
 import { ssoProvider } from "./sso";
 
 /**
- * Core Aether Meet user.
+ * Core Account user.
  *
  * Identity fields are kept generic so the user can be backed by local
  * credentials today and by Aether Identity (`issuer` + `subject`) without

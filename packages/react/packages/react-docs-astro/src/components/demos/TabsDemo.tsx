@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Tabs } from "@aether-meet/kumo";
+import { Tabs } from "@account/kumo";
 
 const productionLikeTabs = [
   { value: "overview", label: "Overview" },
@@ -211,10 +211,10 @@ export function TabsRenderPropDemo() {
         },
         {
           value: "tab3",
-          label: "AetherMeet",
+          label: "Account",
           nativeButton: false,
           render: (props) => (
-            <a {...props} href="https://github.com/skygenesisenterprise/aether-meet" target="_blank" />
+            <a {...props} href="https://github.com/skygenesisenterprise/account" target="_blank" />
           ),
         },
       ]}

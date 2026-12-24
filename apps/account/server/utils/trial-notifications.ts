@@ -1,6 +1,6 @@
-import { db } from "@aether-mailer/server/db";
-import TrialExpiringEmail from "@aether-mailer/server/emails/emails/trial-expiring";
-import { sendEmail } from "@aether-mailer/server/verification/send-verification-email";
+import { db } from "@account/server/db";
+import TrialExpiringEmail from "@account/server/emails/emails/trial-expiring";
+import { sendEmail } from "@account/server/verification/send-verification-email";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { eq } from "drizzle-orm";
@@ -69,8 +69,8 @@ export const sendTrialExpiringEmail = async (
 		email: owner.email,
 		subject:
 			daysRemaining === 1
-				? "Your AetherMailer trial ends tomorrow"
-				: `Your AetherMailer trial ends in ${daysRemaining} days`,
+				? "Your Account trial ends tomorrow"
+				: `Your Account trial ends in ${daysRemaining} days`,
 		text: htmlContent,
 	});
 

@@ -1,4 +1,4 @@
-import type { CertificateStatus } from "@aether-mailer/server";
+import type { CertificateStatus } from "@account/server";
 
 /** Certificate states from issue #59: pending, active, expiring, expired. */
 export type CertificateLifecycleStatus = CertificateStatus;

@@ -8,12 +8,12 @@ export function baseOptions(): BaseLayoutProps {
 			title: (
 				<div className="flex items-center gap-2">
 					<Logo />
-					<span>aether-mailer</span>
+					<span>account</span>
 				</div>
 			),
-			url: "https://aether-mailer.com",
+			url: "https://account.com",
 			children: <NavLinks />,
 		},
-		githubUrl: "https://github.com/skygenesisenterprise/aether-mailer",
+		githubUrl: "https://github.com/skygenesisenterprise/account",
 	};
 }

@@ -119,12 +119,12 @@ const deliverWebhook = async (
 				method: "POST",
 				headers: {
 					"content-type": "application/json",
-					"x-aether-meet-status-delivery": row.id,
-					"x-aether-meet-status-event": String(
+					"x-account-status-delivery": row.id,
+					"x-account-status-event": String(
 						(JSON.parse(payload) as { event?: string }).event ?? "",
 					),
-					"x-aether-meet-status-timestamp": timestamp,
-					"x-aether-meet-status-signature": `sha256=${signature}`,
+					"x-account-status-timestamp": timestamp,
+					"x-account-status-signature": `sha256=${signature}`,
 				},
 				body: payload,
 				signal: AbortSignal.timeout(10_000),

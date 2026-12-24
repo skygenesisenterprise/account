@@ -1,75 +1,75 @@
 ---
 title: "Servers"
-description: "Add remote servers over SSH, validate them and read their metrics and services. Generated from the `aether-mailer` command surface."
+description: "Add remote servers over SSH, validate them and read their metrics and services. Generated from the `account` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Add remote servers over SSH, validate them and read their metrics and services.
 
-`aether-mailer server` exposes **21 commands**. They map one-to-one onto the `server.*` API operations, so anything reachable from the dashboard is reachable from here.
+`account server` exposes **21 commands**. They map one-to-one onto the `server.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer server --help` to list these commands in your terminal, or
-	`aether-mailer server <command> --help` for a single command.
+	Run `account server --help` to list these commands in your terminal, or
+	`account server <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer server all`
+### `account server all`
 
 Calls `GET /api/trpc/server.all`.
 
 ```bash
-aether-mailer server all [options]
+account server all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server all-for-permissions`
+### `account server all-for-permissions`
 
 Calls `GET /api/trpc/server.allForPermissions`.
 
 ```bash
-aether-mailer server all-for-permissions [options]
+account server all-for-permissions [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server build-servers`
+### `account server build-servers`
 
 Calls `GET /api/trpc/server.buildServers`.
 
 ```bash
-aether-mailer server build-servers [options]
+account server build-servers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server count`
+### `account server count`
 
 Calls `GET /api/trpc/server.count`.
 
 ```bash
-aether-mailer server count [options]
+account server count [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server create`
+### `account server create`
 
 Calls `POST /api/trpc/server.create`.
 
 ```bash
-aether-mailer server create --name <value> --description <value> --ipAddress <value> --port <value> --username <value> --sshKeyId <value> --serverType <value> [options]
+account server create --name <value> --description <value> --ipAddress <value> --port <value> --username <value> --sshKeyId <value> --serverType <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -85,12 +85,12 @@ aether-mailer server create --name <value> --description <value> --ipAddress <va
 | `--no-enableDockerCleanup` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server create-with-password`
+### `account server create-with-password`
 
 Calls `POST /api/trpc/server.createWithPassword`.
 
 ```bash
-aether-mailer server create-with-password --name <value> --description <value> --ipAddress <value> --port <value> --username <value> --serverType <value> --sshPassword <value> [options]
+account server create-with-password --name <value> --description <value> --ipAddress <value> --port <value> --username <value> --serverType <value> --sshPassword <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -106,12 +106,12 @@ aether-mailer server create-with-password --name <value> --description <value> -
 | `--sshPassword <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server get-default-command`
+### `account server get-default-command`
 
 Calls `GET /api/trpc/server.getDefaultCommand`.
 
 ```bash
-aether-mailer server get-default-command --serverId <value> [options]
+account server get-default-command --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -119,24 +119,24 @@ aether-mailer server get-default-command --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server get-monitoring-workspaces`
+### `account server get-monitoring-workspaces`
 
 Calls `GET /api/trpc/server.getMonitoringWorkspaces`.
 
 ```bash
-aether-mailer server get-monitoring-workspaces [options]
+account server get-monitoring-workspaces [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server get-server-metrics`
+### `account server get-server-metrics`
 
 Calls `GET /api/trpc/server.getServerMetrics`.
 
 ```bash
-aether-mailer server get-server-metrics --url <value> --token <value> --dataPoints <value> [options]
+account server get-server-metrics --url <value> --token <value> --dataPoints <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -146,24 +146,24 @@ aether-mailer server get-server-metrics --url <value> --token <value> --dataPoin
 | `--dataPoints <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server get-server-time`
+### `account server get-server-time`
 
 Calls `GET /api/trpc/server.getServerTime`.
 
 ```bash
-aether-mailer server get-server-time [options]
+account server get-server-time [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server get-services`
+### `account server get-services`
 
 Calls `GET /api/trpc/server.getServices`.
 
 ```bash
-aether-mailer server get-services --serverId <value> [options]
+account server get-services --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -171,12 +171,12 @@ aether-mailer server get-services --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server one`
+### `account server one`
 
 Calls `GET /api/trpc/server.one`.
 
 ```bash
-aether-mailer server one --serverId <value> [options]
+account server one --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -184,24 +184,24 @@ aether-mailer server one --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server public-ip`
+### `account server public-ip`
 
 Calls `GET /api/trpc/server.publicIp`.
 
 ```bash
-aether-mailer server public-ip [options]
+account server public-ip [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server remove`
+### `account server remove`
 
 Calls `POST /api/trpc/server.remove`.
 
 ```bash
-aether-mailer server remove --serverId <value> [options]
+account server remove --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -209,12 +209,12 @@ aether-mailer server remove --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server security`
+### `account server security`
 
 Calls `GET /api/trpc/server.security`.
 
 ```bash
-aether-mailer server security --serverId <value> [options]
+account server security --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -222,12 +222,12 @@ aether-mailer server security --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server setup`
+### `account server setup`
 
 Calls `POST /api/trpc/server.setup`.
 
 ```bash
-aether-mailer server setup --serverId <value> [options]
+account server setup --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -235,12 +235,12 @@ aether-mailer server setup --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server setup-monitoring`
+### `account server setup-monitoring`
 
 Calls `POST /api/trpc/server.setupMonitoring`.
 
 ```bash
-aether-mailer server setup-monitoring --serverId <value> --metricsConfig <json> [options]
+account server setup-monitoring --serverId <value> --metricsConfig <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -249,12 +249,12 @@ aether-mailer server setup-monitoring --serverId <value> --metricsConfig <json> 
 | `--metricsConfig <json>` | object | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server update`
+### `account server update`
 
 Calls `POST /api/trpc/server.update`.
 
 ```bash
-aether-mailer server update --name <value> --description <value> --serverId <value> --ipAddress <value> --port <value> --username <value> --sshKeyId <value> --serverType <value> [options]
+account server update --name <value> --description <value> --serverId <value> --ipAddress <value> --port <value> --username <value> --sshKeyId <value> --serverType <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -272,12 +272,12 @@ aether-mailer server update --name <value> --description <value> --serverId <val
 | `--command <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server update-builds-concurrency`
+### `account server update-builds-concurrency`
 
 Calls `POST /api/trpc/server.updateBuildsConcurrency`.
 
 ```bash
-aether-mailer server update-builds-concurrency --serverId <value> --buildsConcurrency <value> [options]
+account server update-builds-concurrency --serverId <value> --buildsConcurrency <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -286,12 +286,12 @@ aether-mailer server update-builds-concurrency --serverId <value> --buildsConcur
 | `--buildsConcurrency <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server validate`
+### `account server validate`
 
 Calls `GET /api/trpc/server.validate`.
 
 ```bash
-aether-mailer server validate --serverId <value> [options]
+account server validate --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -299,12 +299,12 @@ aether-mailer server validate --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer server with-sshkey`
+### `account server with-sshkey`
 
 Calls `GET /api/trpc/server.withSSHKey`.
 
 ```bash
-aether-mailer server with-sshkey [options]
+account server with-sshkey [options]
 ```
 
 | Option | Type | Required | Allowed values |

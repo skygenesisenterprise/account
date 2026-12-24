@@ -1,9 +1,9 @@
 /**
- * Bridge between the AetherMailer Console and a AetherMailer Status instance.
+ * Bridge between the Account Console and a Account Status instance.
  *
  * The console never touches the status database: it talks to the status
  * application over HTTP through the official integration client
- * (`StatusPublisher` from `@aether-mailer/status/client`) with a scoped bearer
+ * (`StatusPublisher` from `@account/status/client`) with a scoped bearer
  * token, exactly like any other machine-to-machine consumer. That means an
  * incident introduced from this console, from the status admin UI or by the
  * monitoring agent all lands in the same platform — so the Incidents page
@@ -21,8 +21,8 @@ import type {
 	AdminIncidentDto,
 	AdminMaintenanceDto,
 	AdminPageDto,
-} from "@aether-mailer/status";
-import { StatusPublisher, StatusPublisherError } from "@aether-mailer/status";
+} from "@account/status";
+import { StatusPublisher, StatusPublisherError } from "@account/status";
 
 export type {
 	AdminComponentDto,
@@ -32,7 +32,7 @@ export type {
 	IncidentSeverity,
 	IncidentState,
 	MaintenanceState,
-} from "@aether-mailer/status";
+} from "@account/status";
 
 /** Everything the console knows about one status page. */
 export interface StatusPageOverview {

@@ -109,9 +109,9 @@ const packEntries = {
   ),
   "components/empty": resolve(__dirname, "src/components/empty/index.ts"),
   "components/grid": resolve(__dirname, "src/components/grid/index.ts"),
-  "components/aether-meet-logo": resolve(
+  "components/account-logo": resolve(
     __dirname,
-    "src/components/aether-meet-logo/index.ts",
+    "src/components/account-logo/index.ts",
   ),
   "components/date-picker": resolve(
     __dirname,

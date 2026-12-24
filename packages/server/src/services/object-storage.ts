@@ -1,7 +1,7 @@
 import { constants as fsConstants } from "node:fs";
 import { access, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { db } from "@aether-meet/server/db";
+import { db } from "@account/server/db";
 import {
 	type apiCreateObjectStorageProvider,
 	type ObjectStorageCategory,
@@ -9,7 +9,7 @@ import {
 	type ObjectStorageProviderType,
 	objectStorageBucket,
 	objectStorageProvider,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import type { z } from "zod";
@@ -200,15 +200,15 @@ export const OBJECT_STORAGE_PROVIDER_META: Record<
 		pathStyle: true,
 		rcloneProvider: "Other",
 	},
-	"aether-meet-internal": {
-		providerType: "aether-meet-internal",
+	"account-internal": {
+		providerType: "account-internal",
 		category: "internal",
-		label: "Aether Meet Internal Storage",
+		label: "Account Internal Storage",
 		endpointTemplate: "",
-		defaultRegion: "aether-meet",
+		defaultRegion: "account",
 		pathStyle: false,
 		// The internal provider does not speak S3: it stores buckets as
-		// directories under Aether Meet's own storage root.
+		// directories under Account's own storage root.
 		rcloneProvider: "local",
 	},
 };
@@ -325,7 +325,7 @@ export const findInternalObjectStorageProvider = async (
 	db.query.objectStorageProvider.findFirst({
 		where: and(
 			eq(objectStorageProvider.organizationId, organizationId),
-			eq(objectStorageProvider.providerType, "aether-meet-internal"),
+			eq(objectStorageProvider.providerType, "account-internal"),
 		),
 	});
 
@@ -549,7 +549,7 @@ interface ObjectStorageConnectionInput {
 
 /**
  * Root directory backing the first-party internal provider. Providers may
- * override it, otherwise it lives under the Aether Meet config path so it
+ * override it, otherwise it lives under the Account config path so it
  * survives restarts.
  */
 export const internalObjectStorageRoot = (rootPath?: string) =>
@@ -586,7 +586,7 @@ export const testObjectStorageConnection = async ({
 	config,
 	bucket,
 }: ObjectStorageConnectionInput) => {
-	if (providerType === "aether-meet-internal") {
+	if (providerType === "account-internal") {
 		try {
 			await ensureInternalStorageRoot(config.rootPath);
 			if (bucket) {
@@ -722,7 +722,7 @@ export const resolveObjectStorageConnection = async (
 		organizationId,
 	);
 
-	if (provider.providerType === "aether-meet-internal") {
+	if (provider.providerType === "account-internal") {
 		const root = internalObjectStorageRoot(provider.config.rootPath);
 		return {
 			backend: "local" as const,
@@ -730,7 +730,7 @@ export const resolveObjectStorageConnection = async (
 			bucket: bucket.bucket,
 			rootPath: root,
 			path: path.join(root, sanitizeBucketPath(bucket.bucket)),
-			region: bucket.region || provider.config.region || "aether-meet",
+			region: bucket.region || provider.config.region || "account",
 			endpoint: "",
 			providerType: provider.providerType,
 			pathStyle: false,

@@ -1,8 +1,8 @@
 /**
- * @deprecated Use `@aether-meet/react/styles.css` instead.
+ * @deprecated Use `@account/react/styles.css` instead.
  *
  * Legacy standalone entry kept for applications upgrading from
- * `@aether-meet/kumo/styles/standalone`. It now maps to the same compiled
+ * `@account/kumo/styles/standalone`. It now maps to the same compiled
  * stylesheet as `styles.css`.
  */
 @import "./index.css";

@@ -1,4 +1,4 @@
-import { getAuditLogs } from "@aether-mailer/server/services/proprietary/audit-log";
+import { getAuditLogs } from "@account/server/services/proprietary/audit-log";
 import { z } from "zod";
 import { createTRPCRouter, withPermission } from "../../trpc";
 

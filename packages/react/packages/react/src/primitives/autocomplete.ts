@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Autocomplete } from '@aether-meet/kumo/primitives/autocomplete';
+ * import { Autocomplete } from '@account/kumo/primitives/autocomplete';
  * ```
  */
 

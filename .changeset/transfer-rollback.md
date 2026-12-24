@@ -1,5 +1,5 @@
 ---
-"@aether-meet/server": patch
+"@account/server": patch
 ---
 
 Defer source cleanup during server-to-server transfers until the target

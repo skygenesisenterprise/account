@@ -1,12 +1,12 @@
 {
-	"name": "@aether-mailer/docs",
+	"name": "@account/docs",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/aether-mailer.git"
+		"url": "git+https://github.com/skygenesisenterprise/account.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/aether-mailer",
+	"homepage": "https://github.com/skygenesisenterprise/account",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/aether-mailer/issues"
+		"url": "https://github.com/skygenesisenterprise/account/issues"
 	},
 	"version": "1.0.0",
 	"private": true,

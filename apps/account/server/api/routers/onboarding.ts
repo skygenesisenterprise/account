@@ -1,10 +1,10 @@
 import { TRPCError } from "@trpc/server";
-import { IS_CLOUD } from "@aether-mailer/server";
+import { IS_CLOUD } from "@account/server";
 import {
 	createOwnedOrganization,
 	OrganizationLimitReachedError,
 	readOnboardingStatus,
-} from "@aether-mailer/server/services/onboarding";
+} from "@account/server/services/onboarding";
 import { z } from "zod";
 import { getOrganizationLimitForUser } from "@/server/api/utils/plan-limits";
 import { createTRPCRouter, protectedProcedure } from "../trpc";

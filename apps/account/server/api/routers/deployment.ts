@@ -14,16 +14,16 @@ import {
 	removeDeployment,
 	resolveServicePath,
 	updateDeploymentStatus,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+} from "@account/server";
+import { db } from "@account/server/db";
 import {
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@aether-mailer/server/services/permission";
+} from "@account/server/services/permission";
 import {
 	findServerById,
 	getAccessibleServerIds,
-} from "@aether-mailer/server/services/server";
+} from "@account/server/services/server";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";

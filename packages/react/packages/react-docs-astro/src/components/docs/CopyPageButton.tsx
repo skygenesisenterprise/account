@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button, DropdownMenu } from "@aether-meet/kumo";
+import { Button, DropdownMenu } from "@account/kumo";
 import {
   CopySimpleIcon,
   LinkSimpleIcon,
@@ -9,7 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { OpenAiLogo } from "@phosphor-icons/react";
 import { ClaudeIcon } from "./icons/ClaudeIcon";
-import { cn } from "@aether-meet/kumo";
+import { cn } from "@account/kumo";
 
 interface CopyPageButtonProps {
   align?: "start" | "center" | "end";

@@ -11,7 +11,7 @@
     "resolveJsonModule": true,
     "types": ["@figma/plugin-typings", "node"],
     "paths": {
-      "@aether-meet/kumo/*": ["../kumo/*"]
+      "@account/kumo/*": ["../kumo/*"]
     }
   },
   "include": ["src/**/*.ts"],

@@ -10,7 +10,7 @@ import {
   Select,
   Table,
   Tooltip,
-} from "@aether-meet/kumo";
+} from "@account/kumo";
 import {
   Article,
   ChatCircle,

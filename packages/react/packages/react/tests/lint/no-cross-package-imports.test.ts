@@ -81,7 +81,7 @@ describe("no-cross-package-imports", () => {
     });
 
     it("ignores package imports", () => {
-      expect(getCrossPackageImport("@aether-meet/kumo")).toBeNull();
+      expect(getCrossPackageImport("@account/kumo")).toBeNull();
     });
 
     it("ignores node_modules imports", () => {

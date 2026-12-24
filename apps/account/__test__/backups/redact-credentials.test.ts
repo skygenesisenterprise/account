@@ -1,4 +1,4 @@
-import { redactRcloneCredentials } from "@aether-mailer/server/utils/backups/redact";
+import { redactRcloneCredentials } from "@account/server/utils/backups/redact";
 import { describe, expect, it } from "vitest";
 
 describe("redactRcloneCredentials (#4621)", () => {

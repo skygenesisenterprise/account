@@ -5,23 +5,23 @@ set -euo pipefail
 # Uploads a new version to kumo-docs worker, outputs report artifact
 #
 # PREREQUISITES:
-# - Preview URLs must be enabled in AetherMeet dashboard:
+# - Preview URLs must be enabled in Account dashboard:
 #   Workers & Pages > kumo-docs > Settings > Domains & Routes > Preview URLs > Enable
 # - wrangler.jsonc must have "preview_urls": true (already configured)
 
 echo "📚 Starting kumo-docs preview deployment..."
 
-# Verify AetherMeet credentials
-if [ -z "$AETHER_MEET_API_TOKEN" ] || [ -z "$AETHER_MEET_ACCOUNT_ID" ]; then
-  echo "❌ AETHER_MEET_API_TOKEN and AETHER_MEET_ACCOUNT_ID are required"
+# Verify Account credentials
+if [ -z "$ACCOUNT_API_TOKEN" ] || [ -z "$ACCOUNT_ACCOUNT_ID" ]; then
+  echo "❌ ACCOUNT_API_TOKEN and ACCOUNT_ACCOUNT_ID are required"
   exit 1
 fi
 
-echo "🔨 Building @aether-meet/kumo library..."
-pnpm --filter @aether-meet/kumo build
+echo "🔨 Building @account/kumo library..."
+pnpm --filter @account/kumo build
 
 echo "🔨 Building kumo-docs..."
-pnpm --filter @aether-meet/kumo-docs-astro build
+pnpm --filter @account/kumo-docs-astro build
 
 echo "🚀 Uploading version to kumo-docs worker..."
 cd packages/kumo-docs-astro

@@ -7,7 +7,7 @@ import {
   ButtonGroup,
   Checkbox,
   ClipboardText,
-  AetherMeetLogo,
+  AccountLogo,
   Collapsible,
   Combobox,
   DatePicker,
@@ -42,8 +42,8 @@ import {
   Tooltip,
   TooltipProvider,
   useKumoToastManager,
-} from "@aether-meet/kumo";
-import { ShikiProvider, CodeHighlighted } from "@aether-meet/kumo/code";
+} from "@account/kumo";
+import { ShikiProvider, CodeHighlighted } from "@account/kumo/code";
 import { CommandPaletteBasicDemo } from "~/components/demos/CommandPaletteDemo";
 import { InputGroupDemo } from "~/components/demos/InputGroupDemo";
 import {
@@ -64,7 +64,7 @@ const componentRoutes: Record<string, string> = {
   "button-group": "/components/button-group",
   checkbox: "/components/checkbox",
   "clipboard-text": "/components/clipboard-text",
-  "aether-meet-logo": "/components/aether-meet-logo",
+  "account-logo": "/components/account-logo",
   "code-highlighted": "/components/code-highlighted",
   collapsible: "/components/collapsible",
   autocomplete: "/components/autocomplete",
@@ -376,7 +376,7 @@ export function HomeGrid() {
         >
           <Collapsible.DefaultTrigger>What is Kumo?</Collapsible.DefaultTrigger>
           <Collapsible.DefaultPanel>
-            <Text>Kumo is AetherMeet's component library.</Text>
+            <Text>Kumo is Account's component library.</Text>
           </Collapsible.DefaultPanel>
         </Collapsible.Root>
       ),
@@ -515,9 +515,9 @@ export function HomeGrid() {
       ),
     },
     {
-      name: "AetherMeetLogo",
-      id: "aether-meet-logo",
-      Component: <AetherMeetLogo className="w-48 max-w-full" />,
+      name: "AccountLogo",
+      id: "account-logo",
+      Component: <AccountLogo className="w-48 max-w-full" />,
     },
     {
       name: "Toast",

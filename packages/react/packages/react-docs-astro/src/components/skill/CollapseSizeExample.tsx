@@ -1,4 +1,4 @@
-import { Button, cn, LayerCard, Text } from "@aether-meet/kumo";
+import { Button, cn, LayerCard, Text } from "@account/kumo";
 import { motion } from "motion/react";
 import { useState } from "react";
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CommandPalette, Button } from "@aether-meet/kumo";
+import { CommandPalette, Button } from "@account/kumo";
 import {
   GearIcon,
   FileIcon,

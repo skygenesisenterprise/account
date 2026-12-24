@@ -1,4 +1,4 @@
-import { Loader } from "@aether-meet/kumo";
+import { Loader } from "@account/kumo";
 
 export function LoaderBasicDemo() {
   return <Loader />;

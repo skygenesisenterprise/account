@@ -4,8 +4,8 @@ import {
 	MAX_AUDIENCE_EVENTS_PER_REQUEST,
 	MAX_AUDIENCE_PAYLOAD_BYTES,
 	normalizeAudienceEvents,
-} from "@aether-mailer/server/utils/traffic/audience";
-import { isAudienceOriginAllowed } from "@aether-mailer/server/services/traffic";
+} from "@account/server/utils/traffic/audience";
+import { isAudienceOriginAllowed } from "@account/server/services/traffic";
 import { describe, expect, it } from "vitest";
 
 const pageview = (overrides: Record<string, unknown> = {}) => ({
@@ -13,7 +13,7 @@ const pageview = (overrides: Record<string, unknown> = {}) => ({
 	path: "/pricing",
 	sessionId: "session-1",
 	visitorId: "visitor-1",
-	referrer: "https://www.google.com/search?q=aether-mailer",
+	referrer: "https://www.google.com/search?q=account",
 	timestamp: "2026-10-12T09:00:00.000Z",
 	...overrides,
 });
@@ -87,7 +87,7 @@ describe("audience payload validation", () => {
 describe("normalizeAudienceEvents", () => {
 	const options = {
 		now: new Date("2026-10-12T09:00:30.000Z"),
-		siteHost: "aether-mailer.com",
+		siteHost: "account.com",
 	};
 
 	it("normalises a page view", () => {
@@ -105,7 +105,7 @@ describe("normalizeAudienceEvents", () => {
 
 	it("drops an internal referrer instead of counting the site as its own source", () => {
 		const parsed = audienceIngestPayloadSchema.parse(
-			payload([pageview({ referrer: "https://aether-mailer.com/docs?token=1" })]),
+			payload([pageview({ referrer: "https://account.com/docs?token=1" })]),
 		);
 		expect(normalizeAudienceEvents(parsed, options)[0]?.referrerHost).toBe("");
 	});
@@ -139,16 +139,16 @@ describe("isAudienceOriginAllowed", () => {
 	it("accepts the property domain and its sub-domains by default", () => {
 		expect(
 			isAudienceOriginAllowed({
-				origin: "https://aether-mailer.com",
+				origin: "https://account.com",
 				allowedOrigins: undefined,
-				propertyDomain: "aether-mailer.com",
+				propertyDomain: "account.com",
 			}),
 		).toBe(true);
 		expect(
 			isAudienceOriginAllowed({
-				origin: "https://www.aether-mailer.com",
+				origin: "https://www.account.com",
 				allowedOrigins: undefined,
-				propertyDomain: "aether-mailer.com",
+				propertyDomain: "account.com",
 			}),
 		).toBe(true);
 	});
@@ -158,14 +158,14 @@ describe("isAudienceOriginAllowed", () => {
 			isAudienceOriginAllowed({
 				origin: "https://evil.example.com",
 				allowedOrigins: undefined,
-				propertyDomain: "aether-mailer.com",
+				propertyDomain: "account.com",
 			}),
 		).toBe(false);
 		expect(
 			isAudienceOriginAllowed({
 				origin: "not-an-origin",
 				allowedOrigins: undefined,
-				propertyDomain: "aether-mailer.com",
+				propertyDomain: "account.com",
 			}),
 		).toBe(false);
 	});
@@ -173,16 +173,16 @@ describe("isAudienceOriginAllowed", () => {
 	it("honours an explicit allow-list, including sub-domain look-alikes", () => {
 		expect(
 			isAudienceOriginAllowed({
-				origin: "https://docs.aether-mailer.com",
-				allowedOrigins: ["docs.aether-mailer.com"],
-				propertyDomain: "aether-mailer.com",
+				origin: "https://docs.account.com",
+				allowedOrigins: ["docs.account.com"],
+				propertyDomain: "account.com",
 			}),
 		).toBe(true);
 		expect(
 			isAudienceOriginAllowed({
-				origin: "https://aether-mailer.com",
-				allowedOrigins: ["docs.aether-mailer.com"],
-				propertyDomain: "aether-mailer.com",
+				origin: "https://account.com",
+				allowedOrigins: ["docs.account.com"],
+				propertyDomain: "account.com",
 			}),
 		).toBe(false);
 	});
@@ -191,8 +191,8 @@ describe("isAudienceOriginAllowed", () => {
 		expect(
 			isAudienceOriginAllowed({
 				origin: undefined,
-				allowedOrigins: ["docs.aether-mailer.com"],
-				propertyDomain: "aether-mailer.com",
+				allowedOrigins: ["docs.account.com"],
+				propertyDomain: "account.com",
 			}),
 		).toBe(true);
 	});

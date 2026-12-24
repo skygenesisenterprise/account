@@ -113,7 +113,7 @@ describe("Primitives Export", () => {
 
       if (missingExports.length > 0) {
         console.error(
-          "\n❌ Base-ui primitives missing from @aether-meet/kumo/primitives:",
+          "\n❌ Base-ui primitives missing from @account/kumo/primitives:",
         );
         missingExports.forEach((name) => {
           console.error(`   - ${name}`);

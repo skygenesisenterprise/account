@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const findMany = vi.fn();
 
-vi.mock("@aether-mailer/server/db", () => {
-	// AetherMailer-managed secrets are read with the core `db.select()` builder; the
+vi.mock("@account/server/db", () => {
+	// Account-managed secrets are read with the core `db.select()` builder; the
 	// chain resolves to an empty list, matching an install with no managed secret.
 	type MockChain = {
 		from: () => MockChain;
@@ -32,17 +32,17 @@ vi.mock("@aether-mailer/server/db", () => {
 	};
 });
 
-import { prepareEnvironmentVariables } from "@aether-mailer/server/utils/docker/utils";
+import { prepareEnvironmentVariables } from "@account/server/utils/docker/utils";
 import {
 	resolveVaultReferences,
 	withResolvedVaultRefs,
-} from "@aether-mailer/server/utils/vault";
-import { azureClient } from "@aether-mailer/server/utils/vault/azure";
-import { dopplerClient } from "@aether-mailer/server/utils/vault/doppler";
-import { hashicorpClient } from "@aether-mailer/server/utils/vault/hashicorp";
-import { infisicalClient } from "@aether-mailer/server/utils/vault/infisical";
-import { phaseClient } from "@aether-mailer/server/utils/vault/phase";
-import { scalewayClient } from "@aether-mailer/server/utils/vault/scaleway";
+} from "@account/server/utils/vault";
+import { azureClient } from "@account/server/utils/vault/azure";
+import { dopplerClient } from "@account/server/utils/vault/doppler";
+import { hashicorpClient } from "@account/server/utils/vault/hashicorp";
+import { infisicalClient } from "@account/server/utils/vault/infisical";
+import { phaseClient } from "@account/server/utils/vault/phase";
+import { scalewayClient } from "@account/server/utils/vault/scaleway";
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch as typeof fetch;

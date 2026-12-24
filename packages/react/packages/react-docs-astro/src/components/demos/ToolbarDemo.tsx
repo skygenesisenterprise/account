@@ -1,4 +1,4 @@
-import { Combobox, InputGroup, Select, Toolbar } from "@aether-meet/kumo";
+import { Combobox, InputGroup, Select, Toolbar } from "@account/kumo";
 import {
   BookOpenIcon,
   DownloadSimpleIcon,

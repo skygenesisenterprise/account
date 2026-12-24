@@ -2,21 +2,21 @@ import {
 	getIdentityProviderHealth,
 	listIdentityProviderDescriptors,
 	normalizeTrustedOrigin,
-} from "@aether-mailer/server";
-import { IS_CLOUD } from "@aether-mailer/server/constants";
-import { db } from "@aether-mailer/server/db";
-import { ssoProvider, user } from "@aether-mailer/server/db/schema";
-import { ssoProviderBodySchema } from "@aether-mailer/server/db/schema/sso";
+} from "@account/server";
+import { IS_CLOUD } from "@account/server/constants";
+import { db } from "@account/server/db";
+import { ssoProvider, user } from "@account/server/db/schema";
+import { ssoProviderBodySchema } from "@account/server/db/schema/sso";
 import {
 	getOrganizationOwnerId,
 	requestToHeaders,
-} from "@aether-mailer/server/index";
-import { auth } from "@aether-mailer/server/lib/auth";
-import { invalidateTrustedOriginsCache } from "@aether-mailer/server/services/admin";
+} from "@account/server/index";
+import { auth } from "@account/server/lib/auth";
+import { invalidateTrustedOriginsCache } from "@account/server/services/admin";
 import {
 	getWebServerSettings,
 	updateWebServerSettings,
-} from "@aether-mailer/server/services/web-server-settings";
+} from "@account/server/services/web-server-settings";
 import { TRPCError } from "@trpc/server";
 import { and, asc, eq, isNotNull } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -114,7 +114,7 @@ function preserveStoredSsoConfig<T>(stored: string | null, updated: T): T {
 export const ssoRouter = createTRPCRouter({
 	/**
 	 * Whether the instance offers SSO sign-in. SSO is available on both
-	 * AetherMailer Cloud and self-hosted AetherMailer, so this is always true. Kept as an
+	 * Account Cloud and self-hosted Account, so this is always true. Kept as an
 	 * endpoint because the public API/SDK/CLI/MCP surface references it.
 	 */
 	showSignInWithSSO: publicProcedure.query(() => true),

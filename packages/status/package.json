@@ -1,7 +1,7 @@
 {
-	"name": "@aether-meet/status",
+	"name": "@account/status",
 	"version": "0.1.0",
-	"description": "Aether Meet Status — independent status page platform engine for the Aether Meet and SGE ecosystems: domain model, state computation, persistence, public/admin/integration HTTP API, notification outbox and integration client.",
+	"description": "Account Status — independent status page platform engine for the Account and SGE ecosystems: domain model, state computation, persistence, public/admin/integration HTTP API, notification outbox and integration client.",
 	"type": "module",
 	"license": "Apache-2.0",
 	"private": false,
@@ -17,12 +17,12 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/skygenesisenterprise/aether-meet.git",
+		"url": "https://github.com/skygenesisenterprise/account.git",
 		"directory": "packages/status"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/aether-meet/tree/master/packages/status#readme",
+	"homepage": "https://github.com/skygenesisenterprise/account/tree/master/packages/status#readme",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/aether-meet/issues"
+		"url": "https://github.com/skygenesisenterprise/account/issues"
 	},
 	"publishConfig": {
 		"access": "public"

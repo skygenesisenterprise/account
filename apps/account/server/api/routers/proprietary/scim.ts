@@ -1,7 +1,7 @@
-import { db } from "@aether-mailer/server/db";
-import { scimProvider } from "@aether-mailer/server/db/schema";
-import { requestToHeaders } from "@aether-mailer/server/index";
-import { auth } from "@aether-mailer/server/lib/auth";
+import { db } from "@account/server/db";
+import { scimProvider } from "@account/server/db/schema";
+import { requestToHeaders } from "@account/server/index";
+import { auth } from "@account/server/lib/auth";
 import { TRPCError } from "@trpc/server";
 import { and, asc, eq } from "drizzle-orm";
 import { z } from "zod";

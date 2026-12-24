@@ -4,7 +4,7 @@
 
 ## OVERVIEW
 
-AetherMeet's React component library (`@aether-meet/kumo`). pnpm monorepo: component library (Base UI + Tailwind v4), Astro docs site, Figma plugin, screenshot worker. ESM-only, Node 24+.
+Account's React component library (`@account/kumo`). pnpm monorepo: component library (Base UI + Tailwind v4), Astro docs site, Figma plugin, screenshot worker. ESM-only, Node 24+.
 
 ## STRUCTURE
 
@@ -58,13 +58,13 @@ kumo/
 
 ### Components
 
-- **Scaffold new**: `pnpm --filter @aether-meet/kumo new:component` (never create manually)
+- **Scaffold new**: `pnpm --filter @account/kumo new:component` (never create manually)
 - **Registry first**: Always check `component-registry.json` before using/modifying a component
 - See `packages/kumo/AGENTS.md` for component conventions (variants, forwardRef, displayName)
 
 ### Imports
 
-- **No cross-package relative imports**: Use `@aether-meet/kumo` not `../../kumo/src/...` (lint-enforced)
+- **No cross-package relative imports**: Use `@account/kumo` not `../../kumo/src/...` (lint-enforced)
 - **ESM-only**: `"type": "module"` throughout. No CJS.
 
 ### Changesets
@@ -116,10 +116,10 @@ pnpm typecheck                                    # TypeScript check all package
 pnpm changeset                                    # Create changeset (required for kumo changes)
 
 # Package-specific (see child AGENTS.md for full lists)
-pnpm --filter @aether-meet/kumo build              # Build library
-pnpm --filter @aether-meet/kumo test               # Vitest
-pnpm --filter @aether-meet/kumo codegen:registry   # Regenerate component-registry
-pnpm --filter @aether-meet/kumo-figma build        # Build Figma plugin
+pnpm --filter @account/kumo build              # Build library
+pnpm --filter @account/kumo test               # Vitest
+pnpm --filter @account/kumo codegen:registry   # Regenerate component-registry
+pnpm --filter @account/kumo-figma build        # Build Figma plugin
 ```
 
 ## BUILD PIPELINE
@@ -158,7 +158,7 @@ The [global Vite+ CLI](https://viteplus.dev/) is optional but recommended for co
 
 - **NEVER commit** Figma tokens, npm tokens, or API keys
 - `.env` files are gitignored
-- `wrangler.jsonc` contains AetherMeet account IDs (not secret but don't expose)
+- `wrangler.jsonc` contains Account account IDs (not secret but don't expose)
 
 ## NOTES
 

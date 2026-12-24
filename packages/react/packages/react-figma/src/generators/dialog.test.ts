@@ -27,7 +27,7 @@ import {
 } from "./_test-utils";
 
 // Import registry as source of truth
-import registry from "@aether-meet/kumo/ai/component-registry.json";
+import registry from "@account/kumo/ai/component-registry.json";
 
 const dialogComponent = registry.components.Dialog;
 const dialogProps = dialogComponent.props;

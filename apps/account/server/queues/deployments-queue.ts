@@ -8,7 +8,7 @@ import {
 	updateApplicationStatus,
 	updateCompose,
 	updatePreviewDeployment,
-} from "@aether-mailer/server";
+} from "@account/server";
 import type { InMemoryJob } from "./in-memory-queue";
 
 /**

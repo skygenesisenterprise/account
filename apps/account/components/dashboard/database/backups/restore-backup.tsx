@@ -215,7 +215,7 @@ export const RestoreBackup = ({
 			backupFile: "",
 			databaseName:
 				databaseType === "web-server"
-					? "aether-mailer"
+					? "account"
 					: databaseType === "libsql"
 						? "iku.db"
 						: "",

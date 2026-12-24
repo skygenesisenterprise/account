@@ -1,11 +1,11 @@
-import { db } from "@aether-meet/server/db";
+import { db } from "@account/server/db";
 import {
 	activityEvents,
 	notificationDeliveries,
 	notificationPreferences,
 	userActivities,
 	userNotifications,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { and, inArray } from "drizzle-orm";
 import type { ActivityCategory } from "./activity.types";
 import {

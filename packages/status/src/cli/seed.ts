@@ -1,7 +1,7 @@
 /**
- * `pnpm seed [-- --slug aether-meet]`
+ * `pnpm seed [-- --slug account]`
  *
- * Creates the Aether Meet status page and its components (Aether Meet Cloud, API, MCP
+ * Creates the Account status page and its components (Account Cloud, API, MCP
  * Server, GitHub App, Website, Docs) from the shipped catalog. Idempotent: an
  * existing page or component is left untouched, so it is safe to re-run after
  * an upgrade or from a Make target.
@@ -13,7 +13,7 @@
  *   { "observedStatus": "operational" | "degraded" | "outage" | "unknown" }
  */
 import { loadConfig } from "../config";
-import { AETHER_MEET_STATUS_CATALOG } from "../core/catalog";
+import { ACCOUNT_STATUS_CATALOG } from "../core/catalog";
 import { createStatusContext } from "../services/context";
 import { seedCatalog } from "../services/seed";
 
@@ -30,7 +30,7 @@ const lines: string[] = [];
 try {
 	const result = seedCatalog(
 		ctx,
-		AETHER_MEET_STATUS_CATALOG,
+		ACCOUNT_STATUS_CATALOG,
 		{
 			slug: readFlag("slug"),
 			name: readFlag("name"),

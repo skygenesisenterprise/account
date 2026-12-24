@@ -1,6 +1,6 @@
-# Aether Meet — root Docker Compose stack.
+# Account — root Docker Compose stack.
 #
-# This is the single entry point for running Aether Meet from the repository root.
+# This is the single entry point for running Account from the repository root.
 # It builds the root `Dockerfile` and exposes the dashboard in the browser.
 #
 # Exactly four services:
@@ -20,7 +20,7 @@
 # Profiles and environments
 # ---------------------------------------------------------------------------
 #   prod   docker compose --profile prod up -d --build    (default, COMPOSE_PROFILES)
-#   dev    AETHER_MEET_MODE=development AETHER_MEET_BUILD_TARGET=dev \
+#   dev    ACCOUNT_MODE=development ACCOUNT_BUILD_TARGET=dev \
 #          NODE_ENV=development docker compose --profile dev up --build --watch
 #
 # `make docker-up [self|cloud]` and `make docker-dev [self|cloud]` set that whole
@@ -29,15 +29,15 @@
 #
 # Each service belongs to both profiles and reads its mode from the environment:
 #
-#   AETHER_MEET_MODE          production | development (entrypoint behaviour)
-#   AETHER_MEET_BUILD_TARGET  api | client (prod) or dev (hot reload)
+#   ACCOUNT_MODE          production | development (entrypoint behaviour)
+#   ACCOUNT_BUILD_TARGET  api | client (prod) or dev (hot reload)
 #   NODE_ENV                        production | development
 #
-# `AETHER_MEET_BUILD_TARGET` therefore has a different default per service:
+# `ACCOUNT_BUILD_TARGET` therefore has a different default per service:
 # unset means "build this service's production target", `dev` means "build the
 # development stage", which ships the sources and dependencies the dev servers need.
 #
-# In development the client bind-mounts `apps/meet` and `packages` over the
+# In development the client bind-mounts `apps/account` and `packages` over the
 # sources baked into the dev image, exactly like web/docker-compose.yml does for
 # the website: `next dev` sees an edit the moment it is saved, with no `compose
 # watch` process required and no copy delay. The image keeps its own node_modules
@@ -62,9 +62,9 @@
 # NEXT_PUBLIC_API_URL (baked into the browser bundle at build time).
 #
 # Only the dashboard and API ports are published. PostgreSQL and Redis are reachable
-# exclusively on the `aether-meet-internal` network.
+# exclusively on the `account-internal` network.
 
-name: aether-meet
+name: account
 
 # Shared backend configuration: the `api` service owns the credentials and the
 # migrations, in both modes. The client inherits it because its pages render
@@ -74,7 +74,7 @@ x-api-environment: &api-environment
   TZ: ${TZ:-UTC}
   # --- PostgreSQL ----------------------------------------------------------
   # `postgres` is the internal service name — never localhost from inside a container.
-  DATABASE_URL: postgres://${POSTGRES_USER:-aether-meet}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-aether-meet}
+  DATABASE_URL: postgres://${POSTGRES_USER:-account}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}@postgres:5432/${POSTGRES_DB:-account}
   POSTGRES_HOST: postgres
   POSTGRES_PORT: "5432"
   # --- Redis ---------------------------------------------------------------
@@ -86,23 +86,23 @@ x-api-environment: &api-environment
   BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET is required — see .env.example}
   # Auth callbacks and cookies must use the origin the browser actually visits.
   # localhost:3000 stays trusted for direct access.
-  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.aether-meet.localhost}
-  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.aether-meet.localhost,http://localhost:3000,http://127.0.0.1:3000}
+  BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://dash.account.localhost}
+  BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:-http://dash.account.localhost,http://localhost:3000,http://127.0.0.1:3000}
   # --- Environment (self | cloud) -------------------------------------------
-  # `self` is the self-hosted platform and `cloud` is Aether Meet Cloud. Both
+  # `self` is the self-hosted platform and `cloud` is Account Cloud. Both
   # run the same image and services: the environment only changes runtime
-  # behaviour (IS_CLOUD and AETHER_MEET_PRODUCT), never the container
+  # behaviour (IS_CLOUD and ACCOUNT_PRODUCT), never the container
   # topology. Selected by the Makefile:
   #   make docker-up self | make docker-up cloud
-  AETHER_MEET_FLAVOR: ${AETHER_MEET_FLAVOR:-selfhosted}
-  AETHER_MEET_PRODUCT: ${AETHER_MEET_PRODUCT:-self}
+  ACCOUNT_FLAVOR: ${ACCOUNT_FLAVOR:-selfhosted}
+  ACCOUNT_PRODUCT: ${ACCOUNT_PRODUCT:-self}
   IS_CLOUD: ${IS_CLOUD:-false}
   # Browser-facing origin of the API, used for the WebSocket connection.
   NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
   # Legacy Templates gallery (inherited from Notploy): off by default. Both flags
   # must be true to re-enable it — this one gates the API, the NEXT_PUBLIC one
   # gates the dashboard bundle.
-  AETHER_MEET_TEMPLATES_ENABLED: ${AETHER_MEET_TEMPLATES_ENABLED:-false}
+  ACCOUNT_TEMPLATES_ENABLED: ${ACCOUNT_TEMPLATES_ENABLED:-false}
   # --- Optional integrations (empty values disable them) -------------------
   OAUTH_GOOGLE_CLIENT_ID: ${OAUTH_GOOGLE_CLIENT_ID:-}
   OAUTH_GOOGLE_CLIENT_SECRET: ${OAUTH_GOOGLE_CLIENT_SECRET:-}
@@ -116,21 +116,21 @@ services:
   # GROUP 1 — DATABASE
   #
   # PostgreSQL 17, official image. No host port is published: only the services
-  # attached to `aether-meet-internal` can reach it.
+  # attached to `account-internal` can reach it.
   # -------------------------------------------------------------------------
   postgres:
     profiles: ["prod", "dev"]
     image: postgres:17-alpine
-    container_name: aether-meet-postgres
+    container_name: account-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-aether-meet}
+      POSTGRES_USER: ${POSTGRES_USER:-account}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required — see .env.example}
-      POSTGRES_DB: ${POSTGRES_DB:-aether-meet}
+      POSTGRES_DB: ${POSTGRES_DB:-account}
       # Deterministic encoding, independent from the host locale.
       POSTGRES_INITDB_ARGS: ${POSTGRES_INITDB_ARGS:---encoding=UTF8}
     volumes:
-      - aether-meet-postgres-data:/var/lib/postgresql/data
+      - account-postgres-data:/var/lib/postgresql/data
     healthcheck:
       test:
         [
@@ -142,7 +142,7 @@ services:
       retries: 10
       start_period: 15s
     networks:
-      - aether-meet
+      - account
 
   # -------------------------------------------------------------------------
   # GROUP 2 — CACHE / QUEUE
@@ -154,7 +154,7 @@ services:
   redis:
     profiles: ["prod", "dev"]
     image: redis:7-alpine
-    container_name: aether-meet-redis
+    container_name: account-redis
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required — see .env.example}
@@ -163,7 +163,7 @@ services:
       - -c
       - exec redis-server --appendonly yes --appendfsync everysec --requirepass "$${REDIS_PASSWORD}"
     volumes:
-      - aether-meet-redis-data:/data
+      - account-redis-data:/data
     healthcheck:
       test:
         [
@@ -175,7 +175,7 @@ services:
       retries: 10
       start_period: 10s
     networks:
-      - aether-meet
+      - account
 
   # -------------------------------------------------------------------------
   # GROUP 3 — FRONTEND
@@ -183,25 +183,25 @@ services:
   # Next.js dashboard. `next start` in production, `next dev` in development. Both
   # are the same platform image: `platform` is the production target, `dev` ships
   # the sources and dependencies the dev server watches. The target comes from
-  # AETHER_MEET_BUILD_TARGET, the mode from AETHER_MEET_MODE.
+  # ACCOUNT_BUILD_TARGET, the mode from ACCOUNT_MODE.
   # -------------------------------------------------------------------------
   client:
     profiles: ["prod", "dev"]
     build:
       context: .
       dockerfile: Dockerfile
-      target: ${AETHER_MEET_BUILD_TARGET:-platform}
+      target: ${ACCOUNT_BUILD_TARGET:-platform}
       args:
         # Both services build the same image: keep the exact same args on `api`
         # so a later build cannot overwrite the self/cloud context of this one.
         # Baked into the browser bundle: origin used for the WebSocket connection.
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-        NEXT_PUBLIC_AETHER_MEET_TEMPLATES_ENABLED: ${NEXT_PUBLIC_AETHER_MEET_TEMPLATES_ENABLED:-false}
-        AETHER_MEET_VERSION: ${AETHER_MEET_VERSION:-latest}
+        NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED: ${NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED:-false}
+        ACCOUNT_VERSION: ${ACCOUNT_VERSION:-latest}
     # The same image as `api`: the edition (self | cloud) picks the tag,
     # the role decides what the container runs.
-    image: ${AETHER_MEET_IMAGE:-ghcr.io/skygenesisenterprise/aether-meet}:${AETHER_MEET_VERSION:-latest}
-    container_name: aether-meet-client
+    image: ${ACCOUNT_IMAGE:-ghcr.io/skygenesisenterprise/account}:${ACCOUNT_VERSION:-latest}
+    container_name: account-client
     restart: unless-stopped
     environment:
       # The dashboard renders pages server-side: getServerSideProps queries the
@@ -210,8 +210,8 @@ services:
       <<: *api-environment
       NODE_ENV: ${NODE_ENV:-production}
       # Selects the frontend role in the shared entrypoint.
-      AETHER_MEET_ROLE: client
-      AETHER_MEET_MODE: ${AETHER_MEET_MODE:-production}
+      ACCOUNT_ROLE: client
+      ACCOUNT_MODE: ${ACCOUNT_MODE:-production}
       PORT: 3000
       HOST: 0.0.0.0
       TZ: ${TZ:-UTC}
@@ -226,11 +226,11 @@ services:
       WATCHPACK_POLLING: "true"
     ports:
       # Host port is configurable; the container always listens on 3000.
-      - "${AETHER_MEET_PORT:-3000}:3000"
+      - "${ACCOUNT_PORT:-3000}:3000"
       # Also served on port 80 so the dashboard is reachable at
-      # http://dash.aether-meet.localhost: browsers resolve every *.localhost
+      # http://dash.account.localhost: browsers resolve every *.localhost
       # name to loopback (RFC 6761), so no /etc/hosts entry is needed.
-      - "${AETHER_MEET_DASH_PORT:-80}:3000"
+      - "${ACCOUNT_DASH_PORT:-80}:3000"
     depends_on:
       api:
         # The client is an independent Next.js process: in development it must
@@ -258,23 +258,23 @@ services:
       # These paths only exist in the `dev` build target; the production target
       # runs from `/app` and never reads `/usr/src/app`, so the mounts are inert
       # there.
-      - ./apps/meet:/usr/src/app/apps/meet
+      - ./apps/account:/usr/src/app/apps/account
       - ./packages:/usr/src/app/packages
       # Dependencies and dev build state stay owned by the image: the host
       # node_modules holds native modules built for another platform. Anonymous
       # volumes are initialised from the image, so pnpm's symlinks keep
       # resolving in it.
-      - /usr/src/app/apps/meet/node_modules
+      - /usr/src/app/apps/account/node_modules
       # The app writes runtime state (Traefik config, logs, SSH keys) to
       # `.docker/` as root. Keep it in a volume instead of the bind-mounted
       # source tree, so it never leaks root-owned 0700 dirs into the build
       # context and breaks the next `docker compose build`.
-      - aether-meet-config:/usr/src/app/apps/meet/.docker
+      - account-config:/usr/src/app/apps/account/.docker
       # Next separates the outputs: `next dev` writes to `.next/dev` while
       # `next build` keeps `.next`. Mount exactly the development subtree, so the
       # dev server owns its compilation cache and never picks up a stale host
       # `.next` (or another platform's production build) through the bind mount.
-      - /usr/src/app/apps/meet/.next/dev
+      - /usr/src/app/apps/account/.next/dev
     develop:
       # Code changes are live through the bind mount above; only a lockfile change
       # needs a rebuild of the dev image.
@@ -282,22 +282,22 @@ services:
         - action: rebuild
           path: pnpm-lock.yaml
     networks:
-      - aether-meet
+      - account
 
   # -------------------------------------------------------------------------
   # GROUP 4 — BACKEND
   #
   # Node server: tRPC and OpenAPI routes, better-auth, WebSockets, BullMQ workers
   # and cron jobs. It owns both dependency connections and closes them on SIGTERM.
-  # Same image as `client` (`AETHER_MEET_IMAGE`), role `api`: the backend
-  # entry point `apps/meet/server/server.ts` imports `@aether-meet/server`
+  # Same image as `client` (`ACCOUNT_IMAGE`), role `api`: the backend
+  # entry point `apps/account/server/server.ts` imports `@account/server`
   # (packages/server). It runs as `node dist/server.mjs` in production or
   # `pnpm dev:api` (`tsx watch server/server.ts`) in development — selected by
-  # AETHER_MEET_MODE, never AETHER_MEET_BUILD_TARGET. It listens on
+  # ACCOUNT_MODE, never ACCOUNT_BUILD_TARGET. It listens on
   # PORT=4000 and is the only process that applies migrations.
   #
   # It is the only service with PostgreSQL and Redis credentials, and the only one
-  # that applies migrations: once at startup (AETHER_MEET_RUN_MIGRATIONS=1,
+  # that applies migrations: once at startup (ACCOUNT_RUN_MIGRATIONS=1,
   # the default) so a deployment never starts against a stale schema. Scaling the
   # API horizontally means setting that to 0 and running `make migrate` once.
   # -------------------------------------------------------------------------
@@ -306,16 +306,16 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      target: ${AETHER_MEET_BUILD_TARGET:-platform}
+      target: ${ACCOUNT_BUILD_TARGET:-platform}
       args:
-        # Identical to `client`: one shared `aether-meet` image, no drift.
+        # Identical to `client`: one shared `account` image, no drift.
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-        NEXT_PUBLIC_AETHER_MEET_TEMPLATES_ENABLED: ${NEXT_PUBLIC_AETHER_MEET_TEMPLATES_ENABLED:-false}
-        AETHER_MEET_VERSION: ${AETHER_MEET_VERSION:-latest}
-        AETHER_MEET_FLAVOR: ${AETHER_MEET_FLAVOR:-selfhosted}
-        AETHER_MEET_PRODUCT: ${AETHER_MEET_PRODUCT:-self}
-    image: ${AETHER_MEET_IMAGE:-ghcr.io/skygenesisenterprise/aether-meet}:${AETHER_MEET_VERSION:-latest}
-    container_name: aether-meet-api
+        NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED: ${NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED:-false}
+        ACCOUNT_VERSION: ${ACCOUNT_VERSION:-latest}
+        ACCOUNT_FLAVOR: ${ACCOUNT_FLAVOR:-selfhosted}
+        ACCOUNT_PRODUCT: ${ACCOUNT_PRODUCT:-self}
+    image: ${ACCOUNT_IMAGE:-ghcr.io/skygenesisenterprise/account}:${ACCOUNT_VERSION:-latest}
+    container_name: account-api
     restart: unless-stopped
     # Docker's embedded resolver inherits the host's systemd-resolved stub
     # (127.0.0.53) as its upstream. That address is not a resolver inside the
@@ -323,8 +323,8 @@ services:
     # the Discord OAuth token exchange and for /users/@me/guilds. Docker still
     # handles compose service names through its embedded DNS.
     dns:
-      - ${AETHER_MEET_DNS_RESOLVER_1:-1.1.1.1}
-      - ${AETHER_MEET_DNS_RESOLVER_2:-8.8.8.8}
+      - ${ACCOUNT_DNS_RESOLVER_1:-1.1.1.1}
+      - ${ACCOUNT_DNS_RESOLVER_2:-8.8.8.8}
     volumes:
       # The API creates networks, containers and services for the applications
       # deployed from the dashboard: without this mount it logs ENOENT
@@ -332,23 +332,23 @@ services:
       - ${DOCKER_SOCKET_PATH:-/var/run/docker.sock}:/var/run/docker.sock
       # Development hot reload (inert in production): mount the same sources as
       # the client. This is also what gives the API the workspace packages'
-      # built `dist/` (e.g. @aether-meet/react/styles.css), which
+      # built `dist/` (e.g. @account/react/styles.css), which
       # .dockerignore excludes from the image. Without it, /api/health and every
       # /api/trpc/* call fail with "Module not found ... styles.css".
-      - ./apps/meet:/usr/src/app/apps/meet
+      - ./apps/account:/usr/src/app/apps/account
       - ./packages:/usr/src/app/packages
       # Dependencies and Next dev output stay owned by the image/container: the
       # host's native modules and build cache must never shadow the Linux ones.
-      - /usr/src/app/apps/meet/node_modules
-      - /usr/src/app/apps/meet/.next/dev
-      - aether-meet-config:/usr/src/app/apps/meet/.docker
+      - /usr/src/app/apps/account/node_modules
+      - /usr/src/app/apps/account/.next/dev
+      - account-config:/usr/src/app/apps/account/.docker
     environment:
       <<: *api-environment
       # Selects the backend role in the shared entrypoint.
-      AETHER_MEET_ROLE: api
-      AETHER_MEET_MODE: ${AETHER_MEET_MODE:-production}
+      ACCOUNT_ROLE: api
+      ACCOUNT_MODE: ${ACCOUNT_MODE:-production}
       # Single API instance: it owns the migrations of this deployment.
-      AETHER_MEET_RUN_MIGRATIONS: ${AETHER_MEET_RUN_MIGRATIONS:-1}
+      ACCOUNT_RUN_MIGRATIONS: ${ACCOUNT_RUN_MIGRATIONS:-1}
       # Deployment engine: make the host daemon explicit instead of relying on
       # dockerode's host probing (read-only would break every deployment).
       DOCKER_HOST: unix:///var/run/docker.sock
@@ -359,7 +359,7 @@ services:
       WATCHPACK_POLLING: ${DEV_POLLING:-false}
     ports:
       # Published so the browser can open the WebSocket connection (and for API clients).
-      - "${AETHER_MEET_API_PORT:-4000}:4000"
+      - "${ACCOUNT_API_PORT:-4000}:4000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -379,30 +379,30 @@ services:
       # above. Do NOT add `action: restart` rules here: the API writes runtime
       # files (Traefik configs, logs, SSH keys) on every boot, and a watcher would
       # treat them as source changes and restart the container in a loop. Those
-      # files now live in the `aether-meet-config` volume. Only a lockfile
+      # files now live in the `account-config` volume. Only a lockfile
       # change needs a rebuild.
       watch:
         - action: rebuild
           path: pnpm-lock.yaml
     networks:
-      - aether-meet
+      - account
 
 volumes:
   # Application data. Deleting these volumes destroys the database and the queued
   # jobs; `docker compose down` alone preserves them.
-  aether-meet-postgres-data:
-    name: aether-meet-postgres-data
-  aether-meet-redis-data:
-    name: aether-meet-redis-data
+  account-postgres-data:
+    name: account-postgres-data
+  account-redis-data:
+    name: account-redis-data
   # Runtime config written by the app (Traefik files, logs, SSH keys). Kept out
   # of the bind-mounted source tree so the Docker build context stays readable.
-  aether-meet-config:
-    name: aether-meet-config
+  account-config:
+    name: account-config
 
 networks:
   # Single internal bridge network. PostgreSQL and Redis are reachable only through
   # it; it is not `internal: true` because the API needs outbound access (git
   # providers, OAuth, AI providers, notifications).
-  aether-meet:
-    name: aether-meet-internal
+  account:
+    name: account-internal
     driver: bridge

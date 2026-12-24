@@ -1,9 +1,9 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { cn } from "@aether-meet/kumo";
-import { Text } from "@aether-meet/kumo";
+import { cn } from "@account/kumo";
+import { Text } from "@account/kumo";
 
-const GITHUB_COMMIT_URL = "https://github.com/skygenesisenterprise/aether-meet";
+const GITHUB_COMMIT_URL = "https://github.com/skygenesisenterprise/account";
 
 // Override prose defaults for rendered markdown inside changelog entries.
 const proseStyles = cn(

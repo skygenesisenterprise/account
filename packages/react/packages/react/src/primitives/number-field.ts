@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { NumberField } from '@aether-meet/kumo/primitives/number-field';
+ * import { NumberField } from '@account/kumo/primitives/number-field';
  * ```
  */
 

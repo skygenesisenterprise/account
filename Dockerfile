@@ -1,30 +1,30 @@
 # syntax=docker/dockerfile:1
 #
-# Aether Meet — single canonical Dockerfile for the platform.
+# Account — single canonical Dockerfile for the platform.
 #
 # Built from the repository root: the whole monorepo is one pnpm workspace with
 # a single `pnpm-lock.yaml`, so only the root context is ever used.
 #
-#   docker build -t aether-meet .                       # platform image (default target)
-#   docker build --target dev -t aether-meet-dev .      # development image
-#   docker build --target status -t aether-meet-status .
+#   docker build -t account .                       # platform image (default target)
+#   docker build --target dev -t account-dev .      # development image
+#   docker build --target status -t account-status .
 #   docker buildx build --target platform .
 #
 # Stages / targets
 #   base        Node + pnpm toolchain
 #   dev         dependencies only, runs `next dev` or the backend dev server
-#   builder     installs + compiles the app, deploys a pruned /prod/meet
+#   builder     installs + compiles the app, deploys a pruned /prod/account
 #   status      standalone status page (separate product, not part of the stack)
 #   platform    client AND api in one artifact — LAST => default target
 #
 # One official image for both contexts, never one per service: `self` and `cloud`
-# publish the same `aether-meet` image with different build args
+# publish the same `account` image with different build args
 # (.github/workflows/docker-publish.yml), and the role of a container is chosen
 # at runtime rather than at build time:
 #
-#   AETHER_MEET_ROLE=client   `next start`                    (port 3000)
-#   AETHER_MEET_ROLE=api      `node dist/server.mjs`          (port 4000)
-#   AETHER_MEET_ROLE=migrate  one-shot migrations, then exit
+#   ACCOUNT_ROLE=client   `next start`                    (port 3000)
+#   ACCOUNT_ROLE=api      `node dist/server.mjs`          (port 4000)
+#   ACCOUNT_ROLE=migrate  one-shot migrations, then exit
 #
 # Client and API therefore always come from the same digest and can never drift
 # apart. The production images never run as root, never carry build tooling, and
@@ -51,9 +51,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 
 # ---------------------------------------------------------------------------
 # Development image (dependencies + sources, never a production build). The
-# client bind-mounts apps/meet and packages from the host, while the API gets
+# client bind-mounts apps/account and packages from the host, while the API gets
 # them through Compose's `develop.watch`; both dev servers run the host code.
-# `AETHER_MEET_ROLE` selects which one the entrypoint starts.
+# `ACCOUNT_ROLE` selects which one the entrypoint starts.
 # ---------------------------------------------------------------------------
 FROM base AS dev
 COPY . /usr/src/app
@@ -95,24 +95,24 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 # Legacy Templates gallery (inherited from Notploy). Off by default; the matching
-# server flag is AETHER_MEET_TEMPLATES_ENABLED (wired in docker-compose.yml).
-ARG NEXT_PUBLIC_AETHER_MEET_TEMPLATES_ENABLED=false
-ENV NEXT_PUBLIC_AETHER_MEET_TEMPLATES_ENABLED=${NEXT_PUBLIC_AETHER_MEET_TEMPLATES_ENABLED}
+# server flag is ACCOUNT_TEMPLATES_ENABLED (wired in docker-compose.yml).
+ARG NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED=false
+ENV NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED=${NEXT_PUBLIC_ACCOUNT_TEMPLATES_ENABLED}
 
 # Server bundle (esbuild: dist/server.mjs, dist/migration.mjs, …) and Next build.
-RUN pnpm --filter=./apps/meet run build
+RUN pnpm --filter=./apps/account run build
 
 # Pruned production deployment: package.json + the node_modules subset the runtime
 # needs, with the workspace packages resolved. Every runtime artifact copies from here.
-RUN pnpm --filter=./apps/meet --prod deploy --legacy /prod/meet
+RUN pnpm --filter=./apps/account --prod deploy --legacy /prod/account
 
 # ---------------------------------------------------------------------------
-# Aether Meet Status — the standalone status page (apps/status + the
+# Account Status — the standalone status page (apps/status + the
 # packages/status engine). Deliberately independent from the platform: no
 # PostgreSQL, no Redis, no workers. The engine owns a dedicated SQLite file under
 # STATUS_DATA_DIR, so the whole product is one container and one volume.
 #
-#   docker build --target status -t aether-meet-status .
+#   docker build --target status -t account-status .
 #
 # Kept before `platform` so `platform` stays the default target (the last stage).
 # ---------------------------------------------------------------------------
@@ -123,8 +123,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 # Status engine bundle (seed CLI included) and the Next status app.
-RUN pnpm --filter=@aether-meet/status run build
-RUN pnpm --filter=@aether-meet/status-app run build
+RUN pnpm --filter=@account/status run build
+RUN pnpm --filter=@account/status-app run build
 # Pruned production deployment of the status app.
 RUN pnpm --filter=./apps/status --prod deploy --legacy /prod/status
 
@@ -144,21 +144,21 @@ COPY --from=status-builder /usr/src/app/apps/status/next.config.mjs ./next.confi
 # Seed CLI (bundled): resolves its dependencies from the node_modules above.
 COPY --from=status-builder /usr/src/app/packages/status/dist ./engine-dist
 
-ARG AETHER_MEET_VERSION=dev
-LABEL org.opencontainers.image.title="aether-meet-status" \
-      org.opencontainers.image.description="Aether Meet Status — status page, incidents and uptime history" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/aether-meet" \
-      org.opencontainers.image.version="${AETHER_MEET_VERSION}" \
+ARG ACCOUNT_VERSION=dev
+LABEL org.opencontainers.image.title="account-status" \
+      org.opencontainers.image.description="Account Status — status page, incidents and uptime history" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/account" \
+      org.opencontainers.image.version="${ACCOUNT_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 EXPOSE 4200
 
-# The probe is role-aware (entrypoint.sh healthcheck reads AETHER_MEET_ROLE).
+# The probe is role-aware (entrypoint.sh healthcheck reads ACCOUNT_ROLE).
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=5 \
   CMD ["/usr/local/bin/entrypoint.sh", "healthcheck"]
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
-ENV AETHER_MEET_ROLE=status
+ENV ACCOUNT_ROLE=status
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 
 # ---------------------------------------------------------------------------
@@ -173,8 +173,8 @@ ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
 #                 jobs. It is the only role that receives database and Redis
 #                 credentials, and the only one that applies migrations.
 #
-# The edition is baked in as a default (`AETHER_MEET_FLAVOR` /
-# `AETHER_MEET_PRODUCT`, the values docker-publish.yml passes) and can be
+# The edition is baked in as a default (`ACCOUNT_FLAVOR` /
+# `ACCOUNT_PRODUCT`, the values docker-publish.yml passes) and can be
 # overridden at runtime, which is what `make docker-up self|cloud` does.
 # ---------------------------------------------------------------------------
 FROM base AS platform
@@ -188,30 +188,30 @@ RUN apt-get update && apt-get install -y --no-install-recommends tini \
     && rm -rf /var/lib/apt/lists/*
 
 # --- Backend artifacts ------------------------------------------------------
-COPY --from=builder /prod/meet/package.json ./package.json
-COPY --from=builder /prod/meet/node_modules ./node_modules
-COPY --from=builder /prod/meet/drizzle ./drizzle
-COPY --from=builder /usr/src/app/apps/meet/dist ./dist
+COPY --from=builder /prod/account/package.json ./package.json
+COPY --from=builder /prod/account/node_modules ./node_modules
+COPY --from=builder /prod/account/drizzle ./drizzle
+COPY --from=builder /usr/src/app/apps/account/dist ./dist
 
 # --- Frontend artifacts -----------------------------------------------------
-COPY --from=builder /prod/meet/next.config.mjs ./next.config.mjs
-COPY --from=builder /prod/meet/public ./public
-COPY --from=builder /usr/src/app/apps/meet/.next ./.next
+COPY --from=builder /prod/account/next.config.mjs ./next.config.mjs
+COPY --from=builder /prod/account/public ./public
+COPY --from=builder /usr/src/app/apps/account/.next ./.next
 
 # Unprivileged runtime: neither role writes outside its temp directory.
 RUN groupadd --system --gid 1001 aether \
     && useradd --system --uid 1001 --gid aether --home-dir /app aether \
     && chown -R aether:aether /app
 
-ARG AETHER_MEET_VERSION=dev
-ARG AETHER_MEET_FLAVOR=selfhosted
-ARG AETHER_MEET_PRODUCT=self
-ENV AETHER_MEET_FLAVOR=${AETHER_MEET_FLAVOR}
-ENV AETHER_MEET_PRODUCT=${AETHER_MEET_PRODUCT}
-LABEL org.opencontainers.image.title="aether-meet" \
-      org.opencontainers.image.description="Aether Meet platform — client and API in one image" \
-      org.opencontainers.image.source="https://github.com/skygenesisenterprise/aether-meet" \
-      org.opencontainers.image.version="${AETHER_MEET_VERSION}" \
+ARG ACCOUNT_VERSION=dev
+ARG ACCOUNT_FLAVOR=selfhosted
+ARG ACCOUNT_PRODUCT=self
+ENV ACCOUNT_FLAVOR=${ACCOUNT_FLAVOR}
+ENV ACCOUNT_PRODUCT=${ACCOUNT_PRODUCT}
+LABEL org.opencontainers.image.title="account" \
+      org.opencontainers.image.description="Account platform — client and API in one image" \
+      org.opencontainers.image.source="https://github.com/skygenesisenterprise/account" \
+      org.opencontainers.image.version="${ACCOUNT_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 # Both roles are served by this image; Compose publishes the one the service needs.
@@ -223,7 +223,7 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=5 \
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/entrypoint.sh
 # Default role; every Compose service states its own explicitly.
-ENV AETHER_MEET_ROLE=api
+ENV ACCOUNT_ROLE=api
 
 USER aether
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

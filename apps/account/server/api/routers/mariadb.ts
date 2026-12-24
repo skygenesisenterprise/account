@@ -22,15 +22,15 @@ import {
 	stopService,
 	stopServiceRemote,
 	updateMariadbById,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+} from "@account/server";
+import { db } from "@account/server/db";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@aether-mailer/server/services/permission";
-import { assertServiceMoveAllowed } from "@aether-mailer/server/services/service-move";
+} from "@account/server/services/permission";
+import { assertServiceMoveAllowed } from "@account/server/services/service-move";
 import { TRPCError } from "@trpc/server";
 import { observable } from "@trpc/server/observable";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";

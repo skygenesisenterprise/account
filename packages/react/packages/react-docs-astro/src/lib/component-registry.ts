@@ -4,15 +4,15 @@
  */
 
 // Import the registry JSON from the kumo package export
-import registry from "@aether-meet/kumo/ai/component-registry.json";
+import registry from "@account/kumo/ai/component-registry.json";
 
-// Import shared types from @aether-meet/kumo
+// Import shared types from @account/kumo
 import type {
   ComponentRegistry,
   ComponentSchema,
   PropSchema,
   SubComponentSchema,
-} from "@aether-meet/kumo";
+} from "@account/kumo";
 
 // Re-export types for convenience
 export type { PropSchema, SubComponentSchema as SubComponentData };

@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { Menubar } from '@aether-meet/kumo/primitives/menubar';
+ * import { Menubar } from '@account/kumo/primitives/menubar';
  * ```
  */
 

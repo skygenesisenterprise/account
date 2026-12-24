@@ -1,15 +1,15 @@
-import { IS_CLOUD } from "@aether-mailer/server/constants";
+import { IS_CLOUD } from "@account/server/constants";
 import {
 	apiCreateAi,
 	apiSaveAiCustomProviders,
 	apiUpdateAi,
 	deploySuggestionSchema,
-} from "@aether-mailer/server/db/schema/ai";
+} from "@account/server/db/schema/ai";
 import {
 	createDomain,
 	createMount,
 	findEnvironmentById,
-} from "@aether-mailer/server/index";
+} from "@account/server/index";
 import {
 	deleteAiSettings,
 	findAiSettingById,
@@ -21,22 +21,22 @@ import {
 	suggestVariants,
 	testAiConnectionForSetting,
 	toAiSettingView,
-} from "@aether-mailer/server/services/ai";
-import { createComposeByTemplate } from "@aether-mailer/server/services/compose";
+} from "@account/server/services/ai";
+import { createComposeByTemplate } from "@account/server/services/compose";
 import {
 	addNewService,
 	checkServiceAccess,
-} from "@aether-mailer/server/services/permission";
-import { findProjectById } from "@aether-mailer/server/services/project";
+} from "@account/server/services/permission";
+import { findProjectById } from "@account/server/services/project";
 import {
 	getAiProviderLabel,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@aether-mailer/server/utils/ai/contracts";
+} from "@account/server/utils/ai/contracts";
 import {
 	generateAiText,
 	normalizeAiError,
-} from "@aether-mailer/server/utils/ai/runtime";
+} from "@account/server/utils/ai/runtime";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { slugify } from "@/lib/slug";
@@ -45,7 +45,7 @@ import {
 	protectedProcedure,
 	withPermission,
 } from "@/server/api/trpc";
-import { generatePassword } from "@aether-mailer/server/templates";
+import { generatePassword } from "@account/server/templates";
 
 const asTrpcError = (error: unknown): TRPCError => {
 	if (error instanceof TRPCError) return error;

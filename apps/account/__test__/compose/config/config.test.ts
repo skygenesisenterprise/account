@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@aether-mailer/server";
-import { addSuffixToAllConfigs, generateRandomHash } from "@aether-mailer/server";
+import type { ComposeSpecification } from "@account/server";
+import { addSuffixToAllConfigs, generateRandomHash } from "@account/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Output AI usage guide for @aether-meet/kumo
+ * Output AI usage guide for @account/kumo
  * Usage: kumo ai
  */
 
@@ -21,7 +21,7 @@ export function ai(): void {
     console.log(content);
   } catch {
     console.error(
-      "Could not read ai/USAGE.md. Make sure you are running this from an installed @aether-meet/kumo package.",
+      "Could not read ai/USAGE.md. Make sure you are running this from an installed @account/kumo package.",
     );
     process.exit(1);
   }

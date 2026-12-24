@@ -28,18 +28,18 @@ import {
 	runWebServerBackup,
 	scheduleBackup,
 	updateBackupById,
-} from "@aether-mailer/server";
-import { findDestinationById } from "@aether-mailer/server/services/destination";
-import { checkServicePermissionAndAccess } from "@aether-mailer/server/services/permission";
-import { runComposeBackup } from "@aether-mailer/server/utils/backups/compose";
+} from "@account/server";
+import { findDestinationById } from "@account/server/services/destination";
+import { checkServicePermissionAndAccess } from "@account/server/services/permission";
+import { runComposeBackup } from "@account/server/utils/backups/compose";
 import {
 	getS3Credentials,
 	normalizeS3Path,
-} from "@aether-mailer/server/utils/backups/utils";
+} from "@account/server/utils/backups/utils";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@aether-mailer/server/utils/process/execAsync";
+} from "@account/server/utils/process/execAsync";
 import {
 	restoreComposeBackup,
 	restoreLibsqlBackup,
@@ -48,7 +48,7 @@ import {
 	restoreMySqlBackup,
 	restorePostgresBackup,
 	restoreWebServerBackup,
-} from "@aether-mailer/server/utils/restore";
+} from "@account/server/utils/restore";
 import { TRPCError } from "@trpc/server";
 import { quote } from "shell-quote";
 import { z } from "zod";

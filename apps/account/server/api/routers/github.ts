@@ -8,8 +8,8 @@ import {
 	haveGithubRequirements,
 	updateGithub,
 	updateGitProvider,
-} from "@aether-mailer/server";
-import { db } from "@aether-mailer/server/db";
+} from "@account/server";
+import { db } from "@account/server/db";
 import { TRPCError } from "@trpc/server";
 import {
 	createTRPCRouter,

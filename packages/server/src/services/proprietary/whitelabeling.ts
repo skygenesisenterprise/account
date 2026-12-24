@@ -1,5 +1,5 @@
-import { IS_CLOUD } from "@aether-meet/server/constants";
-import { getWebServerSettings } from "@aether-meet/server/services/web-server-settings";
+import { IS_CLOUD } from "@account/server/constants";
+import { getWebServerSettings } from "@account/server/services/web-server-settings";
 
 export interface PublicWhitelabelingConfig {
 	appName: string | null;
@@ -18,7 +18,7 @@ export interface PublicWhitelabelingConfig {
  * Public whitelabeling config for unauthenticated contexts (login page, SSR
  * document shell). No active organization/session is available here.
  *
- * Whitelabeling is a self-hosted-only feature; Aether Meet has a fixed brand
+ * Whitelabeling is a self-hosted-only feature; Account has a fixed brand
  * and therefore returns null.
  */
 export const getPublicWhitelabelingConfig =

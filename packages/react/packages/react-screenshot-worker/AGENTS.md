@@ -1,6 +1,6 @@
-# Screenshot Worker (`@aether-meet/kumo-screenshot-worker`)
+# Screenshot Worker (`@account/kumo-screenshot-worker`)
 
-AetherMeet Worker that uses Puppeteer + Browser Rendering to capture screenshots of Kumo docs pages. Used for visual regression testing.
+Account Worker that uses Puppeteer + Browser Rendering to capture screenshots of Kumo docs pages. Used for visual regression testing.
 
 **Parent:** See [root AGENTS.md](../../AGENTS.md) for monorepo context.
 
@@ -22,17 +22,17 @@ kumo-screenshot-worker/
 
 ```bash
 cp .dev.vars.example .dev.vars   # then fill in API_KEY
-pnpm --filter @aether-meet/kumo-screenshot-worker dev
+pnpm --filter @account/kumo-screenshot-worker dev
 ```
 
 **Deploy:**
 
 ```bash
 # Set secret (one-time per environment):
-pnpm --filter @aether-meet/kumo-screenshot-worker exec wrangler secret put API_KEY
+pnpm --filter @account/kumo-screenshot-worker exec wrangler secret put API_KEY
 
 # Deploy:
-pnpm --filter @aether-meet/kumo-screenshot-worker deploy
+pnpm --filter @account/kumo-screenshot-worker deploy
 ```
 
 ## SECRETS
@@ -79,10 +79,10 @@ When `captureSections: true`, the worker looks for elements with `data-vr-demo`,
 ## COMMANDS
 
 ```bash
-pnpm --filter @aether-meet/kumo-screenshot-worker dev        # Local dev server
-pnpm --filter @aether-meet/kumo-screenshot-worker deploy     # Deploy to AetherMeet
-pnpm --filter @aether-meet/kumo-screenshot-worker typecheck  # TypeScript check
-pnpm --filter @aether-meet/kumo-screenshot-worker lint       # vp lint (Oxlint)
+pnpm --filter @account/kumo-screenshot-worker dev        # Local dev server
+pnpm --filter @account/kumo-screenshot-worker deploy     # Deploy to Account
+pnpm --filter @account/kumo-screenshot-worker typecheck  # TypeScript check
+pnpm --filter @account/kumo-screenshot-worker lint       # vp lint (Oxlint)
 ```
 
 ## NOTES

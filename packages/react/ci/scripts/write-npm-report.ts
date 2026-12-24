@@ -8,7 +8,7 @@
  *
  * Required environment variables:
  * - PACKAGE_VERSION: Published package version
- * - PACKAGE_NAME: Package name (default: @aether-meet/kumo)
+ * - PACKAGE_NAME: Package name (default: @account/kumo)
  */
 
 import {

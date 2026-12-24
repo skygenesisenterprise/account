@@ -1,7 +1,7 @@
 import {
 	MOVE_SERVICE_TYPES,
 	previewServiceMove,
-} from "@aether-mailer/server/services/service-move";
+} from "@account/server/services/service-move";
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc";
 

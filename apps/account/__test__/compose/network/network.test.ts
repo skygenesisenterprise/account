@@ -1,10 +1,10 @@
-import type { ComposeSpecification } from "@aether-mailer/server";
+import type { ComposeSpecification } from "@account/server";
 import {
 	addSuffixToAllNetworks,
 	addSuffixToNetworksRoot,
 	addSuffixToServiceNetworks,
 	generateRandomHash,
-} from "@aether-mailer/server";
+} from "@account/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -266,13 +266,13 @@ services:
         aliases:
           - app
       backend:
-      aether-mailer-network:
+      account-network:
 
   worker:
     image: worker:latest
     networks:
       - backend
-      - aether-mailer-network
+      - account-network
 
 networks:
   frontend:
@@ -284,7 +284,7 @@ networks:
     driver_opts:
       com.docker.network.bridge.enable_icc: "true"
 
-  aether-mailer-network:
+  account-network:
     driver: bridge
 
 `;
@@ -300,13 +300,13 @@ services:
         aliases:
           - app
       backend-testhash:
-      aether-mailer-network:
+      account-network:
 
   worker:
     image: worker:latest
     networks:
       - backend-testhash
-      - aether-mailer-network
+      - account-network
 
 networks:
   frontend-testhash:
@@ -318,14 +318,14 @@ networks:
     driver_opts:
       com.docker.network.bridge.enable_icc: "true"
   
-  aether-mailer-network:
+  account-network:
     driver: bridge
 
 
   
 `);
 
-test("Expect don't add suffix to aether-mailer-network in compose file with multiple services and complex network configurations", () => {
+test("Expect don't add suffix to account-network in compose file with multiple services and complex network configurations", () => {
 	const composeData = parse(composeFile4) as ComposeSpecification;
 
 	const suffix = "testhash";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Input } from "@aether-meet/kumo";
+import { Input } from "@account/kumo";
 
 export function InputBasicDemo() {
   return (

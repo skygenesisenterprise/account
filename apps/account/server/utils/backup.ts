@@ -2,7 +2,7 @@ import {
 	type BackupScheduleList,
 	isExternalJobsEnabled,
 	removeScheduleBackup,
-} from "@aether-mailer/server/index";
+} from "@account/server/index";
 
 type QueueJob =
 	| {

@@ -1,4 +1,4 @@
-import { findServerById } from "@aether-mailer/server";
+import { findServerById } from "@account/server";
 import type { DeploymentJob } from "../queues/queue-types";
 
 export const deploy = async (jobData: DeploymentJob) => {

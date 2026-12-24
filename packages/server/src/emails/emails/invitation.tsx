@@ -26,7 +26,7 @@ export const InvitationEmail = ({
 	toEmail,
 	organizationName = "an organization",
 }: InvitationEmailProps) => {
-	const previewText = `You've been invited to join ${organizationName} on Aether Meet`;
+	const previewText = `You've been invited to join ${organizationName} on Account`;
 	return (
 		<Html>
 			<Head />
@@ -37,10 +37,10 @@ export const InvitationEmail = ({
 						{/* Header */}
 						<Section className="bg-[#09090b] rounded-t-xl px-[40px] py-[32px] text-center">
 							<Img
-								src="https://raw.githubusercontent.com/skygenesisenterprise/aether-meet/refs/heads/master/web/apps/docs/public/logo-aether-meet-blackpng.png"
+								src="https://raw.githubusercontent.com/skygenesisenterprise/account/refs/heads/master/web/apps/docs/public/logo-account-blackpng.png"
 								width="190"
 								height="120"
-								alt="Aether Meet"
+								alt="Account"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -53,7 +53,7 @@ export const InvitationEmail = ({
 							<Text className="text-[#71717a] text-[14px] leading-[22px] m-0 mb-[24px]">
 								You have been invited to join{" "}
 								<strong className="text-[#09090b]">{organizationName}</strong>{" "}
-								on Aether Meet, the platform for deploying your apps to the cloud.
+								on Account, the platform for deploying your apps to the cloud.
 								Click the button below to accept the invitation.
 							</Text>
 
@@ -84,10 +84,10 @@ export const InvitationEmail = ({
 								<span className="text-[#71717a]">{toEmail}</span>. This invite
 								was sent from{" "}
 								<Link
-									href="https://aether-meet.com"
+									href="https://account.com"
 									className="text-[#71717a] underline"
 								>
-									Aether Meet
+									Account
 								</Link>
 								. If you were not expecting this invitation, you can safely
 								ignore this email.

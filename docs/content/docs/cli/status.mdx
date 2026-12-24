@@ -1,27 +1,27 @@
 ---
 title: "Status page"
-description: "Publish incidents and maintenance windows to the public status page. Generated from the `aether-mailer` command surface."
+description: "Publish incidents and maintenance windows to the public status page. Generated from the `account` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Publish incidents and maintenance windows to the public status page.
 
-`aether-mailer status` exposes **12 commands**. They map one-to-one onto the `status.*` API operations, so anything reachable from the dashboard is reachable from here.
+`account status` exposes **12 commands**. They map one-to-one onto the `status.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer status --help` to list these commands in your terminal, or
-	`aether-mailer status <command> --help` for a single command.
+	Run `account status --help` to list these commands in your terminal, or
+	`account status <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer status add-incident-update`
+### `account status add-incident-update`
 
 Calls `POST /api/trpc/status.addIncidentUpdate`.
 
 ```bash
-aether-mailer status add-incident-update --incidentId <value> --message <value> [options]
+account status add-incident-update --incidentId <value> --message <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -32,12 +32,12 @@ aether-mailer status add-incident-update --incidentId <value> --message <value> 
 | `--visibility <value>` | string | No | `public`, `private` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status create-incident`
+### `account status create-incident`
 
 Calls `POST /api/trpc/status.createIncident`.
 
 ```bash
-aether-mailer status create-incident --pageRef <value> --title <value> [options]
+account status create-incident --pageRef <value> --title <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -55,12 +55,12 @@ aether-mailer status create-incident --pageRef <value> --title <value> [options]
 | `--updateMessage <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status create-maintenance`
+### `account status create-maintenance`
 
 Calls `POST /api/trpc/status.createMaintenance`.
 
 ```bash
-aether-mailer status create-maintenance --pageRef <value> --title <value> --startAt <value> --endAt <value> [options]
+account status create-maintenance --pageRef <value> --title <value> --startAt <value> --endAt <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -77,12 +77,12 @@ aether-mailer status create-maintenance --pageRef <value> --title <value> --star
 | `--no-published` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status delete-incident`
+### `account status delete-incident`
 
 Calls `POST /api/trpc/status.deleteIncident`.
 
 ```bash
-aether-mailer status delete-incident --incidentId <value> [options]
+account status delete-incident --incidentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -90,12 +90,12 @@ aether-mailer status delete-incident --incidentId <value> [options]
 | `--incidentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status delete-maintenance`
+### `account status delete-maintenance`
 
 Calls `POST /api/trpc/status.deleteMaintenance`.
 
 ```bash
-aether-mailer status delete-maintenance --maintenanceId <value> [options]
+account status delete-maintenance --maintenanceId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -103,24 +103,24 @@ aether-mailer status delete-maintenance --maintenanceId <value> [options]
 | `--maintenanceId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status overview`
+### `account status overview`
 
 Calls `GET /api/trpc/status.overview`.
 
 ```bash
-aether-mailer status overview [options]
+account status overview [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status publish-incident`
+### `account status publish-incident`
 
 Calls `POST /api/trpc/status.publishIncident`.
 
 ```bash
-aether-mailer status publish-incident --incidentId <value> --published [options]
+account status publish-incident --incidentId <value> --published [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -130,12 +130,12 @@ aether-mailer status publish-incident --incidentId <value> --published [options]
 | `--visibility <value>` | string | No | `public`, `private` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status publish-maintenance`
+### `account status publish-maintenance`
 
 Calls `POST /api/trpc/status.publishMaintenance`.
 
 ```bash
-aether-mailer status publish-maintenance --maintenanceId <value> --published [options]
+account status publish-maintenance --maintenanceId <value> --published [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -145,12 +145,12 @@ aether-mailer status publish-maintenance --maintenanceId <value> --published [op
 | `--visibility <value>` | string | No | `public`, `private` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status set-incident-state`
+### `account status set-incident-state`
 
 Calls `POST /api/trpc/status.setIncidentState`.
 
 ```bash
-aether-mailer status set-incident-state --incidentId <value> --state <value> [options]
+account status set-incident-state --incidentId <value> --state <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -160,12 +160,12 @@ aether-mailer status set-incident-state --incidentId <value> --state <value> [op
 | `--message <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status set-maintenance-state`
+### `account status set-maintenance-state`
 
 Calls `POST /api/trpc/status.setMaintenanceState`.
 
 ```bash
-aether-mailer status set-maintenance-state --maintenanceId <value> --state <value> [options]
+account status set-maintenance-state --maintenanceId <value> --state <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -175,12 +175,12 @@ aether-mailer status set-maintenance-state --maintenanceId <value> --state <valu
 | `--message <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status timeline`
+### `account status timeline`
 
 Calls `GET /api/trpc/status.timeline`.
 
 ```bash
-aether-mailer status timeline --incidentId <value> [options]
+account status timeline --incidentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -188,12 +188,12 @@ aether-mailer status timeline --incidentId <value> [options]
 | `--incidentId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer status update-incident`
+### `account status update-incident`
 
 Calls `POST /api/trpc/status.updateIncident`.
 
 ```bash
-aether-mailer status update-incident --incidentId <value> [options]
+account status update-incident --incidentId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

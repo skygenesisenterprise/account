@@ -32,15 +32,15 @@ would otherwise have to reverse-engineer from the diff.
 ## API surface
 
 <!--
-Aether Meet's public interface is generated from the tRPC routers in
-`apps/aether-meet/server/api/routers/`. If you touched them, say what changed and
+Account's public interface is generated from the tRPC routers in
+`apps/account/server/api/routers/`. If you touched them, say what changed and
 confirm the generated artifacts were refreshed:
 
   pnpm generate:openapi        # regenerates openapi.json at the repository root
   # then refresh the copies consumed by:
-  #   packages/cli/openapi.json                        (pnpm --filter @aether-meet/cli build)
-  #   packages/sdk/openapi.json                       (pnpm --filter @aether-meet/sdk generate)
-  #   packages/mcp/src/generated/openapi.json         (pnpm --filter @aether-meet/mcp generate:all)
+  #   packages/cli/openapi.json                        (pnpm --filter @account/cli build)
+  #   packages/sdk/openapi.json                       (pnpm --filter @account/sdk generate)
+  #   packages/mcp/src/generated/openapi.json         (pnpm --filter @account/mcp generate:all)
   #   web/apps/docs/public/openapi.json               (API reference, web/apps/docs build:docs)
 
 Do not hand-edit generated files — packages/sdk/src, packages/cli/src/generated,
@@ -56,14 +56,14 @@ web/apps/docs/content/docs/api, and packages/mcp/src/generated are all produced.
 
 <!--
 New or updated tests, and what they cover. `pnpm test` runs the vitest suite in
-apps/aether-meet/__test__. Add a test even if the change looks UI-only when it
+apps/account/__test__. Add a test even if the change looks UI-only when it
 touches routing, services, or builders.
 -->
 
 ## Breaking changes and migration
 
 <!--
-What breaks for existing self-hosted instances and Aether Meet Cloud users, and what
+What breaks for existing self-hosted instances and Account Cloud users, and what
 they must do. Include new environment variables, renamed configuration keys, or
 database migrations. Write "None" if there are none.
 -->

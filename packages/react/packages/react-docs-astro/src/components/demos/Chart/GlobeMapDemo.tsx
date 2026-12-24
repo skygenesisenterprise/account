@@ -1,7 +1,7 @@
-import { GlobeMap, type GlobeMapMarker } from "@aether-meet/kumo";
+import { GlobeMap, type GlobeMapMarker } from "@account/kumo";
 import { useIsDarkMode } from "~/lib/use-is-dark-mode";
 
-const aether-meetAvailabilityLocations: GlobeMapMarker[] = [
+const accountAvailabilityLocations: GlobeMapMarker[] = [
   {
     name: "SFO",
     description: "San Francisco",
@@ -52,14 +52,14 @@ const aether-meetAvailabilityLocations: GlobeMapMarker[] = [
   { name: "SYD", description: "Sydney", latitude: -33.87, longitude: 151.21 },
 ];
 
-/** Illustrative AetherMeet network locations on a draggable SVG globe. */
+/** Illustrative Account network locations on a draggable SVG globe. */
 export function GlobeMapAvailabilityZonesDemo() {
   const isDarkMode = useIsDarkMode();
 
   return (
     <div className="mx-auto max-w-xl">
       <GlobeMap
-        markers={aether-meetAvailabilityLocations}
+        markers={accountAvailabilityLocations}
         landColor="var(--text-color-kumo-inactive)"
         landHatchSpacing={8}
         oceanColor="transparent"
@@ -67,7 +67,7 @@ export function GlobeMapAvailabilityZonesDemo() {
         markerColor="var(--color-kumo-brand)"
         markerRadius={8}
         autoRotate
-        aria-label="AetherMeet availability locations"
+        aria-label="Account availability locations"
         isDarkMode={isDarkMode}
       />
     </div>

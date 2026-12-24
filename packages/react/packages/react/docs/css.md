@@ -1,6 +1,6 @@
-# AetherMeet CSS Design System
+# Account CSS Design System
 
-`@aether-meet/react` ships its own design system: tokens, light/dark themes, a
+`@account/react` ships its own design system: tokens, light/dark themes, a
 compiled stylesheet, and scoped component styles. Components are built with
 Tailwind CSS v4 internally, but **consuming applications do not need Tailwind**.
 
@@ -37,7 +37,7 @@ References:
 
 ```tsx
 // app entry point (Next.js root layout, Vite main.tsx, etc.)
-import "@aether-meet/react/styles.css";
+import "@account/react/styles.css";
 ```
 
 That single import contains:
@@ -92,12 +92,12 @@ color tokens. Run `pnpm codegen:themes` after changing it.
 
 | Import                                       | Content                                       |
 | -------------------------------------------- | --------------------------------------------- |
-| `@aether-meet/react/styles.css`               | Everything (recommended, no Tailwind needed)  |
-| `@aether-meet/react/tokens.css`               | Tokens only, no component styles or utilities |
-| `@aether-meet/react/themes/light.css`         | Light-mode token values                       |
-| `@aether-meet/react/themes/dark.css`          | Dark-mode token values                        |
-| `@aether-meet/react/styles/tailwind`          | Raw Tailwind v4 entry (no preflight)          |
-| `@aether-meet/react/styles/standalone`        | Deprecated alias of `styles.css`              |
+| `@account/react/styles.css`               | Everything (recommended, no Tailwind needed)  |
+| `@account/react/tokens.css`               | Tokens only, no component styles or utilities |
+| `@account/react/themes/light.css`         | Light-mode token values                       |
+| `@account/react/themes/dark.css`          | Dark-mode token values                        |
+| `@account/react/styles/tailwind`          | Raw Tailwind v4 entry (no preflight)          |
+| `@account/react/styles/standalone`        | Deprecated alias of `styles.css`              |
 
 All files are present in `dist/styles/` in the published package.
 
@@ -119,7 +119,7 @@ The legacy `data-mode="dark"` attribute is still supported.
 
 ### Applying the application surface
 
-The library never resets `html` or `body`. To get the AetherMeet canvas,
+The library never resets `html` or `body`. To get the Account canvas,
 foreground color and typography, opt in with the root class:
 
 ```tsx
@@ -183,7 +183,7 @@ Sizing and motion:
 
 ```tsx
 // app/layout.tsx
-import "@aether-meet/react/styles.css";
+import "@account/react/styles.css";
 
 export default function RootLayout({
   children,
@@ -205,7 +205,7 @@ are styled by the same stylesheet, including dark mode.
 
 ```tsx
 // src/main.tsx
-import "@aether-meet/react/styles.css";
+import "@account/react/styles.css";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
@@ -219,8 +219,8 @@ tokens (to reuse `bg-aether-*` utilities in app code), import the raw entry
 before `tailwindcss`:
 
 ```css
-@source "../node_modules/@aether-meet/react/dist/**/*.{js,jsx,ts,tsx}";
-@import "@aether-meet/react/styles/tailwind";
+@source "../node_modules/@account/react/dist/**/*.{js,jsx,ts,tsx}";
+@import "@account/react/styles/tailwind";
 @import "tailwindcss";
 ```
 
@@ -236,8 +236,8 @@ This is optional. `styles.css` is enough for every component.
 | `text-kumo-subtle`              | `text-aether-subtle`                |
 | `[data-kumo-component]`         | `[data-aether-component]`           |
 | `data-mode="dark"`              | `data-aether-mode="dark"` (supported) |
-| `@aether-meet/kumo/styles`       | `@aether-meet/react/styles.css`     |
-| `@aether-meet/kumo/styles/standalone` | `@aether-meet/react/styles.css` |
+| `@account/kumo/styles`       | `@account/react/styles.css`     |
+| `@account/kumo/styles/standalone` | `@account/react/styles.css` |
 
 Compatibility is intentional and temporary:
 

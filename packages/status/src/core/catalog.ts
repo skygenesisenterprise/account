@@ -1,7 +1,7 @@
 /**
  * Status Core — default status catalog.
  *
- * The Aether Meet status page tracks the public Aether Meet offerings. The catalog is
+ * The Account status page tracks the public Account offerings. The catalog is
  * declarative and seeding is explicit (see `pnpm seed` / `make status-seed`),
  * idempotent and non-destructive: components are matched by name, so re-running
  * the seed after an upgrade never duplicates a component nor overwrites the
@@ -38,12 +38,12 @@ export interface StatusCatalog {
 	components: CatalogComponent[];
 }
 
-export const AETHER_MEET_STATUS_CATALOG: StatusCatalog = {
+export const ACCOUNT_STATUS_CATALOG: StatusCatalog = {
 	page: {
-		slug: "aether-meet",
-		name: "Aether Meet Status",
+		slug: "account",
+		name: "Account Status",
 		description:
-			"Real-time status and uptime history for the Aether Meet platform services.",
+			"Real-time status and uptime history for the Account platform services.",
 		// These are service-level components observed by monitoring, not probes
 		// reporting every few seconds: the two-minute engine default would flag
 		// them "no recent data" almost immediately. Fifteen minutes matches a
@@ -55,9 +55,9 @@ export const AETHER_MEET_STATUS_CATALOG: StatusCatalog = {
 	},
 	components: [
 		{
-			name: "Aether Meet Cloud",
+			name: "Account Cloud",
 			description:
-				"Managed Aether Meet platform: console, deployments and billing.",
+				"Managed Account platform: console, deployments and billing.",
 			category: "application",
 			groupName: "Platform",
 		},
@@ -70,7 +70,7 @@ export const AETHER_MEET_STATUS_CATALOG: StatusCatalog = {
 		{
 			name: "MCP Server",
 			description:
-				"Model Context Protocol server exposing Aether Meet tools to AI agents.",
+				"Model Context Protocol server exposing Account tools to AI agents.",
 			category: "api",
 			groupName: "Platform",
 		},

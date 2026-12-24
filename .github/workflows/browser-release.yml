@@ -1,6 +1,6 @@
 name: Browser Release
 
-# Packages the official Aether Meet browser extension and attaches the versioned
+# Packages the official Account browser extension and attaches the versioned
 # ZIP to a GitHub Release.
 #
 #   git tag v0.1.0-browser
@@ -43,7 +43,7 @@ env:
   NODE_VERSION: "24.4.0"
   PNPM_VERSION: "10.22.0"
   BROWSER_DIR: packages/browser
-  BROWSER_FILTER: "@aether-meet/browser"
+  BROWSER_FILTER: "@account/browser"
 
 jobs:
   release:
@@ -132,10 +132,10 @@ jobs:
           done
 
       - name: Build the SDK
-        # The extension imports @aether-meet/sdk, whose export map points at dist/:
+        # The extension imports @account/sdk, whose export map points at dist/:
         # with no compiled SDK the typecheck cannot even resolve the module, so
         # this has to run before anything that reads the extension's source.
-        run: pnpm --filter "@aether-meet/sdk" run build
+        run: pnpm --filter "@account/sdk" run build
 
       - name: Verify the extension
         id: verify
@@ -163,13 +163,13 @@ jobs:
           # `package` is the same script a maintainer runs locally, so CI and
           # a hand-built ZIP cannot drift apart. It rebuilds `dist/`, checks
           # the manifest version, scans `dist/` for secret-shaped strings, and
-          # produces `aether-meet-browser-<version>.zip` (zip binary or python3
+          # produces `account-browser-<version>.zip` (zip binary or python3
           # fallback — both exist on ubuntu-latest).
           pnpm --filter "$BROWSER_FILTER" run package
 
-          zip="$(find "$BROWSER_DIR" -maxdepth 1 -name 'aether-meet-browser-*.zip' -print -quit)"
+          zip="$(find "$BROWSER_DIR" -maxdepth 1 -name 'account-browser-*.zip' -print -quit)"
           if [[ -z "$zip" ]]; then
-            echo "::error::No aether-meet-browser-*.zip was produced in $BROWSER_DIR"
+            echo "::error::No account-browser-*.zip was produced in $BROWSER_DIR"
             exit 1
           fi
 
@@ -183,7 +183,7 @@ jobs:
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: aether-meet-browser-${{ steps.release.outputs.version }}
+          name: account-browser-${{ steps.release.outputs.version }}
           path: ${{ steps.package.outputs.zip }}
           if-no-files-found: error
           retention-days: 90
@@ -193,14 +193,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Aether Meet Browser ${{ steps.release.outputs.version }}
+          name: Account Browser ${{ steps.release.outputs.version }}
           generate_release_notes: true
           # Only the platform release is the server update/release latest.
           make_latest: false
           fail_on_unmatched_files: true
           files: ${{ steps.package.outputs.zip }}
           body: |
-            ## Aether Meet Browser
+            ## Account Browser
 
             Version `${{ steps.release.outputs.version }}` as a reviewable ZIP
             (no store upload — signing, accounts, and store review are not
@@ -209,8 +209,8 @@ jobs:
             Install it unpacked in Chromium (Chrome / Edge / Brave 114+):
 
             ```bash
-            unzip aether-meet-browser-${{ steps.release.outputs.version }}.zip -d aether-meet-browser
-            # chrome://extensions → Developer mode → Load unpacked → aether-meet-browser/
+            unzip account-browser-${{ steps.release.outputs.version }}.zip -d account-browser
+            # chrome://extensions → Developer mode → Load unpacked → account-browser/
             ```
 
             The ZIP attached below is the exact artifact that was verified
@@ -235,7 +235,7 @@ jobs:
           }
 
           {
-            echo "### Aether Meet Browser ${VERSION:-unresolved}"
+            echo "### Account Browser ${VERSION:-unresolved}"
             echo
             echo "| Step | Result |"
             echo "| --- | --- |"

@@ -1,27 +1,27 @@
 ---
 title: "AI"
-description: "AI providers and models, plus log analysis and configuration suggestions. Generated from the `aether-mailer` command surface."
+description: "AI providers and models, plus log analysis and configuration suggestions. Generated from the `account` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 AI providers and models, plus log analysis and configuration suggestions.
 
-`aether-mailer ai` exposes **14 commands**. They map one-to-one onto the `ai.*` API operations, so anything reachable from the dashboard is reachable from here.
+`account ai` exposes **14 commands**. They map one-to-one onto the `ai.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `aether-mailer ai --help` to list these commands in your terminal, or
-	`aether-mailer ai <command> --help` for a single command.
+	Run `account ai --help` to list these commands in your terminal, or
+	`account ai <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `aether-mailer ai analyze-logs`
+### `account ai analyze-logs`
 
 Calls `POST /api/trpc/ai.analyzeLogs`.
 
 ```bash
-aether-mailer ai analyze-logs --aiId <value> --logs <value> --context <value> [options]
+account ai analyze-logs --aiId <value> --logs <value> --context <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -31,12 +31,12 @@ aether-mailer ai analyze-logs --aiId <value> --logs <value> --context <value> [o
 | `--context <value>` | string | Yes | `build`, `runtime` |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai create`
+### `account ai create`
 
 Calls `POST /api/trpc/ai.create`.
 
 ```bash
-aether-mailer ai create --name <value> --apiUrl <value> --apiKey <value> --model <value> --isEnabled [options]
+account ai create --name <value> --apiUrl <value> --apiKey <value> --model <value> --isEnabled [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -48,12 +48,12 @@ aether-mailer ai create --name <value> --apiUrl <value> --apiKey <value> --model
 | `--isEnabled [boolean]` | boolean | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai delete`
+### `account ai delete`
 
 Calls `POST /api/trpc/ai.delete`.
 
 ```bash
-aether-mailer ai delete --aiId <value> [options]
+account ai delete --aiId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -61,12 +61,12 @@ aether-mailer ai delete --aiId <value> [options]
 | `--aiId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai deploy`
+### `account ai deploy`
 
 Calls `POST /api/trpc/ai.deploy`.
 
 ```bash
-aether-mailer ai deploy --environmentId <value> --id <value> --dockerCompose <value> --envVariables <value> --name <value> --description <value> [options]
+account ai deploy --environmentId <value> --id <value> --dockerCompose <value> --envVariables <value> --name <value> --description <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -82,12 +82,12 @@ aether-mailer ai deploy --environmentId <value> --id <value> --dockerCompose <va
 | `--configFiles <json>` | array | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai get`
+### `account ai get`
 
 Calls `GET /api/trpc/ai.get`.
 
 ```bash
-aether-mailer ai get --aiId <value> [options]
+account ai get --aiId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -95,48 +95,48 @@ aether-mailer ai get --aiId <value> [options]
 | `--aiId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai get-all`
+### `account ai get-all`
 
 Calls `GET /api/trpc/ai.getAll`.
 
 ```bash
-aether-mailer ai get-all [options]
+account ai get-all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai get-custom-providers`
+### `account ai get-custom-providers`
 
 Calls `GET /api/trpc/ai.getCustomProviders`.
 
 ```bash
-aether-mailer ai get-custom-providers [options]
+account ai get-custom-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai get-enabled-providers`
+### `account ai get-enabled-providers`
 
 Calls `GET /api/trpc/ai.getEnabledProviders`.
 
 ```bash
-aether-mailer ai get-enabled-providers [options]
+account ai get-enabled-providers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai get-models`
+### `account ai get-models`
 
 Calls `GET /api/trpc/ai.getModels`.
 
 ```bash
-aether-mailer ai get-models [options]
+account ai get-models [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -146,12 +146,12 @@ aether-mailer ai get-models [options]
 | `--aiId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai one`
+### `account ai one`
 
 Calls `GET /api/trpc/ai.one`.
 
 ```bash
-aether-mailer ai one --aiId <value> [options]
+account ai one --aiId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -159,12 +159,12 @@ aether-mailer ai one --aiId <value> [options]
 | `--aiId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai save-custom-providers`
+### `account ai save-custom-providers`
 
 Calls `POST /api/trpc/ai.saveCustomProviders`.
 
 ```bash
-aether-mailer ai save-custom-providers --providers <json> [options]
+account ai save-custom-providers --providers <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -172,12 +172,12 @@ aether-mailer ai save-custom-providers --providers <json> [options]
 | `--providers <json>` | array | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai suggest`
+### `account ai suggest`
 
 Calls `POST /api/trpc/ai.suggest`.
 
 ```bash
-aether-mailer ai suggest --aiId <value> --input <value> [options]
+account ai suggest --aiId <value> --input <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -187,12 +187,12 @@ aether-mailer ai suggest --aiId <value> --input <value> [options]
 | `--serverId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai test-connection`
+### `account ai test-connection`
 
 Calls `POST /api/trpc/ai.testConnection`.
 
 ```bash
-aether-mailer ai test-connection --model <value> [options]
+account ai test-connection --model <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -203,12 +203,12 @@ aether-mailer ai test-connection --model <value> [options]
 | `--model <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `aether-mailer ai update`
+### `account ai update`
 
 Calls `POST /api/trpc/ai.update`.
 
 ```bash
-aether-mailer ai update --aiId <value> [options]
+account ai update --aiId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |

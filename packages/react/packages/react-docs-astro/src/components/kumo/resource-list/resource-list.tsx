@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@aether-meet/kumo";
+import { cn } from "@account/kumo";
 
 export interface ResourceListPageProps {
   title?: string;

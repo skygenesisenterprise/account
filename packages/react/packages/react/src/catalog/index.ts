@@ -17,7 +17,7 @@
  *   initCatalog,
  *   evaluateVisibility,
  *   resolveProps,
- * } from '@aether-meet/kumo/catalog';
+ * } from '@account/kumo/catalog';
  *
  * // Create catalog with actions
  * const catalog = createKumoCatalog({

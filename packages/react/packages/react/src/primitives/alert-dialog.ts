@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { AlertDialog } from '@aether-meet/kumo/primitives/alert-dialog';
+ * import { AlertDialog } from '@account/kumo/primitives/alert-dialog';
  * ```
  */
 

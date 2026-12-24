@@ -219,8 +219,8 @@ function executeCommand(
   // Parse kumo command
   let commandIndex = 1;
   if (baseCommand === "npx") {
-    // Skip "@aether-meet/kumo" part
-    if (parts[1] === "@aether-meet/kumo") {
+    // Skip "@account/kumo" part
+    if (parts[1] === "@account/kumo") {
       commandIndex = 2;
     } else {
       return {
@@ -466,11 +466,11 @@ function executeCommand(
       if (block.dependencies && block.dependencies.length > 0) {
         output.push("This block depends on the following Kumo components:");
         for (const dep of block.dependencies) {
-          output.push(`  - ${dep} (from @aether-meet/kumo)`);
+          output.push(`  - ${dep} (from @account/kumo)`);
         }
         output.push("");
-        output.push("Make sure @aether-meet/kumo is installed in your project:");
-        output.push("  pnpm add @aether-meet/kumo");
+        output.push("Make sure @account/kumo is installed in your project:");
+        output.push("  pnpm add @account/kumo");
         output.push("");
       }
 

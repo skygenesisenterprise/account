@@ -6,7 +6,7 @@
  *
  * @example
  * ```tsx
- * import { ScrollArea } from '@aether-meet/kumo/primitives/scroll-area';
+ * import { ScrollArea } from '@account/kumo/primitives/scroll-area';
  * ```
  */
 

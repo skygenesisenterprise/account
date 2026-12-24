@@ -18,13 +18,13 @@ import {
 	stopService,
 	stopServiceRemote,
 	updateLibsqlById,
-} from "@aether-mailer/server";
+} from "@account/server";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
-} from "@aether-mailer/server/services/permission";
-import { assertServiceMoveAllowed } from "@aether-mailer/server/services/service-move";
+} from "@account/server/services/permission";
+import { assertServiceMoveAllowed } from "@account/server/services/service-move";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";

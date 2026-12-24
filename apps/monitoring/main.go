@@ -9,11 +9,11 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/joho/godotenv"
-	"github.com/skygenesisenterprise/aether-mailer/apps/monitoring/config"
-	"github.com/skygenesisenterprise/aether-mailer/apps/monitoring/containers"
-	"github.com/skygenesisenterprise/aether-mailer/apps/monitoring/database"
-	"github.com/skygenesisenterprise/aether-mailer/apps/monitoring/middleware"
-	"github.com/skygenesisenterprise/aether-mailer/apps/monitoring/monitoring"
+	"github.com/skygenesisenterprise/account/apps/monitoring/config"
+	"github.com/skygenesisenterprise/account/apps/monitoring/containers"
+	"github.com/skygenesisenterprise/account/apps/monitoring/database"
+	"github.com/skygenesisenterprise/account/apps/monitoring/middleware"
+	"github.com/skygenesisenterprise/account/apps/monitoring/monitoring"
 )
 
 func main() {

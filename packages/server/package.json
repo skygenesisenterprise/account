@@ -1,9 +1,9 @@
 {
-  "name": "@aether-meet/server",
+  "name": "@account/server",
   "version": "1.0.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/skygenesisenterprise/aether-meet.git",
+    "url": "https://github.com/skygenesisenterprise/account.git",
     "directory": "packages/server"
   },
   "main": "./dist/index.js",

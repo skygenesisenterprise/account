@@ -11,9 +11,9 @@ const repositoryRoot = path.resolve(
 );
 const npmjsRegistry = "https://registry.npmjs.org/";
 const packages = [
-  { name: "@aether-meet/cli", directory: "packages/cli" },
-  { name: "@aether-meet/sdk", directory: "packages/sdk" },
-  { name: "@aether-meet/trpc-openapi", directory: "packages/trpc-openapi" },
+  { name: "@account/cli", directory: "packages/cli" },
+  { name: "@account/sdk", directory: "packages/sdk" },
+  { name: "@account/trpc-openapi", directory: "packages/trpc-openapi" },
 ];
 
 function run(command, args, options = {}) {
@@ -158,7 +158,7 @@ async function main() {
   }
 
   const tempDirectory = await mkdtemp(
-    path.join(os.tmpdir(), "aether-meet-node-release-"),
+    path.join(os.tmpdir(), "account-node-release-"),
   );
   const npmConfig = path.join(tempDirectory, "npmrc");
   const completedPackages = [];

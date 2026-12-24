@@ -9,7 +9,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": resolve(__dirname, "src"),
-      "@aether-meet/kumo": resolve(__dirname, "src/index.ts"),
+      "@account/kumo": resolve(__dirname, "src/index.ts"),
     },
   },
   test: {
@@ -25,7 +25,7 @@ export default defineConfig({
         resolve: {
           alias: {
             "@": resolve(__dirname, "src"),
-            "@aether-meet/kumo": resolve(__dirname, "src/index.ts"),
+            "@account/kumo": resolve(__dirname, "src/index.ts"),
           },
         },
         test: {

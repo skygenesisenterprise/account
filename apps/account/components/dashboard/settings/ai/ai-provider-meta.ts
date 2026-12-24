@@ -11,7 +11,7 @@ import {
 	getCapabilityWarnings,
 	getModelCapabilities,
 	resolveAiProviderId,
-} from "@aether-mailer/server/utils/ai/contracts";
+} from "@account/server/utils/ai/contracts";
 import {
 	aiProviderIconKey,
 	aiProviderIcons,

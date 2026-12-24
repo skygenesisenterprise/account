@@ -26,7 +26,7 @@ const mockMemberData = (role: string) => ({
 let memberToReturn = mockMemberData("deployer");
 let rolesToReturn: { permission: string }[] = [];
 
-vi.mock("@aether-mailer/server/db", () => ({
+vi.mock("@account/server/db", () => ({
 	db: {
 		query: {
 			member: {
@@ -42,7 +42,7 @@ vi.mock("@aether-mailer/server/db", () => ({
 }));
 
 const { checkPermission, resolvePermissions } = await import(
-	"@aether-mailer/server/services/permission"
+	"@account/server/services/permission"
 );
 
 const ctx = {

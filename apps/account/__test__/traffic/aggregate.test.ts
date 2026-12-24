@@ -10,13 +10,13 @@ import {
 	latencyBucketIndex,
 	mergeHistograms,
 	percentileFromHistogram,
-} from "@aether-mailer/server/utils/traffic/aggregate";
-import type { TrafficHttpEvent } from "@aether-mailer/server/utils/traffic/parse";
+} from "@account/server/utils/traffic/aggregate";
+import type { TrafficHttpEvent } from "@account/server/utils/traffic/parse";
 import { describe, expect, it } from "vitest";
 
 const event = (overrides: Partial<TrafficHttpEvent> = {}): TrafficHttpEvent => ({
 	timestamp: new Date("2026-10-12T09:04:05.000Z"),
-	host: "aether-mailer.com",
+	host: "account.com",
 	route: "/pricing",
 	method: "GET",
 	status: 200,

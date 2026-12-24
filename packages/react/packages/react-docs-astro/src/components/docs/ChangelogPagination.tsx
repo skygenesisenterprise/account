@@ -1,4 +1,4 @@
-import { Pagination } from "@aether-meet/kumo";
+import { Pagination } from "@account/kumo";
 
 interface ChangelogPaginationProps {
   page: number;

@@ -1,11 +1,11 @@
-import { db } from "@aether-meet/server/db";
+import { db } from "@account/server/db";
 import {
 	account,
 	apikey,
 	invitation,
 	member,
 	user,
-} from "@aether-meet/server/db/schema";
+} from "@account/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import * as bcrypt from "bcrypt";
 import { and, eq } from "drizzle-orm";

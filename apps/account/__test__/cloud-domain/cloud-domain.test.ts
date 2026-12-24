@@ -7,11 +7,11 @@ const appMocks = vi.hoisted(() => ({
 	removeDomain: vi.fn(),
 }));
 
-vi.mock("@aether-mailer/server/services/application", () => ({
+vi.mock("@account/server/services/application", () => ({
 	findApplicationById: appMocks.findApplicationById,
 }));
 
-vi.mock("@aether-mailer/server/utils/traefik/domain", () => ({
+vi.mock("@account/server/utils/traefik/domain", () => ({
 	manageDomain: appMocks.manageDomain,
 	removeDomain: appMocks.removeDomain,
 }));
@@ -36,7 +36,7 @@ const mocks = vi.hoisted(() => {
 	return { db, findFirst, insert, insertReturning, update, updateReturning };
 });
 
-vi.mock("@aether-mailer/server/db", () => ({
+vi.mock("@account/server/db", () => ({
 	db: mocks.db,
 	dbUrl: "postgres://mock:mock@localhost:5432/mock",
 }));
@@ -50,11 +50,11 @@ import {
 	releaseCloudDomain,
 	toCloudDomainLabel,
 	toCloudDomainView,
-} from "@aether-mailer/server/services/cloud-domain";
+} from "@account/server/services/cloud-domain";
 
 const reserved = {
 	cloudDomainId: "cloud-1",
-	hostname: "my-app.aether-mailer.app",
+	hostname: "my-app.account.app",
 	label: "my-app",
 	organizationId: "org-1",
 	projectId: "project-1",
@@ -93,27 +93,27 @@ describe("toCloudDomainLabel", () => {
 
 describe("cloudHostnameCandidates", () => {
 	it("is deterministic and collision-suffixed", () => {
-		expect(cloudHostnameCandidates("My App", "aether-mailer.app", 3)).toEqual([
-			"my-app.aether-mailer.app",
-			"my-app-2.aether-mailer.app",
-			"my-app-3.aether-mailer.app",
+		expect(cloudHostnameCandidates("My App", "account.app", 3)).toEqual([
+			"my-app.account.app",
+			"my-app-2.account.app",
+			"my-app-3.account.app",
 		]);
 	});
 
 	it("never produces duplicates", () => {
-		const candidates = cloudHostnameCandidates("Shop", "aether-mailer.app", 20);
+		const candidates = cloudHostnameCandidates("Shop", "account.app", 20);
 		expect(new Set(candidates).size).toBe(candidates.length);
 	});
 });
 
 describe("getCloudDomainBase / normalizeCloudDomainBase", () => {
 	it("normalizes a valid wildcard zone", () => {
-		expect(normalizeCloudDomainBase(".aether-mailer.App.")).toBe("aether-mailer.app");
+		expect(normalizeCloudDomainBase(".account.App.")).toBe("account.app");
 	});
 
 	it("rejects invalid zones", () => {
-		expect(normalizeCloudDomainBase("aether-mailer")).toBeNull();
-		expect(normalizeCloudDomainBase("*.aether-mailer.app")).toBeNull();
+		expect(normalizeCloudDomainBase("account")).toBeNull();
+		expect(normalizeCloudDomainBase("*.account.app")).toBeNull();
 		expect(normalizeCloudDomainBase("")).toBeNull();
 	});
 
@@ -121,15 +121,15 @@ describe("getCloudDomainBase / normalizeCloudDomainBase", () => {
 		expect(getCloudDomainBase({}, false)).toBeNull();
 	});
 
-	it("defaults to aether-mailer.app on managed cloud and honors the override", () => {
-		expect(getCloudDomainBase({}, true)).toBe("aether-mailer.app");
+	it("defaults to account.app on managed cloud and honors the override", () => {
+		expect(getCloudDomainBase({}, true)).toBe("account.app");
 		expect(
-			getCloudDomainBase({ AETHER_MAILER_CLOUD_DOMAIN: "apps.example.com" }, true),
+			getCloudDomainBase({ ACCOUNT_CLOUD_DOMAIN: "apps.example.com" }, true),
 		).toBe("apps.example.com");
 	});
 
 	it("can be disabled explicitly on managed cloud", () => {
-		expect(getCloudDomainBase({ AETHER_MAILER_CLOUD_DOMAIN: "" }, true)).toBeNull();
+		expect(getCloudDomainBase({ ACCOUNT_CLOUD_DOMAIN: "" }, true)).toBeNull();
 	});
 });
 
@@ -141,7 +141,7 @@ describe("allocateCloudDomain", () => {
 		environmentId: "env-1",
 		appName: "My App",
 		port: 8080,
-		base: "aether-mailer.app",
+		base: "account.app",
 	};
 
 	it("returns the existing reservation without inserting a second one", async () => {
@@ -155,7 +155,7 @@ describe("allocateCloudDomain", () => {
 		const second = {
 			...reserved,
 			cloudDomainId: "cloud-2",
-			hostname: "my-app-2.aether-mailer.app",
+			hostname: "my-app-2.account.app",
 		};
 		mocks.insertReturning
 			.mockResolvedValueOnce([])
@@ -166,7 +166,7 @@ describe("allocateCloudDomain", () => {
 	});
 
 	it("returns the hostname reserved by a concurrent deploy of the same app", async () => {
-		const raced = { ...reserved, hostname: "my-app-3.aether-mailer.app" };
+		const raced = { ...reserved, hostname: "my-app-3.account.app" };
 		mocks.insertReturning.mockResolvedValueOnce([]);
 		mocks.findFirst
 			.mockResolvedValueOnce(undefined) // initial check
@@ -179,7 +179,7 @@ describe("allocateCloudDomain", () => {
 		mocks.insertReturning.mockResolvedValue([]);
 
 		await expect(
-			allocateCloudDomain({ ...input, base: "aether-mailer.app" }),
+			allocateCloudDomain({ ...input, base: "account.app" }),
 		).rejects.toMatchObject({ code: "CONFLICT" } satisfies Partial<TRPCError>);
 		expect(mocks.insertReturning).toHaveBeenCalledTimes(20);
 	});
@@ -195,8 +195,8 @@ describe("allocateCloudDomain", () => {
 describe("toCloudDomainView", () => {
 	it("exposes an HTTPS URL and the provisioning status", () => {
 		expect(toCloudDomainView(reserved)).toMatchObject({
-			hostname: "my-app.aether-mailer.app",
-			url: "https://my-app.aether-mailer.app",
+			hostname: "my-app.account.app",
+			url: "https://my-app.account.app",
 			status: "pending",
 			port: 3000,
 		});
@@ -235,7 +235,7 @@ describe("releaseCloudDomain", () => {
 		const released = await releaseCloudDomain("app-1");
 
 		expect(released?.status).toBe("released");
-		expect(released?.hostname).toBe("my-app.aether-mailer.app");
+		expect(released?.hostname).toBe("my-app.account.app");
 		expect(mocks.update).toHaveBeenCalledTimes(1);
 	});
 

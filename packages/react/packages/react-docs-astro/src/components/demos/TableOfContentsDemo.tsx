@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TableOfContents, useTableOfContentsActiveId } from "@aether-meet/kumo";
+import { TableOfContents, useTableOfContentsActiveId } from "@account/kumo";
 
 const headings = [
   { text: "Introduction" },

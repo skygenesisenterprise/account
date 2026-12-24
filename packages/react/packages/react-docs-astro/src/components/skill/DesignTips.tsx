@@ -1,5 +1,5 @@
-import { ShikiProvider } from "@aether-meet/kumo/code";
-import { Text } from "@aether-meet/kumo";
+import { ShikiProvider } from "@account/kumo/code";
+import { Text } from "@account/kumo";
 import { isValidElement } from "react";
 import { CodeExample, designTips } from "./design-tips";
 import { DesignTip } from "./DesignTip";

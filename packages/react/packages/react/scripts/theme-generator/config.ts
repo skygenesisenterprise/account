@@ -1,5 +1,5 @@
 /**
- * AetherMeet Theme Configuration
+ * Account Theme Configuration
  *
  * Single source of truth for all semantic color tokens and typography.
  * This config is used to generate:
