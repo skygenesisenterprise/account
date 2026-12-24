@@ -1,7 +1,7 @@
 import {
 	getConfiguredProduct,
 	getPublicWhitelabelingConfig,
-} from "@aether-meet/server";
+} from "@account/server";
 import NextDocument, {
 	type DocumentContext,
 	type DocumentInitialProps,

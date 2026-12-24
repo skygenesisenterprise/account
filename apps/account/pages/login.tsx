@@ -17,14 +17,14 @@ import {
 	Link as KumoLink,
 	LayerCard,
 	Text,
-} from "@aether-meet/react";
+} from "@account/react";
 import {
 	getWebServerSettings,
 	IS_CLOUD,
 	isAdminPresent,
-} from "@aether-meet/server";
-import { validateRequest } from "@aether-meet/server/lib/auth";
-import { readOnboardingStatus } from "@aether-meet/server/services/onboarding";
+} from "@account/server";
+import { validateRequest } from "@account/server/lib/auth";
+import { readOnboardingStatus } from "@account/server/services/onboarding";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";

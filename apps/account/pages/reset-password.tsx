@@ -1,4 +1,4 @@
-import { IS_CLOUD } from "@aether-meet/server";
+import { IS_CLOUD } from "@account/server";
 import { standardSchemaResolver as zodResolver } from "@hookform/resolvers/standard-schema";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";

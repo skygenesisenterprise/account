@@ -4,8 +4,8 @@ import {
 	WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { startAuthentication } from "@simplewebauthn/browser";
-import { Banner, Button, Field, Input, Text } from "@aether-meet/react";
-import { validateRequest } from "@aether-meet/server/lib/auth";
+import { Banner, Button, Field, Input, Text } from "@account/react";
+import { validateRequest } from "@account/server/lib/auth";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";

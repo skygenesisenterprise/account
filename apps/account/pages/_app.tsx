@@ -1,4 +1,4 @@
-import "@aether-meet/react/styles.css";
+import "@account/react/styles.css";
 import "@/styles/globals.css";
 
 import type { NextPage } from "next";

@@ -14,10 +14,10 @@ import {
 	Input,
 	Link as KumoLink,
 	Text,
-} from "@aether-meet/react";
-import { IS_CLOUD, isAdminPresent } from "@aether-meet/server";
-import { validateRequest } from "@aether-meet/server/lib/auth";
-import { readOnboardingStatus } from "@aether-meet/server/services/onboarding";
+} from "@account/react";
+import { IS_CLOUD, isAdminPresent } from "@account/server";
+import { validateRequest } from "@account/server/lib/auth";
+import { readOnboardingStatus } from "@account/server/services/onboarding";
 import type { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
