@@ -163,11 +163,11 @@ export const S3CompatibleIcon = ({ className }: Props) => (
 
 /**
  * First-party Account Internal Storage. Uses the Account brand mark published
- * in `public/account.png`.
+ * in `public/enterprise-favicon.png`.
  */
 export const AccountInternalIcon = ({ className }: Props) => (
 	<Image
-		src="/account.png"
+		src="/enterprise-favicon.png"
 		alt=""
 		aria-hidden="true"
 		width={1254}

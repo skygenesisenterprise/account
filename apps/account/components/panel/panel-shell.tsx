@@ -1,17 +1,11 @@
 "use client";
 
-import {
-	CaretRightIcon,
-	CaretUpDownIcon,
-	MagnifyingGlassIcon,
-	SignOutIcon,
-} from "@phosphor-icons/react";
-import { Button, DropdownMenu, LinkProvider, Sidebar } from "@account/react";
+import { CaretRightIcon } from "@phosphor-icons/react";
+import { LinkProvider, Sidebar } from "@account/react";
 import NextLink from "next/link";
 import { useRouter } from "next/router";
-import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, useEffect, useMemo, useState } from "react";
 import type { AccountUser } from "@/lib/account-page";
-import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import {
 	accountPath,
@@ -22,7 +16,7 @@ import {
 	resolveRecentNavigationPage,
 } from "./navigation";
 import { PanelHeader } from "./panel-header";
-import { clearRecentPages, useRecentPages } from "./recent-pages";
+import { useRecentPages } from "./recent-pages";
 
 /** Bridges the design system's links to the Next.js router. */
 const PanelLink = forwardRef<
@@ -36,9 +30,9 @@ PanelLink.displayName = "PanelLink";
 const SUBMENU_CLASS =
 	"ml-4 border-l border-aether-line pl-4 [&>li[aria-hidden]]:hidden";
 const SIDEBAR_ITEM_TEXT_CLASS =
-	"text-sm font-normal text-[#3F3F46] data-[active=true]:text-[#18181B]";
+	"text-[13px] font-medium text-aether-default group-data-[active=true]/menu-button:font-semibold group-data-[active=true]/menu-button:text-aether-strong data-[active=true]:font-semibold data-[active=true]:text-aether-strong";
 const SIDEBAR_SECTION_TEXT_CLASS =
-	"[&>div>div]:text-xs [&>div>div]:font-medium [&>div>div]:text-[#71717A]";
+	"[&>div>div]:text-xs [&>div>div]:font-medium [&>div>div]:text-aether-subtle";
 
 const PANEL_FOOTER_LINKS = [
 	"Help",
@@ -63,14 +57,6 @@ function PanelFooter() {
 	);
 }
 
-function initials(name: string, email: string): string {
-	const source = name.trim() || email;
-	const parts = source.split(/\s+/).filter(Boolean);
-	if (parts.length >= 2) {
-		return `${parts[0]?.[0] ?? ""}${parts[1]?.[0] ?? ""}`.toUpperCase();
-	}
-	return source.slice(0, 2).toUpperCase();
-}
 
 function NavigationRow({
 	item,
@@ -208,8 +194,6 @@ export function PanelShell({
 	fullWidthContent?: boolean;
 }) {
 	const router = useRouter();
-	const [query, setQuery] = useState("");
-	const searchRef = useRef<HTMLInputElement>(null);
 	const pathname = router.asPath.split(/[?#]/)[0] ?? router.asPath;
 
 	const navigation = useMemo(() => createNavigation(), []);
@@ -225,156 +209,25 @@ export function PanelShell({
 		currentRecentPage?.section,
 	]);
 
-	const sections = useMemo(() => {
-		const needle = query.trim().toLowerCase();
-		if (!needle) return navigation.sections;
-		return navigation.sections
-			.map((section) => ({
-				...section,
-				items: section.items
-					.map((item) => {
-						if (item.label.toLowerCase().includes(needle)) return item;
-						const children = item.children?.filter((child) =>
-							child.label.toLowerCase().includes(needle),
-						);
-						return children && children.length > 0
-							? { ...item, children }
-							: null;
-					})
-					.filter((item): item is PanelNavigationItem => item !== null),
-			}))
-			.filter((section) => section.items.length > 0);
-	}, [navigation.sections, query]);
-
-	// Ctrl/⌘ K focuses the quick search.
-	useEffect(() => {
-		const onKeyDown = (event: KeyboardEvent) => {
-			if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k")
-				return;
-			event.preventDefault();
-			searchRef.current?.focus();
-		};
-		window.addEventListener("keydown", onKeyDown);
-		return () => window.removeEventListener("keydown", onKeyDown);
-	}, []);
-
-	const signOut = async () => {
-		try {
-			await authClient.signOut();
-		} finally {
-			clearRecentPages(user.email);
-			window.location.assign("/login");
-		}
-	};
 
 	return (
 		<LinkProvider component={PanelLink}>
-			<Sidebar.Provider
-				defaultOpen
-				collapsible="icon"
-				className="h-svh overflow-hidden"
-			>
-				<Sidebar
-					aria-label={`Navigation for ${title}`}
-					className="sticky top-0 h-svh! self-start"
+			<div className="flex h-svh flex-col overflow-hidden">
+				<div className="relative z-30 shrink-0">
+					<PanelHeader user={user} />
+				</div>
+				<Sidebar.Provider
+					defaultOpen
+					collapsible="icon"
+					className="min-h-0! flex-1 overflow-hidden"
+					style={{ "--sidebar-bg": "transparent" } as React.CSSProperties}
 				>
-					<Sidebar.Header className="h-[58px] shrink-0 justify-center border-b border-aether-line group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:px-0">
-						<DropdownMenu>
-							<DropdownMenu.Trigger>
-								<Button
-									variant="ghost"
-									aria-label={`Account menu (${user.name})`}
-									className="min-h-9 w-full min-w-0 justify-start gap-2 px-1.5 py-1.5 text-sm font-normal group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:px-0"
-								>
-									{user.image ? (
-										// eslint-disable-next-line @next/next/no-img-element
-										<img
-											src={user.image}
-											alt=""
-											className="size-6 shrink-0 rounded-full object-cover"
-										/>
-									) : (
-										<span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-aether-tint text-[10px] font-medium">
-											{initials(user.name, user.email)}
-										</span>
-									)}
-									<span
-										title={user.name}
-										className="min-w-0 flex-1 overflow-hidden text-left text-sm leading-tight font-normal whitespace-nowrap group-data-[state=collapsed]/sidebar:hidden"
-									>
-										{user.name}
-									</span>
-									<CaretUpDownIcon
-										aria-hidden
-										className="size-3.5 shrink-0 text-aether-subtle group-data-[state=collapsed]/sidebar:hidden"
-									/>
-								</Button>
-							</DropdownMenu.Trigger>
-							<DropdownMenu.Content
-								align="start"
-								sideOffset={6}
-								className="w-64 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-							>
-								<DropdownMenu.Group>
-									<DropdownMenu.Label className="text-[11px] font-semibold tracking-wider text-aether-subtle uppercase">
-										Personal account
-									</DropdownMenu.Label>
-									<DropdownMenu.Item disabled>
-										<span className="min-w-0 flex-1 truncate">
-											{user.email}
-										</span>
-									</DropdownMenu.Item>
-								</DropdownMenu.Group>
-								<DropdownMenu.Separator />
-								<DropdownMenu.Item
-									onClick={() => void router.push(accountPath("home"))}
-								>
-									Account home
-								</DropdownMenu.Item>
-								<DropdownMenu.Item
-									onClick={() =>
-										void router.push(accountPath("profile/personal-information"))
-									}
-								>
-									Personal information
-								</DropdownMenu.Item>
-								<DropdownMenu.Item
-									onClick={() => void router.push(accountPath("settings/general"))}
-								>
-									Settings
-								</DropdownMenu.Item>
-								<DropdownMenu.Separator />
-								<DropdownMenu.Item variant="danger" onClick={signOut}>
-									<SignOutIcon aria-hidden className="size-4" />
-									Sign out
-								</DropdownMenu.Item>
-							</DropdownMenu.Content>
-						</DropdownMenu>
-					</Sidebar.Header>
-
+					<Sidebar
+						aria-label={`Navigation for ${title}`}
+						className="h-full! self-stretch border-0!"
+					>
 					<Sidebar.Content>
-						<div className="px-1 pb-2">
-							<div className="flex items-center gap-2 rounded-lg border border-aether-line bg-aether-base px-2.5 py-1.5 focus-within:ring-2 focus-within:ring-aether-brand focus-within:ring-inset">
-								<MagnifyingGlassIcon
-									aria-hidden
-									className="size-3.5 shrink-0 text-aether-subtle"
-								/>
-								<input
-									ref={searchRef}
-									type="search"
-									value={query}
-									onChange={(event) => setQuery(event.target.value)}
-									placeholder="Quick Search"
-									aria-label="Search Navigation"
-									className="min-w-0 flex-1 bg-transparent text-sm text-aether-default outline-none placeholder:text-aether-subtle"
-								/>
-								<kbd className="shrink-0 rounded border border-aether-line px-1 text-xs text-[#71717A] group-data-[state=collapsed]/sidebar:hidden">
-									Ctrl K
-								</kbd>
-							</div>
-						</div>
-
-						{sections.map((section) => (
+						{navigation.sections.map((section) => (
 							<Sidebar.Group key={section.id}>
 								{section.label && (
 									<Sidebar.GroupLabel className={SIDEBAR_SECTION_TEXT_CLASS}>
@@ -393,7 +246,7 @@ export function PanelShell({
 							</Sidebar.Group>
 						))}
 
-						{recentPages.length > 0 && !query.trim() && (
+						{recentPages.length > 0 && (
 							<Sidebar.Group className="mt-3 border-t border-aether-line pt-2">
 								<Sidebar.GroupLabel className={SIDEBAR_SECTION_TEXT_CLASS}>
 									Recent
@@ -415,32 +268,16 @@ export function PanelShell({
 								</Sidebar.Menu>
 							</Sidebar.Group>
 						)}
-
-						{query.trim() && sections.length === 0 && (
-							<p className="px-3 py-4 text-xs text-aether-subtle">
-								No navigation items match "{query.trim()}".
-							</p>
-						)}
 					</Sidebar.Content>
 
-					<Sidebar.Footer
-						style={{ height: "auto" }}
-						className="mt-auto flex-col items-stretch gap-0 p-0!"
-					>
-						<div className="flex h-12 items-center border-t border-aether-line px-[11px] group-not-data-[state=collapsed]/sidebar:px-3.5">
-							<Sidebar.Trigger />
-						</div>
-					</Sidebar.Footer>
 				</Sidebar>
 
 				<main
 					className={cn(
-						"flex h-svh min-w-0 flex-1 flex-col overflow-hidden",
+						"flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden",
 						"bg-aether-base text-aether-default",
 					)}
 				>
-					<PanelHeader user={user} />
-
 					<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
 						<div
 							className={cn(
@@ -455,7 +292,8 @@ export function PanelShell({
 						<PanelFooter />
 					</div>
 				</main>
-			</Sidebar.Provider>
+				</Sidebar.Provider>
+			</div>
 		</LinkProvider>
 	);
 }

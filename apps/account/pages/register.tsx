@@ -282,35 +282,41 @@ export default function RegisterPage({ enabledProviders }: Props) {
 				className={hasSocial ? "mt-6 space-y-5" : "mt-8 space-y-5"}
 				id="register-form"
 			>
-				<div className="grid grid-cols-2 gap-3">
-					<Field
-						label="First name"
-						error={
-							firstNameError ? { message: firstNameError, match: true } : undefined
-						}
-					>
-						<Input
-							type="text"
-							placeholder="John"
-							autoComplete="given-name"
-							size="lg"
-							{...registerForm.register("firstName")}
-						/>
-					</Field>
-					<Field
-						label="Last name"
-						error={
-							lastNameError ? { message: lastNameError, match: true } : undefined
-						}
-					>
-						<Input
-							type="text"
-							placeholder="Doe"
-							autoComplete="family-name"
-							size="lg"
-							{...registerForm.register("lastName")}
-						/>
-					</Field>
+				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+					<div className="min-w-0">
+						<Field
+							label="First name"
+							error={
+								firstNameError ? { message: firstNameError, match: true } : undefined
+							}
+						>
+							<Input
+								type="text"
+								placeholder="John"
+								autoComplete="given-name"
+								size="lg"
+								className="w-full"
+								{...registerForm.register("firstName")}
+							/>
+						</Field>
+					</div>
+					<div className="min-w-0">
+						<Field
+							label="Last name"
+							error={
+								lastNameError ? { message: lastNameError, match: true } : undefined
+							}
+						>
+							<Input
+								type="text"
+								placeholder="Doe"
+								autoComplete="family-name"
+								size="lg"
+								className="w-full"
+								{...registerForm.register("lastName")}
+							/>
+						</Field>
+					</div>
 				</div>
 
 				<Field
@@ -322,6 +328,7 @@ export default function RegisterPage({ enabledProviders }: Props) {
 						placeholder="john@example.com"
 						autoComplete="email"
 						size="lg"
+						className="w-full"
 						{...registerForm.register("email")}
 					/>
 				</Field>

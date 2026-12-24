@@ -355,6 +355,7 @@ export default function LoginPage({ enabledProviders, enforceSSO }: Props) {
 						placeholder="john@example.com"
 						autoComplete="email"
 						size="lg"
+						className="w-full"
 						{...loginForm.register("email")}
 					/>
 				</Field>

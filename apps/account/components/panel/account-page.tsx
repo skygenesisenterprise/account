@@ -15,11 +15,14 @@ export function AccountPage({
 	title,
 	description,
 	user,
+	hideHeader = false,
 	children,
 }: {
 	title: string;
 	description?: string;
 	user: AccountUser;
+	/** Pages that render their own primary heading (e.g. the homepage). */
+	hideHeader?: boolean;
 	children: ReactNode;
 }) {
 	return (
@@ -29,16 +32,18 @@ export function AccountPage({
 			</Head>
 			<PanelShell title={title} user={user}>
 				<div className="space-y-6">
-					<header className="space-y-1">
-						<Text variant="heading" size="lg" as="h1">
-							{title}
-						</Text>
-						{description && (
-							<Text variant="secondary" size="sm" as="p">
-								{description}
+					{!hideHeader && (
+						<header className="space-y-1">
+							<Text variant="heading" size="lg" as="h1">
+								{title}
 							</Text>
-						)}
-					</header>
+							{description && (
+								<Text variant="secondary" size="sm" as="p">
+									{description}
+								</Text>
+							)}
+						</header>
+					)}
 					{children}
 				</div>
 			</PanelShell>

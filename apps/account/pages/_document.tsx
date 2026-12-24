@@ -51,7 +51,7 @@ export default function Document({
 				<meta property="og:title" content={title} />
 				<meta property="og:description" content={description} />
 				<meta property="og:image" content={ogImage} />
-				<link rel="icon" href={faviconHref || "/account.png"} />
+				<link rel="icon" href={faviconHref || "/enterprise-favicon.png"} />
 				{customCss && (
 					<style
 						id="whitelabeling-styles"

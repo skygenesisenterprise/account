@@ -197,11 +197,11 @@ export const CustomDnsIcon = ({ className }: Props) => (
 
 /**
  * First-party Account Internal DNS. Uses the Account brand mark published in
- * `public/account.png`.
+ * `public/enterprise-favicon.png`.
  */
 export const AccountInternalIcon = ({ className }: Props) => (
 	<Image
-		src="/account.png"
+		src="/enterprise-favicon.png"
 		alt=""
 		aria-hidden="true"
 		width={1254}

@@ -10,14 +10,12 @@ import {
 } from "@account/react";
 import {
 	ArrowSquareOutIcon,
-	BellIcon,
-	ChatCircleDotsIcon,
-	DotsThreeIcon,
+	ClockCounterClockwiseIcon,
 	GearSixIcon,
 	KeyboardIcon,
-	LifebuoyIcon,
 	MagnifyingGlassIcon,
 	MoonIcon,
+	QuestionIcon,
 	SignOutIcon,
 	SunIcon,
 } from "@phosphor-icons/react";
@@ -37,8 +35,6 @@ export type PanelHeaderUser = AccountUser;
 /** Public support entry points, shared with the rest of the product. */
 export const SUPPORT_URL =
 	"https://github.com/skygenesisenterprise/account/issues";
-const FEEDBACK_URL =
-	"https://github.com/skygenesisenterprise/account/issues/new";
 
 const KEYBOARD_SHORTCUTS = [
 	{ label: "Search", keys: "K" },
@@ -81,11 +77,11 @@ function useAccountSearchEntries(): SearchEntry[] {
 }
 
 /**
- * Top bar of the personal account panel.
+ * Global top bar of the personal account panel.
  *
- * Reuses the Aether Meet header affordances (search dialog, options menu,
- * keyboard shortcuts, theme switch, avatar menu) and adapts their destinations
- * to `/account/*`. No organization, workspace or infrastructure state.
+ * Thin full-width bar in the style of Microsoft My Account: app launcher and
+ * brand on the left, help and the account avatar on the right. The account
+ * dropdown keeps the Aether Meet layout, adapted to `/account/*`.
  */
 export function PanelHeader({ user }: { user: PanelHeaderUser }) {
 	const router = useRouter();
@@ -177,221 +173,176 @@ export function PanelHeader({ user }: { user: PanelHeaderUser }) {
 	const isDark = mounted && resolvedTheme === "dark";
 
 	return (
-		<header className="flex h-[58px] shrink-0 items-center gap-2 border-b border-aether-line bg-aether-base px-3 sm:px-4">
-			<Link
-				href="/account/home"
-				aria-label="My Account home"
-				className="flex size-8 shrink-0 items-center justify-center rounded-lg text-aether-default outline-none transition-colors hover:bg-aether-tint focus-visible:ring-2 focus-visible:ring-aether-brand"
-			>
-				<img
-					src="/account.png"
-					alt=""
-					aria-hidden="true"
-					className="size-7 object-contain"
-				/>
-			</Link>
+		<header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-aether-line bg-aether-base px-3 sm:px-4">
+			<div className="flex min-w-0 items-center">
+				<Link
+					href="/account/home"
+					aria-label="My Account home"
+					className="truncate rounded-lg px-1.5 py-1 text-[13px] font-semibold tracking-wide text-aether-default outline-none transition-colors hover:bg-aether-tint focus-visible:ring-2 focus-visible:ring-aether-brand"
+				>
+					My Account
+				</Link>
+			</div>
 
-			<div className="flex min-w-0 flex-1 items-center px-1 sm:px-4">
+			<div className="flex shrink-0 items-center gap-1">
 				<Button
-					variant="secondary"
+					variant="ghost"
+					shape="square"
 					size="sm"
-					className="h-8 w-full max-w-xl justify-start gap-2 rounded-md border border-aether-line bg-aether-recessed text-aether-subtle shadow-none hover:bg-aether-fill"
+					icon={
+						<MagnifyingGlassIcon className="size-[18px]" aria-hidden="true" />
+					}
 					aria-label="Search"
 					aria-keyshortcuts="Control+K Meta+K"
 					onClick={() => setSearchOpen(true)}
+					className="size-8"
+				/>
+				<Link
+					href={SUPPORT_URL}
+					target="_blank"
+					rel="noreferrer"
+					aria-label="Help"
+					className="flex size-8 items-center justify-center rounded-lg text-aether-default outline-none transition-colors hover:bg-aether-tint focus-visible:ring-2 focus-visible:ring-aether-brand"
 				>
-					<MagnifyingGlassIcon className="size-4 shrink-0" aria-hidden="true" />
-					<span className="flex-1 truncate text-left text-xs">
-						Search
-						<span className="hidden sm:inline"> ({shortcutLabel})</span>
-					</span>
-				</Button>
-			</div>
+					<QuestionIcon className="size-[18px]" aria-hidden="true" />
+				</Link>
 
-			<DropdownMenu>
-				<DropdownMenu.Trigger>
-					<Button
-						variant="ghost"
-						shape="square"
-						size="sm"
-						icon={<DotsThreeIcon className="size-[18px]" aria-hidden="true" />}
-						aria-label="More options"
-						aria-haspopup="menu"
-						className="size-8 shrink-0 data-popup-open:bg-aether-tint data-popup-open:text-aether-default"
-					/>
-				</DropdownMenu.Trigger>
-				<DropdownMenu.Content
-					align="end"
-					sideOffset={4}
-					className={cn("w-[216px] p-1", COMPACT_MENU)}
-				>
-					<DropdownMenu.LinkItem
-						href={accountPath("settings/general")}
-						icon={GearSixIcon}
-					>
-						Settings
-					</DropdownMenu.LinkItem>
-					<DropdownMenu.Item
-						icon={isDark ? SunIcon : MoonIcon}
-						onClick={() => setTheme(isDark ? "light" : "dark")}
-					>
-						{isDark ? "Switch to light theme" : "Switch to dark theme"}
-					</DropdownMenu.Item>
-					<DropdownMenu.Separator />
-					<DropdownMenu.LinkItem
-						href={SUPPORT_URL}
-						target="_blank"
-						rel="noreferrer"
-						icon={LifebuoyIcon}
-					>
-						Help
-					</DropdownMenu.LinkItem>
-					<DropdownMenu.Sub>
-						<DropdownMenu.SubTrigger icon={ChatCircleDotsIcon}>
-							Feedback
-						</DropdownMenu.SubTrigger>
-						<DropdownMenu.SubContent className={cn("w-52", COMPACT_MENU)}>
-							<DropdownMenu.LinkItem
-								href={FEEDBACK_URL}
-								target="_blank"
-								rel="noreferrer"
-							>
-								Send feedback
-							</DropdownMenu.LinkItem>
-							<DropdownMenu.LinkItem
-								href={FEEDBACK_URL}
-								target="_blank"
-								rel="noreferrer"
-							>
-								Report a problem
-							</DropdownMenu.LinkItem>
-						</DropdownMenu.SubContent>
-					</DropdownMenu.Sub>
-					<DropdownMenu.Item
-						icon={KeyboardIcon}
-						onClick={() => setShortcutsOpen(true)}
-					>
-						Keyboard shortcuts
-					</DropdownMenu.Item>
-				</DropdownMenu.Content>
-			</DropdownMenu>
-
-			<Button
-				variant="ghost"
-				shape="square"
-				size="sm"
-				icon={<BellIcon className="size-[18px]" aria-hidden="true" />}
-				aria-label="Notifications"
-				onClick={() => void router.push(accountPath("notifications"))}
-			/>
-
-			{/* Account menu, same layout as the Aether Meet header, adapted to My Account */}
-			<DropdownMenu>
-				<DropdownMenu.Trigger>
-					<button
-						type="button"
-						aria-label="Account menu"
-						aria-haspopup="menu"
-						className="flex size-7 shrink-0 items-center justify-center rounded-full outline-none transition-colors hover:bg-aether-tint focus-visible:ring-2 focus-visible:ring-aether-brand data-popup-open:bg-aether-tint"
-					>
-						<MeetAvatar
-							name={displayName}
-							image={user.image ?? null}
-							size="sm"
-							className="[&>span:first-child]:size-7 [&>span:first-child]:text-[10px]"
-						/>
-					</button>
-				</DropdownMenu.Trigger>
-				<DropdownMenu.Content
-					align="end"
-					className={cn("w-[280px] p-0", COMPACT_MENU)}
-				>
-					<div className="flex items-center justify-between gap-2 px-4 pt-3 pb-1">
-						<span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-aether-subtle">
-							Personal account
-						</span>
-						<DropdownMenu.Item
-							onClick={() => void signOut()}
-							className="h-auto! shrink-0 rounded-md px-1! py-0.5! text-xs! text-aether-subtle! data-highlighted:bg-transparent! data-highlighted:text-aether-default!"
+				<DropdownMenu>
+					<DropdownMenu.Trigger>
+						<button
+							type="button"
+							aria-label="Account menu"
+							aria-haspopup="menu"
+							className="ml-1 flex size-8 shrink-0 items-center justify-center rounded-full outline-none transition-colors hover:bg-aether-tint focus-visible:ring-2 focus-visible:ring-aether-brand data-popup-open:bg-aether-tint"
 						>
-							Sign out
-						</DropdownMenu.Item>
-					</div>
-
-					<div className="flex items-start gap-2.5 px-4 pt-2 pb-1">
-						<MeetAvatar
-							name={displayName}
-							image={user.image ?? null}
-							size="lg"
-							className="[&>span:first-child]:bg-aether-recessed [&>span:first-child]:ring-1 [&>span:first-child]:ring-aether-line"
-						/>
-						<div className="flex min-w-0 flex-1 flex-col">
-							<span className="truncate text-sm leading-5 font-semibold text-aether-default">
-								{displayName}
+							<MeetAvatar
+								name={displayName}
+								image={user.image ?? null}
+								size="sm"
+								className="[&>span:first-child]:size-7 [&>span:first-child]:text-[10px]"
+							/>
+						</button>
+					</DropdownMenu.Trigger>
+					<DropdownMenu.Content
+						align="end"
+						className={cn("w-[280px] p-0", COMPACT_MENU)}
+					>
+						<div className="flex items-center justify-between gap-2 px-4 pt-3 pb-1">
+							<span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-aether-subtle">
+								Personal account
 							</span>
-							<span className="truncate text-xs leading-5 text-aether-subtle">
-								{displayEmail}
-							</span>
-							<Link
-								href={accountPath("profile/personal-information")}
-								className="mt-0.5 inline-flex w-fit items-center gap-1 rounded text-xs leading-4 text-aether-subtle outline-none hover:text-aether-default hover:underline focus-visible:ring-2 focus-visible:ring-aether-brand"
+							<DropdownMenu.Item
+								onClick={() => void signOut()}
+								className="h-auto! shrink-0 rounded-md px-1! py-0.5! text-xs! text-aether-subtle! data-highlighted:bg-transparent! data-highlighted:text-aether-default!"
 							>
-								View account
-								<ArrowSquareOutIcon className="size-3" aria-hidden="true" />
-							</Link>
+								Sign out
+							</DropdownMenu.Item>
 						</div>
-					</div>
 
-					<div className="flex flex-col pt-1 pb-2">
-						<DropdownMenu.LinkItem
-							href={accountPath("profile/personal-information")}
-							icon={GearSixIcon}
-						>
-							Profile
-						</DropdownMenu.LinkItem>
-						<DropdownMenu.LinkItem
-							href={accountPath("settings/general")}
-							icon={GearSixIcon}
-						>
-							Settings
-						</DropdownMenu.LinkItem>
-						<DropdownMenu.Sub>
-							<DropdownMenu.SubTrigger icon={isDark ? SunIcon : MoonIcon}>
-								Appearance
-							</DropdownMenu.SubTrigger>
-							<DropdownMenu.SubContent className={cn("w-40", COMPACT_MENU)}>
-								<DropdownMenu.RadioGroup
-									value={resolvedTheme ?? "system"}
-									onValueChange={setTheme}
+						<div className="flex items-start gap-2.5 px-4 pt-2 pb-1">
+							<MeetAvatar
+								name={displayName}
+								image={user.image ?? null}
+								size="lg"
+								className="[&>span:first-child]:bg-aether-recessed [&>span:first-child]:ring-1 [&>span:first-child]:ring-aether-line"
+							/>
+							<div className="flex min-w-0 flex-1 flex-col">
+								<span className="truncate text-sm leading-5 font-semibold text-aether-default">
+									{displayName}
+								</span>
+								<span className="truncate text-xs leading-5 text-aether-subtle">
+									{displayEmail}
+								</span>
+								<Link
+									href={accountPath("profile/personal-information")}
+									className="mt-0.5 inline-flex w-fit items-center gap-1 rounded text-xs leading-4 text-aether-subtle outline-none hover:text-aether-default hover:underline focus-visible:ring-2 focus-visible:ring-aether-brand"
 								>
-									<DropdownMenu.RadioItem value="light">
-										Light
-										<DropdownMenu.RadioItemIndicator />
-									</DropdownMenu.RadioItem>
-									<DropdownMenu.RadioItem value="dark">
-										Dark
-										<DropdownMenu.RadioItemIndicator />
-									</DropdownMenu.RadioItem>
-									<DropdownMenu.RadioItem value="system">
-										System
-										<DropdownMenu.RadioItemIndicator />
-									</DropdownMenu.RadioItem>
-								</DropdownMenu.RadioGroup>
-							</DropdownMenu.SubContent>
-						</DropdownMenu.Sub>
-						<DropdownMenu.Item onClick={copyAccountId}>
-							Copy account ID
-						</DropdownMenu.Item>
-						<DropdownMenu.Item
-							icon={SignOutIcon}
-							variant="danger"
-							onClick={() => void signOut()}
-						>
-							Sign out
-						</DropdownMenu.Item>
-					</div>
-				</DropdownMenu.Content>
-			</DropdownMenu>
+									View account
+									<ArrowSquareOutIcon
+										className="size-3"
+										aria-hidden="true"
+									/>
+								</Link>
+							</div>
+						</div>
+
+						<div className="flex flex-col pt-1 pb-2">
+							<DropdownMenu.LinkItem
+								href={accountPath("profile/personal-information")}
+								icon={GearSixIcon}
+							>
+								Profile
+							</DropdownMenu.LinkItem>
+							<DropdownMenu.LinkItem
+								href={accountPath("settings/general")}
+								icon={GearSixIcon}
+							>
+								Settings
+							</DropdownMenu.LinkItem>
+							<DropdownMenu.Sub>
+								<DropdownMenu.SubTrigger icon={ClockCounterClockwiseIcon}>
+									Activity
+								</DropdownMenu.SubTrigger>
+								<DropdownMenu.SubContent className={cn("w-56", COMPACT_MENU)}>
+									<DropdownMenu.LinkItem
+										href={accountPath("activity/sign-ins")}
+									>
+										Sign-in activity
+									</DropdownMenu.LinkItem>
+									<DropdownMenu.LinkItem
+										href={accountPath("activity/changes")}
+									>
+										Account changes
+									</DropdownMenu.LinkItem>
+									<DropdownMenu.LinkItem href={accountPath("notifications")}>
+										Notifications
+									</DropdownMenu.LinkItem>
+								</DropdownMenu.SubContent>
+							</DropdownMenu.Sub>
+							<DropdownMenu.Sub>
+								<DropdownMenu.SubTrigger icon={isDark ? SunIcon : MoonIcon}>
+									Appearance
+								</DropdownMenu.SubTrigger>
+								<DropdownMenu.SubContent className={cn("w-40", COMPACT_MENU)}>
+									<DropdownMenu.RadioGroup
+										value={resolvedTheme ?? "system"}
+										onValueChange={setTheme}
+									>
+										<DropdownMenu.RadioItem value="light">
+											Light
+											<DropdownMenu.RadioItemIndicator />
+										</DropdownMenu.RadioItem>
+										<DropdownMenu.RadioItem value="dark">
+											Dark
+											<DropdownMenu.RadioItemIndicator />
+										</DropdownMenu.RadioItem>
+										<DropdownMenu.RadioItem value="system">
+											System
+											<DropdownMenu.RadioItemIndicator />
+										</DropdownMenu.RadioItem>
+									</DropdownMenu.RadioGroup>
+								</DropdownMenu.SubContent>
+							</DropdownMenu.Sub>
+							<DropdownMenu.Item onClick={copyAccountId}>
+								Copy account ID
+							</DropdownMenu.Item>
+							<DropdownMenu.Item
+								icon={KeyboardIcon}
+								onClick={() => setShortcutsOpen(true)}
+							>
+								Keyboard shortcuts
+							</DropdownMenu.Item>
+							<DropdownMenu.Item
+								icon={SignOutIcon}
+								variant="danger"
+								onClick={() => void signOut()}
+							>
+								Sign out
+							</DropdownMenu.Item>
+						</div>
+					</DropdownMenu.Content>
+				</DropdownMenu>
+			</div>
 
 			<Dialog.Root open={shortcutsOpen} onOpenChange={setShortcutsOpen}>
 				<Dialog className="w-full max-w-md p-5">
@@ -457,7 +408,7 @@ export function PanelHeader({ user }: { user: PanelHeaderUser }) {
 					<div className="mt-3">
 						<Input
 							aria-label="Search pages and sections"
-							placeholder="Search pages and sections"
+							placeholder={`Search pages and sections (${shortcutLabel})`}
 							size="base"
 							autoFocus
 							value={searchQuery}

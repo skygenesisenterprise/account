@@ -295,7 +295,7 @@ export function MeetHeader() {
 				className="ml-2 flex size-8 shrink-0 items-center justify-center rounded-lg text-aether-default outline-none transition-colors hover:bg-aether-tint focus-visible:ring-2 focus-visible:ring-aether-brand sm:ml-1"
 			>
 				<img
-					src="/account.png"
+					src="/enterprise-favicon.png"
 					alt=""
 					aria-hidden="true"
 					className="size-7 object-contain"
