@@ -4,6 +4,7 @@
 /adapter-fastify
 /adapter-fetch
 /adapter-standalone
+/ai-sdk
 /auth
 /caching
 /client-setup
