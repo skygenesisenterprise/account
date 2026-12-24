@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { select } from "./docker-catalog.mjs";
+
+const sha = "a100fa62d0b124bf63ef09774220c16838ce69b0";
+for (const [tag, suffix, file, title] of [
+	["v1.3.2", "", "./Dockerfile", "Aether Meet v1.3.2"],
+	["v1.3.5-mcp", "-mcp", "./packages/mcp/Dockerfile", "Aether Meet MCP v1.3.5"],
+	["v1.3.0-github", "-github", "./packages/github/Dockerfile", "Aether Meet GitHub v1.3.0"],
+	["v1.3.1-templates", "-templates", "./templates/Dockerfile", "Aether Meet Templates v1.3.1"],
+]) {
+	test(`${tag} selects only its native pair and release aliases`, () => {
+		const { matrix, tags, product, title: releaseTitle } = select(tag, sha);
+		assert.equal(releaseTitle, title);
+		assert.equal(product.image, `aether-meet${suffix}`);
+		assert.equal(product.release_assets, !suffix);
+		assert.equal(product.release_latest, !suffix);
+		assert.ok(matrix.every(m => m.file === file));
+		if (!suffix) assert.ok(matrix.every(m => m.target === "platform"));
+		assert.deepEqual(tags, [tag, `v1.3${suffix}`, "sha-a100fa6", ...(suffix ? [] : ["latest"])]);
+		assert.deepEqual(matrix.map(m => [m.image, m.platform, m.runner]), [
+			[product.image, "linux/amd64", "ubuntu-24.04"],
+			[product.image, "linux/arm64", "ubuntu-24.04-arm"],
+		]);
+	});
+}
+
+test("non-Docker releases are skipped, malformed tags fail closed", () => {
+	assert.deepEqual(select("v1.2.3-trpc-openapi", sha), { matrix: [] });
+	assert.throws(() => select("v1.2.3;echo", sha));
+});
+
+test("no build shares a cache or digest artifact", () => {
+	const { matrix } = select();
+	assert.equal(new Set(matrix.map(m => m.scope)).size, matrix.length);
+	assert.deepEqual(select(undefined, undefined, false).matrix,
+		matrix.filter(m => m.platform === "linux/amd64"));
+});

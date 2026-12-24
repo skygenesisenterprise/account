@@ -1,118 +1,56 @@
 {
-  "name": "aether-account",
-  "version": "1.0.0",
-  "description": "Aether Account is a lightweight, open-source account management client built for privacy, speed, and seamless integration within the Aether Office ecosystem",
+  "name": "aether-meet",
   "private": true,
-  "type": "module",
-  "workspaces": [
-    "app",
-    "tools",
-    "options",
-    "package/node",
-    "package/vscode",
-    "package/extension",
-    "package/snap",
-    "tests",
-    "messages",
-    "server/prisma"
-  ],
   "scripts": {
-    "dev": "concurrently \"pnpm --filter app dev\" \"pnpm --filter server dev\"",
-    "dev:frontend": "pnpm --filter app dev",
-    "dev:backend": "pnpm --filter server dev",
-    "dev:cli": "pnpm --filter cli dev",
-    "build": "pnpm -r build",
-    "build:frontend": "pnpm --filter app build",
-    "build:backend": "pnpm --filter server build",
-    "build:cli": "pnpm --filter cli build",
-    "start": "concurrently \"pnpm --filter app start\" \"pnpm --filter server start\"",
-    "lint": "pnpm -r lint",
-    "lint:fix": "pnpm -r lint:fix",
-    "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
-    "clean": "pnpm -r clean && rm -rf node_modules",
-    "reset": "pnpm clean && pnpm install",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:studio": "prisma studio",
-    "db:seed": "prisma db seed",
-    "cli": "pnpm --filter cli cli",
-    "docker:build": "docker build -t aether-mailer .",
-    "docker:run": "docker-compose up -d",
-    "docker:stop": "docker-compose down",
-    "prepare": "husky install",
+    "dev": "pnpm --filter=@aether-meet/app run dev",
+    "start": "pnpm --filter=@aether-meet/app run start",
+    "build": "pnpm -r run build",
+    "build:app": "pnpm --filter=@aether-meet/app run build",
+    "test": "pnpm --filter=@aether-meet/app run test",
+    "typecheck": "pnpm -r run typecheck",
+    "server:script": "pnpm --filter=@aether-meet/server run switch:dev",
+    "server:dev": "pnpm --filter=@aether-meet/server run dev",
+    "server:build": "pnpm --filter=@aether-meet/server run build",
+    "lint": "pnpm -r run lint",
+    "format-and-lint": "pnpm -r run lint",
+    "check": "pnpm -r run lint",
+    "format-and-lint:fix": "pnpm -r run lint:fix",
+    "generate:openapi": "pnpm --filter=@aether-meet/app run generate:openapi",
     "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish",
-    "build:workspace": "tsc -b tsconfig.build.json",
-    "build:all": "tsc -b",
-    "clean:build": "pnpm -r exec rm -rf dist && rm -rf packages/*/dist",
-    "install:all": "pnpm install && pnpm -r install",
-    "update:all": "pnpm update && pnpm -r update",
-    "clean:deps": "pnpm -r exec rm -rf node_modules && rm -rf node_modules pnpm-lock.yaml"
+    "changeset:add": "changeset add",
+    "changeset:status": "changeset status",
+    "changeset:version": "changeset version"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.30.0",
-    "@prisma/client": "7.4.2",
-    "@types/node": "^25.5.0",
-    "concurrently": "^9.2.1",
-    "eslint": "^10",
-    "husky": "^9.0.11",
-    "lint-staged": "^16.4.0",
-    "prettier": "^3.8.1",
-    "prisma": "7.5.0",
-    "typescript": "^5"
+    "@biomejs/biome": "2.5.15",
+    "@changesets/changelog-github": "^1.0.1",
+    "@changesets/cli": "^2.29.7",
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "@types/node": "^24.4.0",
+    "dotenv": "16.4.5",
+    "esbuild": "0.28.2",
+    "lint-staged": "^15.5.2",
+    "toml": "3.0.0",
+    "tsx": "4.22.4",
+    "yaml": "2.9.1"
   },
+  "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": ">=18.0.0",
-    "pnpm": ">=8.0.0"
+    "node": "^24.4.0",
+    "pnpm": ">=10.22.0"
   },
-  "packageManager": "pnpm@8.15.0",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/skygenesisenterprise/giteria.git"
-  },
-  "keywords": [
-    "vault",
-    "password-manager",
-    "password-storage",
-    "password-security",
-    "password-management",
-    "password-generator",
-    "password-manager",
-    "password-storage",
-    "password-security",
-    "password-management",
-    "password-generator"
-  ],
-  "author": {
-    "name": "Sky Genesis Enterprise",
-    "email": "developer@skygenesisenterprise.com",
-    "url": "https://skygenesisenterprise.com"
-  },
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/skygenesisenterprise/giteria/issues"
-  },
-  "homepage": "https://github.com/skygenesisenterprise/giteria#readme",
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "eslint --fix --quiet",
-      "prettier --write"
-    ],
-    "*.{json,md,yml,yaml}": [
-      "prettier --write"
+    "*": [
+      "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
     ]
   },
+  "resolutions": {
+    "@types/react": "18.3.5",
+    "@types/react-dom": "18.3.0"
+  },
   "dependencies": {
-    "@capacitor/core": "^8.2.0",
-    "@fontsource-variable/mona-sans": "^5.2.8",
-    "@loglayer/transport-pino": "^3.0.2",
-    "@prisma/client": "^7.4.2",
-    "@radix-ui/react-slot": "^1.2.4",
-    "class-variance-authority": "^0.7.1",
-    "framer-motion": "^12.38.0",
-    "loglayer": "^9.1.0",
-    "pino": "^10.3.1"
+    "ldapts": "^9.2.0",
+    "node-forge": "^1.4.0"
   }
 }
