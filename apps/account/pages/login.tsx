@@ -49,7 +49,7 @@ const LoginSchema = z.object({
 type LoginForm = z.infer<typeof LoginSchema>;
 
 /** Stored locally so the next visit can prefill the account that was used. */
-const SAVED_LOGIN_KEY = "aether-meet.saved-login";
+const SAVED_LOGIN_KEY = "account.saved-login";
 const LOGIN_PATH = "/login";
 /** The second factor lives on its own page; login only hands the challenge over. */
 const TWO_FACTOR_PATH = "/two-factor";
@@ -555,7 +555,7 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 						<AuthLink href="/reset-password">Reset it</AuthLink>
 					) : (
 						<AuthLink
-							href="https://github.com/skygenesisenterprise/aether-meet/blob/master/docs/content/docs/core/reset-password.mdx"
+							href="https://github.com/skygenesisenterprise/account/blob/master/docs/content/docs/core/reset-password.mdx"
 							external
 						>
 							Reset it
@@ -570,15 +570,15 @@ export default function LoginPage({ IS_CLOUD, enforceSSO }: Props) {
 				DANGEROUS_className="mt-7 text-center leading-relaxed"
 			>
 				By continuing, you agree to the Aether Meet{" "}
-				<AuthLink href="https://github.com/skygenesisenterprise/aether-meet" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/account" external inline>
 					Terms of Service
 				</AuthLink>
 				,{" "}
-				<AuthLink href="https://github.com/skygenesisenterprise/aether-meet" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/account" external inline>
 					Privacy Policy
 				</AuthLink>{" "}
 				and{" "}
-				<AuthLink href="https://github.com/skygenesisenterprise/aether-meet" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/account" external inline>
 					Cookie Policy
 				</AuthLink>
 				.

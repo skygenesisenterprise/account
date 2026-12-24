@@ -2,8 +2,8 @@ import {
 	OPENAPI_MAX_JSON_BODY_SIZE,
 	OPENAPI_MAX_UPLOAD_SIZE,
 	validateRequest,
-} from "@aether-meet/server";
-import { createOpenApiNextHandler } from "@aether-meet/trpc-openapi";
+} from "@account/server";
+import { createOpenApiNextHandler } from "@account/trpc-openapi";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { appRouter } from "@/server/api/root";
 import { createTRPCContext } from "@/server/api/trpc";

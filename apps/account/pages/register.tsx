@@ -426,15 +426,15 @@ export default function RegisterPage({ IS_CLOUD }: Props) {
 				DANGEROUS_className="mt-7 text-center leading-relaxed"
 			>
 				By continuing, you agree to the Aether Meet{" "}
-				<AuthLink href="https://github.com/skygenesisenterprise/aether-meet" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/account" external inline>
 					Terms of Service
 				</AuthLink>
 				,{" "}
-				<AuthLink href="https://github.com/skygenesisenterprise/aether-meet" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/account" external inline>
 					Privacy Policy
 				</AuthLink>{" "}
 				and{" "}
-				<AuthLink href="https://github.com/skygenesisenterprise/aether-meet" external inline>
+				<AuthLink href="https://github.com/skygenesisenterprise/account" external inline>
 					Cookie Policy
 				</AuthLink>
 				.

@@ -1,4 +1,4 @@
-import { auth } from "@aether-meet/server/index";
+import { auth } from "@account/server/index";
 import { toNodeHandler } from "better-auth/node";
 
 // Disallow body parsing, we will parse it manually
